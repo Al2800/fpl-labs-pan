@@ -38,6 +38,8 @@ tick is the weekly job. It scores a finished, data-checked gameweek that
 already has a pick, and it freezes the next gameweek when the deadline is
 about 2 to 2.75 hours away (or sooner, if that window was missed and the
 deadline has not passed). It will not invent a pick after the deadline.
+If the previous gameweek has no saved squad, tick skips that freeze. It
+does not backfill the gap.
 """
 
 from __future__ import annotations
@@ -1368,6 +1370,18 @@ def tick(api: dict[str, Any], lab: dict[str, Any], built_at: datetime) -> None:
     if gw is None:
         print("no future gameweek to freeze", flush=True)
         return
+    # A later week is only honest if the previous squad was saved before its
+    # own deadline. A missing file means that week was never frozen, so the
+    # chain stops. Do not rebuild it from today's API.
+    if gw > 1:
+        previous = load_decision(gw - 1)
+        if previous is None or "managerState" not in previous:
+            print(
+                f"GW{gw} skipped. GW{gw - 1} has no saved squad, so this pick "
+                "cannot be frozen from a pre-deadline chain. Not backfilling.",
+                flush=True,
+            )
+            return
     existing = load_decision(gw)
     event = event_by_id(api["bootstrap"])[gw]
     remaining = parse_time(event["deadline_time"]) - built_at

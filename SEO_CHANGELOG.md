@@ -1,5 +1,14 @@
 # SEO Changelog
 
+## 2026-12-01
+- Date merged: not merged
+- PR: this pull request
+- Page URL(s) changed: https://www.fplreplay.com/seasons/2026-27, https://www.fplreplay.com/seasons/2026-27/gw/11. https://www.fplreplay.com/seasons/2026-27/gw/12 and https://www.fplreplay.com/seasons/2026-27/gw/13 stay unpublished.
+- Search query or queries that prompted it: Gameweek 12 and Gameweek 13 pages return 404, and Gameweek 11 shows points pending.
+- GSC numbers at the time: 7 days, 17 clicks / 6,410 impressions / position 8.1. Supplied with this fix. A page or query breakdown was not included.
+- What changed: The weekly workflow no longer needs permission to open pull requests. When FPL_PUBLISH_MODE is unset or main, or when opening a pull request fails, it pushes the data commit straight to main if the token can write contents. The commit has to be limited to data/ files, and the push is not a force push. If the token cannot write contents, the job logs that and exits without failing. Gameweek 11 is now scored: 39 net points for the optimiser and the template, season total 659, freeze hash unchanged from the 18 November 2026 lock. That score matches the data/2026-27-weekly branch and a local rescore on 1 December 2026. Gameweek 12 is not in this PR. Its deadline was Friday 27 November 2026, 18:30 GMT, the gameweek is finished and data-checked, and no pre-deadline squad was saved. The generator refuses to backfill it. Gameweek 13 is not in this PR either. A live pick has to chain from the saved Gameweek 12 squad, and that file does not exist. The deadline is Tuesday 1 December 2026, 18:30 GMT, which was still outside the two-hour freeze window when this was checked.
+Result (check ~4 weeks after):
+
 ## 2026-11-26
 - Date merged: not merged
 - PR: #22 https://github.com/Al2800/fpl-labs-pan/pull/22

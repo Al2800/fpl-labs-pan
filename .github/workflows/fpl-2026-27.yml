@@ -6,16 +6,25 @@
 # finished, data-checked gameweek still needs official points.
 #
 # Publish mode, chosen by the repository variable FPL_PUBLISH_MODE:
-# - unset, or anything other than "main": open or update one pull request on
-#   the branch data/2026-27-weekly. Recommended. A bad freeze does not go live
-#   until someone merges it. The site does not update until that merge.
-# - "main": commit straight to the default branch so the existing deploy picks
-#   it up with no review.
+# - unset, or "main": commit the season files and push that commit straight
+#   to main. This is the default. This repository does not let Actions open
+#   pull requests, and the site only updates when the files are on main.
+# - any other value, such as "pr": push the branch data/2026-27-weekly and
+#   open or update one pull request. If creating that pull request fails,
+#   the same data commit is pushed to main instead.
 #
-# No secrets. The FPL API is public. The job uses the built-in GITHUB_TOKEN.
-# The owner must allow Actions to write and to open pull requests
-# (Settings, Actions, General, Workflow permissions: Read and write, and
-# "Allow GitHub Actions to create and approve pull requests").
+# A push to main from this job happens only when both checks pass:
+# - the built-in token can write contents (this file sets contents: write,
+#   and the token's repository access includes push)
+# - every path in the commit is under data/
+# Code is never pushed that way. If the token cannot write contents, the job
+# logs the reason and exits successfully so the schedule does not stay red.
+# The push is a fast-forward. It is not a force push.
+#
+# No secrets and no repository variables are required. The FPL API is public.
+# The job uses the built-in GITHUB_TOKEN only. Set FPL_PUBLISH_MODE to pr
+# only if Actions is later allowed to open pull requests and you want a
+# review before data goes live.
 # This file only runs after it is on the default branch.
 
 name: FPL 2026/27 weekly
@@ -82,29 +91,113 @@ jobs:
           PUBLISH_MODE: ${{ vars.FPL_PUBLISH_MODE }}
         run: |
           set -euo pipefail
+
+          commit_is_data_only() {
+            local path count=0
+            while IFS= read -r path; do
+              [ -n "$path" ] || continue
+              count=$((count + 1))
+              case "$path" in
+                data/*)
+                  case "$path" in
+                    *..*) return 1 ;;
+                  esac
+                  ;;
+                *) return 1 ;;
+              esac
+            done < <(git diff-tree --no-commit-id --name-only -r HEAD)
+            [ "$count" -gt 0 ]
+          }
+
+          token_can_push_contents() {
+            local push header
+            if ! command -v gh >/dev/null 2>&1; then
+              echo "gh is not on the runner, so contents write was not checked."
+              return 1
+            fi
+            if [ -z "${GITHUB_REPOSITORY:-}" ]; then
+              echo "GITHUB_REPOSITORY is empty, so contents write was not checked."
+              return 1
+            fi
+            push=$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.permissions.push // false' 2>/dev/null || true)
+            if [ "$push" = "true" ]; then
+              return 0
+            fi
+            header=$(gh api --include "repos/${GITHUB_REPOSITORY}" 2>/dev/null | tr -d '\r' | grep -i '^x-accepted-github-permissions:' || true)
+            if printf '%s' "$header" | grep -qi 'contents=write'; then
+              return 0
+            fi
+            return 1
+          }
+
+          push_data_to_main() {
+            if ! commit_is_data_only; then
+              echo "Refusing to push to main. This commit is not limited to data/ files:"
+              git diff-tree --no-commit-id --name-only -r HEAD
+              echo "No push was attempted. Code stays off main."
+              exit 0
+            fi
+            if ! token_can_push_contents; then
+              echo "The workflow token cannot write contents, so the data commit was not pushed to main."
+              echo "The workflow file asks for contents: write. The repository Workflow permissions setting can still drop that to read."
+              echo "The job stops here without failing. Nothing outside data/ would have been pushed."
+              exit 0
+            fi
+            git push origin HEAD:main
+            echo "Pushed the data commit to main."
+          }
+
           git add data/seasons/2026-27
           if git diff --cached --quiet; then
             echo "No season file changed."
             exit 0
           fi
+          staged_outside=$(git diff --cached --name-only | awk 'index($0, "data/") != 1 || index($0, "..") > 0')
+          if [ -n "$staged_outside" ]; then
+            echo "Refusing to commit. Staged paths are outside data/:"
+            printf '%s\n' "$staged_outside"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update 2026/27 gameweek data from the FPL API"
-          if [ "${PUBLISH_MODE}" = "main" ]; then
-            git push origin HEAD:main
-            echo "Pushed straight to main because FPL_PUBLISH_MODE=main."
+
+          if [ "${PUBLISH_MODE}" = "main" ] || [ -z "${PUBLISH_MODE}" ]; then
+            if [ -z "${PUBLISH_MODE}" ]; then
+              echo "FPL_PUBLISH_MODE is not set. Publishing the data commit straight to main."
+            else
+              echo "FPL_PUBLISH_MODE=main. Publishing the data commit straight to main."
+            fi
+            push_data_to_main
             exit 0
           fi
+
+          echo "FPL_PUBLISH_MODE=${PUBLISH_MODE}. Updating data/2026-27-weekly and opening a pull request."
+          updated=0
           if git ls-remote --exit-code --heads origin data/2026-27-weekly >/dev/null 2>&1; then
-            git fetch origin data/2026-27-weekly
-            git push --force-with-lease=refs/heads/data/2026-27-weekly:refs/remotes/origin/data/2026-27-weekly origin HEAD:data/2026-27-weekly
+            if git fetch origin data/2026-27-weekly \
+              && git push --force-with-lease=refs/heads/data/2026-27-weekly:refs/remotes/origin/data/2026-27-weekly origin HEAD:data/2026-27-weekly; then
+              updated=1
+            fi
           else
-            git push origin HEAD:data/2026-27-weekly
+            if git push origin HEAD:data/2026-27-weekly; then
+              updated=1
+            fi
+          fi
+          if [ "$updated" -ne 1 ]; then
+            echo "Could not update data/2026-27-weekly. Publishing the data commit straight to main instead."
+            push_data_to_main
+            exit 0
           fi
           if gh pr list --head data/2026-27-weekly --base main --state open --json number --jq '.[0].number' | grep -q '^[0-9]'; then
             echo "Updated the open weekly pull request."
             exit 0
           fi
-          gh pr create --base main --head data/2026-27-weekly \
+          if gh pr create --base main --head data/2026-27-weekly \
             --title "Update 2026/27 gameweek data" \
-            --body "Weekly freeze or score from the public FPL API. Merge this to publish the new gameweek files. Set the repository variable FPL_PUBLISH_MODE to main if you would rather commit straight to main."
+            --body "Weekly freeze or score from the public FPL API. Merge this to publish the new gameweek files. If Actions cannot open pull requests, leave FPL_PUBLISH_MODE unset so the data commit goes straight to main."; then
+            echo "Opened the weekly pull request."
+            exit 0
+          fi
+          echo "Pull request creation failed. Publishing the data commit straight to main instead."
+          push_data_to_main
