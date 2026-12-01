@@ -2,7 +2,7 @@
 
 ## 2026-12-01
 - Date merged: not merged
-- PR: this pull request
+- PR: #23 https://github.com/Al2800/fpl-labs-pan/pull/23
 - Page URL(s) changed: https://www.fplreplay.com/seasons/2026-27, https://www.fplreplay.com/seasons/2026-27/gw/11. https://www.fplreplay.com/seasons/2026-27/gw/12 and https://www.fplreplay.com/seasons/2026-27/gw/13 stay unpublished.
 - Search query or queries that prompted it: Gameweek 12 and Gameweek 13 pages return 404, and Gameweek 11 shows points pending.
 - GSC numbers at the time: 7 days, 17 clicks / 6,410 impressions / position 8.1. Supplied with this fix. A page or query breakdown was not included.
