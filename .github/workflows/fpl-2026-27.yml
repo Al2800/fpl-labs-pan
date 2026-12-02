@@ -1,9 +1,14 @@
 # Weekly 2026/27 freeze and score.
 #
 # Schedule: every 30 minutes. scripts/fpl_2026_27.py tick reads deadlines from
-# the public FPL API and does nothing unless a gameweek is inside the freeze
-# window (about 2 hours to 2 hours 45 minutes before the deadline) or a
-# finished, data-checked gameweek still needs official points.
+# the public FPL API. It publishes every gameweek whose deadline has already
+# passed and has no saved file, as a reconstructive replay (first kickoff
+# minus 90 minutes, official points once FPL has checked the gameweek). It
+# still freezes the next gameweek live inside the window about 2 hours to
+# 2 hours 45 minutes before the deadline, or sooner if that window was missed
+# and the deadline has not passed. If the newest published gameweek is more
+# than 8 days behind the API's latest finished gameweek, the script exits
+# with an error and this job fails.
 #
 # Publish mode, chosen by the repository variable FPL_PUBLISH_MODE:
 # - unset, or "main": commit the season files and push that commit straight

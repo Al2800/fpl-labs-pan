@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: '%s | FPL Replay',
   },
   description:
-    'FPL gameweek teams, captains, transfers and chip timing. 2026/27 is the current season, with a reconstructive start and a pre-deadline freeze from Gameweek 11. 2025/26 stays up as a settled replay.',
+    'FPL gameweek teams, captains, transfers and chip timing. 2026/27 is the current season. Each gameweek is labelled as a reconstructive replay or a pre-deadline freeze. 2025/26 stays up as a settled replay.',
   keywords: [
     'FPL',
     'Fantasy Premier League',

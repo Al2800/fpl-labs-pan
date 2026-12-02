@@ -1,4 +1,5 @@
 import { getSeasonGameweeks } from '@/lib/data';
+import { kindClause, seasonKindGroups } from '@/lib/present';
 import type { GameweekDecision } from '@/types/fpl';
 
 const BLANK_OPPONENTS = new Set(['', '-', 'n/a', '\u2014', '\u2013']);
@@ -134,7 +135,7 @@ export const LIVE_CSV_PATH = '/seasons/2026-27/download/replay.csv';
 export const LIVE_JSON_PATH = '/seasons/2026-27/download/replay.json';
 export const LIVE_DATASET_NAME = 'FPL Replay 2026/27 season';
 export const LIVE_CITATION =
-  'FPL Replay (2026). 2026/27 season dataset. Gameweeks 1 to 10 are a reconstructive replay. Later gameweeks are frozen before the deadline. https://www.fplreplay.com/seasons/2026-27/download. Licensed under CC BY 4.0.';
+  'FPL Replay (2026). 2026/27 season dataset. Each row is either a reconstructive replay (first kickoff minus 90 minutes) or a live freeze. https://www.fplreplay.com/seasons/2026-27/download. Licensed under CC BY 4.0.';
 
 export function fieldDictionary(season: string = REPLAY_SEASON_ID) {
   if (season !== LIVE_SEASON_ID) return REPLAY_FIELDS;
@@ -297,6 +298,11 @@ function assertCitedReplayFacts(digest: ReplayDigest): void {
   }
 }
 
+function liveDownloadDescription(): string {
+  const { replay, freeze } = seasonKindGroups(getSeasonGameweeks(LIVE_SEASON_ID));
+  return `One row per published 2026/27 gameweek. ${kindClause(replay, 'a reconstructive replay.', 'reconstructive replays.')} ${kindClause(freeze, 'a live freeze.', 'live freezes.')} Blank point fields mean the gameweek is not final. No chip was played. The opponent field stores one fixture only.`;
+}
+
 export function replayDatasetJson(season: string = REPLAY_SEASON_ID): string {
   const weeks = listReplayWeeks(season);
   const live = season === LIVE_SEASON_ID;
@@ -307,7 +313,7 @@ export function replayDatasetJson(season: string = REPLAY_SEASON_ID): string {
       license: 'https://creativecommons.org/licenses/by/4.0/',
       citation: live ? LIVE_CITATION : REPLAY_CITATION,
       description: live
-        ? 'One row per published 2026/27 gameweek. Gameweeks 1 to 10 are a reconstructive replay. Later rows are a pre-deadline freeze, and blank point fields mean the gameweek is not final. No chip was played. The opponent field stores one fixture only.'
+        ? liveDownloadDescription()
         : 'One row per gameweek from the 2025/26 reconstructive replay. Built from data/seasons/2025-26/gw-01.json to gw-38.json. No chip was played. Weekly ownership and double gameweeks are not included: the ownership figure does not change by week, and the opponent field stores one fixture only.',
       rows: weeks,
     },

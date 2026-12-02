@@ -93,6 +93,6 @@ export const GLOSSARY = [
     term: 'Illustrative sample',
     id: 'illustrative-sample',
     definition:
-      'Hand-built 2026/27 fixtures that used to sit on this site. Those pages have been removed. The published 2026/27 season is a reconstructive replay for Gameweeks 1 to 10, then a pre-deadline freeze from Gameweek 11. 2025/26 remains the settled replay.',
+      'Hand-built 2026/27 fixtures that used to sit on this site. Those pages have been removed. The published 2026/27 season labels each gameweek as a reconstructive replay or a live freeze. A missed deadline is a reconstructive replay, not a live freeze. 2025/26 remains the settled replay.',
   },
 ];

@@ -2,11 +2,11 @@
   "id": "2026-27",
   "kind": "live-freeze",
   "title": "FPL 2026/27: Team, Captain and Transfers",
-  "summary": "Gameweeks 1 to 10 are a reconstructive replay, scored on official points. From Gameweek 11 the pick is frozen before the deadline. The totals below add the 11 scored weeks. No chip is in the search.",
-  "gameweeks": 11,
-  "optimiserPoints": 659,
-  "templatePoints": 659,
-  "evidencePoints": 659,
+  "summary": "Gameweeks 1 to 10 and 12 are reconstructive replays, scored on official points. Gameweek 13 is a reconstructive replay with points still pending. Gameweek 11 is a live freeze. The totals below add the 12 scored weeks. No chip is in the search.",
+  "gameweeks": 13,
+  "optimiserPoints": 699,
+  "templatePoints": 699,
+  "evidencePoints": 699,
   "chipsPlayed": [],
   "rows": [
     {
@@ -151,6 +151,32 @@
       "hits": 0,
       "chip": "none",
       "hash": "de0f36181be175ea5ab8d06e6262486404bffaaedb7e6a0c4a94df11a50f25d7"
+    },
+    {
+      "gw": 12,
+      "captain": "Rogers",
+      "formation": "3-5-2",
+      "projected": 59.1,
+      "points": 40,
+      "templatePoints": 40,
+      "evidencePoints": 40,
+      "transfers": 1,
+      "hits": 0,
+      "chip": "none",
+      "hash": "ec6078060bcd521d2777a9855f1c8d0395fc8c907965ca827748f227d45fae09"
+    },
+    {
+      "gw": 13,
+      "captain": "Van Hecke",
+      "formation": "4-5-1",
+      "projected": 57.4,
+      "points": null,
+      "templatePoints": null,
+      "evidencePoints": null,
+      "transfers": 1,
+      "hits": 0,
+      "chip": "none",
+      "hash": "ceff77716a91a8d58c07cd8e4fe8cec753dd924d5c0c2a004e38b1b0d69d983c"
     }
   ]
 }

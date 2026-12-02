@@ -4,7 +4,14 @@ import { DEADLINES_GUIDE_PATH, DEADLINES_GUIDE_TITLE } from '@/lib/content/deadl
 import { CHIP_HUB_CONTENT } from '@/lib/content/chips';
 import { GLOSSARY } from '@/lib/content/glossary';
 import { getSiteUrl } from '@/lib/site';
-import { gameweekPath, gameweekSnapshotPath, seasonPath, seasonSnapshotPath } from '@/lib/present';
+import {
+  gameweekPath,
+  gameweekSnapshotPath,
+  kindClause,
+  seasonKindGroups,
+  seasonPath,
+  seasonSnapshotPath,
+} from '@/lib/present';
 import { LIVE_DOWNLOAD_PATH, REPLAY_DOWNLOAD_PATH } from '@/lib/replay-2025';
 
 export const dynamic = 'force-static';
@@ -14,6 +21,7 @@ export async function GET() {
   const seasons = getSeasons();
   const gws = getSeasonGameweeks('2025-26');
   const live = getSeasonGameweeks('2026-27');
+  const { replay, freeze } = seasonKindGroups(live);
   const lines = [
     '# FPL Replay',
     '',
@@ -26,8 +34,8 @@ export async function GET() {
     '',
     '- Prefer JSON snapshots over HTML scraping.',
     '- 2025/26 is a reconstructive replay (cutoff = first kickoff minus 90 minutes), not a live two-hour freeze.',
-    '- 2026/27 Gameweeks 1 to 10 are the same kind of reconstructive replay. They were not frozen before the deadline.',
-    '- From Gameweek 11 the 2026/27 pick is frozen before the official deadline. The weekly job aims for about two hours before. An early publish can be replaced once inside that window. Scoring fills official points and does not change the plan hash.',
+    `- ${kindClause(replay, 'a 2026/27 reconstructive replay (cutoff = first kickoff minus 90 minutes).', '2026/27 reconstructive replays (cutoff = first kickoff minus 90 minutes).')} They were not frozen before the deadline.`,
+    `- ${kindClause(freeze, 'a 2026/27 live freeze, locked before the official deadline.', '2026/27 live freezes, locked before the official deadline.')} The weekly job aims for about two hours before. If the deadline passes with no saved squad, that gameweek is published as a reconstructive replay instead. An early publish can be replaced once inside the window. Scoring fills official points and does not change the plan hash.`,
     '- The 2026/27 solver is the public WP-07 bounded search in https://github.com/Al2800/FPL. It is a one-week search after Gameweek 1. Chips are not in the search. Evidence copies the optimiser.',
     '- Same-state evidence matched the optimiser in every 2025/26 gameweek folder. Chips were never played.',
     '- In 2026/27 managers get two of each chip. The first set must be used by the Gameweek 19 deadline, 18:30 GMT on Friday 1 January 2027.',

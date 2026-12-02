@@ -9,6 +9,7 @@ import { LIVE_DOWNLOAD_PATH, REPLAY_DOWNLOAD_PATH } from '@/lib/replay-2025';
 
 const CONTENT_UPDATED = new Date('2026-10-06T00:00:00.000Z');
 const SEASON_2026_UPDATED = new Date('2026-11-18T00:00:00.000Z');
+const LIVE_BACKFILL_UPDATED = new Date('2026-12-02T00:00:00.000Z');
 const INTERNAL_LINKS_UPDATED = new Date('2026-11-26T00:00:00.000Z');
 const GUIDE_UPDATED = new Date('2026-09-09T00:00:00.000Z');
 const SEASON_REVIEW_UPDATED = new Date('2026-09-24T00:00:00.000Z');
@@ -25,12 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const liveWeeks = getSeasonGameweeks('2026-27');
 
   const routes: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: SEASON_2026_UPDATED, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${baseUrl}/seasons`, lastModified: SEASON_2026_UPDATED, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/seasons/2026-27`, lastModified: SEASON_2026_UPDATED, changeFrequency: 'weekly', priority: 0.95 },
+    { url: baseUrl, lastModified: LIVE_BACKFILL_UPDATED, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/seasons`, lastModified: LIVE_BACKFILL_UPDATED, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/seasons/2026-27`, lastModified: LIVE_BACKFILL_UPDATED, changeFrequency: 'weekly', priority: 0.95 },
     {
       url: `${baseUrl}${LIVE_DOWNLOAD_PATH}`,
-      lastModified: SEASON_2026_UPDATED,
+      lastModified: LIVE_BACKFILL_UPDATED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -55,9 +56,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
-    { url: `${baseUrl}/glossary`, lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/glossary`, lastModified: LIVE_BACKFILL_UPDATED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/sims`, lastModified: CONTENT_UPDATED, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${baseUrl}/methods`, lastModified: SEASON_2026_UPDATED, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/methods`, lastModified: LIVE_BACKFILL_UPDATED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/about`, lastModified: SEASON_2026_UPDATED, changeFrequency: 'monthly', priority: 0.5 },
   ];
 
@@ -76,7 +77,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified:
         guide.slug === 'use-fpl-chips-before-they-expire'
           ? INTERNAL_LINKS_UPDATED
-          : (UNCHANGED_GUIDE_DATES[guide.slug] ?? CONTENT_UPDATED),
+          : guide.slug === 'reconstructive-replay' || guide.slug === 'how-freeze-and-hash-work'
+            ? LIVE_BACKFILL_UPDATED
+            : (UNCHANGED_GUIDE_DATES[guide.slug] ?? CONTENT_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.7,
     });
@@ -92,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const gw of liveWeeks) {
     routes.push({
       url: `${baseUrl}/seasons/${gw.season}/gw/${gw.gw}`,
-      lastModified: SEASON_2026_UPDATED,
+      lastModified: gw.gw >= 12 ? LIVE_BACKFILL_UPDATED : SEASON_2026_UPDATED,
       changeFrequency: gw.status === 'completed' ? 'yearly' : 'weekly',
       priority: 0.9,
     });

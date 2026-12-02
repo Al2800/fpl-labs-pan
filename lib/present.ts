@@ -24,6 +24,43 @@ export function datasetKindOf(decision: GameweekDecision): DatasetKind {
   );
 }
 
+export function gwNumberPhrase(numbers: number[]): string {
+  const ordered = [...new Set(numbers)].sort((a, b) => a - b);
+  if (ordered.length === 0) return '';
+  const ranges: Array<[number, number]> = [];
+  for (const gw of ordered) {
+    const last = ranges[ranges.length - 1];
+    if (last && gw === last[1] + 1) last[1] = gw;
+    else ranges.push([gw, gw]);
+  }
+  const parts = ranges.map(([start, end]) => (start === end ? String(start) : `${start} to ${end}`));
+  if (parts.length === 1) return parts[0];
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`;
+  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+}
+
+export function weekLabel(numbers: number[]): string {
+  const phrase = gwNumberPhrase(numbers);
+  return numbers.length === 1 ? `Gameweek ${phrase}` : `Gameweeks ${phrase}`;
+}
+
+export function seasonKindGroups(weeks: GameweekDecision[]): { replay: number[]; freeze: number[] } {
+  const replay: number[] = [];
+  const freeze: number[] = [];
+  for (const week of weeks) {
+    const kind = datasetKindOf(week);
+    if (kind === 'historical-replay') replay.push(week.gw);
+    else if (kind === 'live-freeze') freeze.push(week.gw);
+  }
+  return { replay, freeze };
+}
+
+export function kindClause(numbers: number[], singular: string, plural: string): string {
+  if (numbers.length === 0) return '';
+  if (numbers.length === 1) return `${weekLabel(numbers)} is ${singular}`;
+  return `${weekLabel(numbers)} are ${plural}`;
+}
+
 export function formatUtc(iso: string): string {
   const formatted = new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',

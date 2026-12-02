@@ -1,5 +1,14 @@
 # SEO Changelog
 
+## 2026-12-02
+- Date merged:
+- PR: #24 https://github.com/Al2800/fpl-labs-pan/pull/24
+- Page URL(s) changed: https://www.fplreplay.com/seasons/2026-27, https://www.fplreplay.com/seasons/2026-27/gw/12, https://www.fplreplay.com/seasons/2026-27/gw/13. Also the homepage, https://www.fplreplay.com/seasons, the 2026/27 CSV and JSON download, https://www.fplreplay.com/llms.txt, https://www.fplreplay.com/sitemap.xml, the methods page, the reconstructive-replay and freeze guides, and the glossary note that names how 2026/27 weeks are labelled.
+- Search query or queries that prompted it: 2026/27 gameweek pages stuck at GW11; /seasons/2026-27 is "URL is unknown to Google" in Search Console.
+- GSC numbers at the time: site, last 28 days 4 Nov to 1 Dec 2026: 73 clicks, 25,939 impressions, 0.28% CTR, average position 8.3. Last 7 days: 31 clicks / 13,220 impressions. Previous 7 days: 14 clicks / 5,647 impressions.
+- What changed: Gameweek 12 and Gameweek 13 now build. Both are reconstructive replays (first kickoff minus 90 minutes, not a live freeze). Gameweek 12 is scored on official points (Rogers captain, 40 net). Gameweek 13's deadline passed with no saved freeze, and most matches had not kicked off on 2 Dec 2026, so its points stay pending. Gameweek 14 is not finished and is outside the freeze window, so it is not published. The season page, homepage, download, llms.txt and sitemap list the new weeks. Each new gameweek page links to the previous and next published week. The weekly job now publishes every missed deadline the same way, still freezes the next week live, and fails if the newest published gameweek is more than 8 days behind the API's latest finished gameweek.
+Result (check ~4 weeks after):
+
 ## 2026-12-01
 - Date merged: not merged
 - PR: #23 https://github.com/Al2800/fpl-labs-pan/pull/23

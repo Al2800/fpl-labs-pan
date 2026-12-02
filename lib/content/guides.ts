@@ -73,7 +73,7 @@ export const GUIDES: GuidePage[] = [
     description:
       'A reconstructive replay rebuilds pre-deadline inputs after the season. It is not the same as locking odds and minutes two hours before a live deadline.',
     answer:
-      'A reconstructive replay rebuilds what the lab could have known before a historical deadline, then scores the plan on official points. The cutoff is first kickoff minus 90 minutes. That is how 2025/26 was built, and how 2026/27 Gameweeks 1 to 10 were built. From Gameweek 11 the 2026/27 pick is frozen before the official deadline and hashed.',
+      'A reconstructive replay rebuilds what the lab could have known before a historical deadline, then scores the plan on official points. The cutoff is first kickoff minus 90 minutes. That is how 2025/26 was built, and how any 2026/27 gameweek is built when the deadline passed with no saved freeze. A live freeze is locked before the official deadline and hashed.',
     sections: [
       {
         heading: 'What is rebuilt',
@@ -92,7 +92,7 @@ export const GUIDES: GuidePage[] = [
     faqs: [
       {
         q: 'Is this the same as a two-hour freeze?',
-        a: 'No. A live freeze locks the plan about two hours before the deadline and keeps the hash. 2025/26, and 2026/27 Gameweeks 1 to 10, say reconstructive replay on the trust strip. They were not frozen before the deadline.',
+        a: 'No. A live freeze locks the plan about two hours before the deadline and keeps the hash. 2025/26 says reconstructive replay on the trust strip. A 2026/27 gameweek says the same when its deadline passed with no saved freeze. Those pages were not frozen before the deadline.',
       },
     ],
     related: [
@@ -107,7 +107,7 @@ export const GUIDES: GuidePage[] = [
     description:
       'Each published plan has a JSON twin and a SHA-256 hash so humans and agents can download the same object the page was built from.',
     answer:
-      'Every gameweek page has a JSON snapshot at the same URL plus /snapshot.json. The trust strip shows the cutoff time and a shortened SHA-256. Download the file to inspect the squad, transfers and limitations. A live 2026/27 week freezes about two hours before the deadline. 2025/26, and 2026/27 Gameweeks 1 to 10, are reconstructive.',
+      'Every gameweek page has a JSON snapshot at the same URL plus /snapshot.json. The trust strip shows the cutoff time and a shortened SHA-256. Download the file to inspect the squad, transfers and limitations. A live 2026/27 week freezes about two hours before the deadline. 2025/26 is reconstructive. A 2026/27 gameweek is reconstructive too when the deadline passed with no saved freeze.',
     sections: [
       {
         heading: 'For humans',

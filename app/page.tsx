@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getFeaturedGameweek, getSeasonIndex } from '@/lib/data';
+import { getFeaturedGameweek, getSeasonGameweeks, getSeasonIndex } from '@/lib/data';
 import { ArmsComparisonTable } from '@/components/ArmsComparisonTable';
 import {
   CHIP_HUBS,
@@ -8,6 +8,8 @@ import {
   gameweekAnswer,
   gameweekHeading,
   gameweekPath,
+  kindClause,
+  seasonKindGroups,
   seasonLabel,
   statusLabel,
 } from '@/lib/present';
@@ -16,6 +18,8 @@ import { GUIDES } from '@/lib/content/guides';
 export default function HomePage() {
   const featured = getFeaturedGameweek();
   const live = getSeasonIndex('2026-27');
+  const liveWeeks = getSeasonGameweeks('2026-27');
+  const { replay, freeze } = seasonKindGroups(liveWeeks);
   const answer = gameweekAnswer(featured);
   const kind = datasetKindOf(featured);
   const featuredPoints = featured.validatedPlan.realisedSquadTotalPoints;
@@ -28,9 +32,10 @@ export default function HomePage() {
         </h1>
         <p className="text-neutral-700 leading-relaxed max-w-3xl">
           FPL Replay publishes the team, captain, transfers and chip call for each gameweek, then
-          scores them on official points. 2026/27 is the current season. Gameweeks 1 to 10 were
-          rebuilt after the matches. From Gameweek 11 the pick is frozen before the deadline. 2025/26
-          stays up as a settled reconstructive replay.
+          scores them on official points. 2026/27 is the current season.{' '}
+          {kindClause(replay, 'a reconstructive replay.', 'reconstructive replays.')}{' '}
+          {kindClause(freeze, 'a live freeze.', 'live freezes.')} 2025/26 stays up as a settled
+          reconstructive replay.
         </p>
       </header>
 
