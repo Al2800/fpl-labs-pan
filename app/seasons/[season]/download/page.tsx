@@ -17,7 +17,16 @@ import {
   getReplayDigest,
   listReplayWeeks,
 } from '@/lib/replay-2025';
-import { DATASET_LICENSE_URL, absoluteUrl, breadcrumbList, seasonLabel, seasonPath } from '@/lib/present';
+import { getSeasonGameweeks } from '@/lib/data';
+import {
+  DATASET_LICENSE_URL,
+  absoluteUrl,
+  breadcrumbList,
+  kindClause,
+  seasonKindGroups,
+  seasonLabel,
+  seasonPath,
+} from '@/lib/present';
 
 interface PageProps {
   params: Promise<{ season: string }>;
@@ -38,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : 'FPL 2025/26 replay dataset download';
   const description =
     season === LIVE_SEASON_ID
-      ? 'Download the FPL Replay 2026/27 season as CSV or JSON: captain, points, transfers and hits. Gameweeks 1 to 10 are a reconstructive replay. Later weeks are frozen before the deadline.'
+      ? 'Download the FPL Replay 2026/27 season as CSV or JSON: captain, points, transfers and hits. Each row is a reconstructive replay or a live freeze. A blank points cell means that gameweek is not final.'
       : 'Download the FPL Replay 2025/26 season as CSV or JSON: captain, points, transfers, hits and bench points for all 38 gameweeks.';
   const path = `/seasons/${season}/download`;
   return {
@@ -55,6 +64,7 @@ export default async function ReplayDownloadPage({ params }: PageProps) {
   const live = season === LIVE_SEASON_ID;
   if (!live) getReplayDigest();
   const weeks = listReplayWeeks(season);
+  const groups = live ? seasonKindGroups(getSeasonGameweeks(season)) : null;
   const label = seasonLabel(season);
   const fields = fieldDictionary(season);
   const csvPath = live ? LIVE_CSV_PATH : REPLAY_CSV_PATH;
@@ -126,7 +136,7 @@ export default async function ReplayDownloadPage({ params }: PageProps) {
         </h1>
         <p className="text-neutral-800 leading-relaxed">
           {live
-            ? `This file has ${weeks.length} gameweeks, one row each. Gameweeks 1 to 10 were rebuilt after the matches. Later rows are frozen before the deadline, and a blank points cell means that gameweek is not final. Scored weeks add to ${optimiserTotal} net points for the optimiser and ${templateTotal} for the template. No chip was played.`
+            ? `This file has ${weeks.length} gameweeks, one row each. ${kindClause(groups?.replay ?? [], 'a reconstructive replay.', 'reconstructive replays.')} ${kindClause(groups?.freeze ?? [], 'a live freeze.', 'live freezes.')} A blank points cell means that gameweek is not final. Scored weeks add to ${optimiserTotal} net points for the optimiser and ${templateTotal} for the template. No chip was played.`
             : `This is the full ${label} reconstructive replay in one file: ${weeks.length} gameweeks, one row each. The optimiser scored ${optimiserTotal} net points and the template scored ${templateTotal}. No chip was played. The files are built from the per-gameweek JSON already on this site.`}
         </p>
       </header>

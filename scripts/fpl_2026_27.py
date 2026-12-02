@@ -6,10 +6,12 @@ search, plus the 2026/27 initial-squad policy). Points come from the public
 FPL API. Nothing in the published squad is typed in by hand.
 
 Gameweeks 1 to 10 are reconstructive: the cutoff is first kickoff minus 90
-minutes, and the file is built after the matches. Gameweek 11 onwards is a
-live freeze. The hash covers the squad, captain, transfers, chip, bank, hit
-and projection. Scoring fills official points afterwards and does not change
-that hash.
+minutes, and the file is built after the matches. A later gameweek is a live
+freeze only when the squad is locked before the deadline. If that deadline
+passes with no saved squad, the gameweek is published as a reconstructive
+replay too, with the same cutoff, and it is never labelled as a live freeze.
+The hash covers the squad, captain, transfers, chip, bank, hit and projection.
+Scoring fills official points afterwards and does not change that hash.
 
 Forecast, recorded so a later run can reproduce it:
 
@@ -34,12 +36,15 @@ Commands:
   python scripts/fpl_2026_27.py score
   python scripts/fpl_2026_27.py tick
 
-tick is the weekly job. It scores a finished, data-checked gameweek that
-already has a pick, and it freezes the next gameweek when the deadline is
-about 2 to 2.75 hours away (or sooner, if that window was missed and the
-deadline has not passed). It will not invent a pick after the deadline.
-If the previous gameweek has no saved squad, tick skips that freeze. It
-does not backfill the gap.
+tick is the weekly job. It publishes every gameweek whose deadline has passed
+and has no saved file, as a reconstructive replay, in order, so a missed
+window does not leave a hole. It then scores a finished, data-checked
+gameweek that already has a pick. It still freezes the next gameweek live
+when the deadline is about 2 to 2.75 hours away (or sooner, if that window
+was missed and the deadline has not passed). A live freeze still needs the
+previous squad on disk. It will not label a post-deadline rebuild as a live
+freeze. If the newest published gameweek is more than 8 days behind the FPL
+API's latest finished gameweek, tick exits with an error.
 """
 
 from __future__ import annotations
@@ -66,6 +71,7 @@ START_PRIOR_MATCHES = 2.0
 HORIZON = 6
 DISCOUNTS = [1.0, 0.9, 0.81, 0.729, 0.6561, 0.59049]
 SOLVER_MAX_HIT_TRANSFERS = 1
+STALL_LIMIT = timedelta(days=8)
 API = "https://fantasy.premierleague.com/api"
 
 REPO = Path(__file__).resolve().parents[1]
@@ -150,6 +156,135 @@ def parse_time(value: str) -> datetime:
 
 def iso(value: datetime) -> str:
     return value.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def english_date(value: datetime) -> str:
+    when = value.astimezone(timezone.utc)
+    return f"{when.day} {when.strftime('%B')} {when.year}"
+
+
+def gw_number_phrase(numbers: list[int]) -> str:
+    ordered = sorted(set(numbers))
+    if not ordered:
+        return ""
+    ranges: list[tuple[int, int]] = []
+    for gw in ordered:
+        if ranges and gw == ranges[-1][1] + 1:
+            ranges[-1] = (ranges[-1][0], gw)
+        else:
+            ranges.append((gw, gw))
+    parts = [str(start) if start == end else f"{start} to {end}" for start, end in ranges]
+    if len(parts) == 1:
+        return parts[0]
+    if len(parts) == 2:
+        return f"{parts[0]} and {parts[1]}"
+    return ", ".join(parts[:-1]) + f" and {parts[-1]}"
+
+
+def week_label(numbers: list[int]) -> str:
+    phrase = gw_number_phrase(numbers)
+    if len(numbers) == 1:
+        return f"Gameweek {phrase}"
+    return f"Gameweeks {phrase}"
+
+
+def kind_sentence(numbers: list[int], singular: str, plural: str) -> str:
+    if not numbers:
+        return ""
+    if len(numbers) == 1:
+        return f"{week_label(numbers)} is {singular}"
+    return f"{week_label(numbers)} are {plural}"
+
+
+def season_summary(decisions: list[dict[str, Any]]) -> str:
+    replay_scored: list[int] = []
+    replay_pending: list[int] = []
+    live_scored: list[int] = []
+    live_pending: list[int] = []
+    scored = 0
+    for decision in decisions:
+        pending = decision["validatedPlan"]["realisedSquadTotalPoints"] is None
+        kind = decision["datasetKind"]
+        gw = int(decision["gw"])
+        if not pending:
+            scored += 1
+        if kind == "historical-replay":
+            (replay_pending if pending else replay_scored).append(gw)
+        elif kind == "live-freeze":
+            (live_pending if pending else live_scored).append(gw)
+    sentences = [
+        kind_sentence(
+            replay_scored,
+            "a reconstructive replay, scored on official points.",
+            "reconstructive replays, scored on official points.",
+        ),
+        kind_sentence(
+            replay_pending,
+            "a reconstructive replay with points still pending.",
+            "reconstructive replays with points still pending.",
+        ),
+        kind_sentence(live_scored, "a live freeze.", "live freezes."),
+        kind_sentence(
+            live_pending,
+            "a live freeze with points still pending.",
+            "live freezes with points still pending.",
+        ),
+        f"The totals below add the {scored} scored weeks. No chip is in the search.",
+    ]
+    return " ".join(sentence for sentence in sentences if sentence)
+
+
+def missing_after_deadline(events: list[dict[str, Any]], published: set[int], built_at: datetime) -> list[int]:
+    """Gameweeks whose deadline has passed and which have no saved file."""
+    missing: list[int] = []
+    for event in sorted(events, key=lambda row: int(row["id"])):
+        gw = int(event["id"])
+        if gw in published:
+            continue
+        if parse_time(event["deadline_time"]) > built_at:
+            continue
+        missing.append(gw)
+    return missing
+
+
+def publish_lag_message(published: list[dict[str, Any]], events: list[dict[str, Any]]) -> str | None:
+    """Error when the newest published gameweek is more than 8 days behind.
+
+    The comparison is the official deadline of the newest saved gameweek
+    against the deadline of the FPL API's latest finished gameweek. A newer
+    published gameweek, including a live freeze that is not finished yet, is
+    not behind.
+    """
+    finished = [event for event in events if event.get("finished")]
+    if not finished:
+        return None
+    latest = max(finished, key=lambda event: int(event["id"]))
+    latest_gw = int(latest["id"])
+    latest_deadline = parse_time(str(latest["deadline_time"]))
+    if not published:
+        return (
+            f"Stall: no gameweek is published, but the FPL API's latest finished "
+            f"gameweek is GW{latest_gw} (deadline {iso(latest_deadline)}). "
+            f"The weekly job has to publish the missing finished gameweeks. "
+            f"It stops here so the gap cannot sit quietly."
+        )
+    newest = max(published, key=lambda row: int(row["gw"]))
+    newest_gw = int(newest["gw"])
+    if newest_gw >= latest_gw:
+        return None
+    newest_deadline = parse_time(str(newest["officialDeadline"]))
+    gap = latest_deadline - newest_deadline
+    if gap <= STALL_LIMIT:
+        return None
+    hours = gap.seconds // 3600
+    return (
+        f"Stall: the newest published gameweek is GW{newest_gw} "
+        f"(deadline {iso(newest_deadline)}), but the FPL API's latest finished "
+        f"gameweek is GW{latest_gw} (deadline {iso(latest_deadline)}). "
+        f"That is {gap.days} days and {hours} hours behind, more than 8 days. "
+        f"The weekly job has to publish the missing finished gameweeks. "
+        f"It stops here so the gap cannot sit quietly."
+    )
 
 
 def sha256(payload: Any) -> str:
@@ -248,11 +383,22 @@ def club_from_history(row: dict[str, Any], fixtures_by_id: dict[int, dict[str, A
     return int(fixture["team_h"] if row["was_home"] else fixture["team_a"])
 
 
-def price_and_club(summary: dict[str, Any], gw: int, fixtures_by_id: dict[int, dict[str, Any]], live_mode: bool, element: dict[str, Any]) -> tuple[float, int] | None:
+def price_and_club(
+    summary: dict[str, Any],
+    gw: int,
+    fixtures_by_id: dict[int, dict[str, Any]],
+    live_mode: bool,
+    element: dict[str, Any],
+    current_if_unplayed: bool = False,
+) -> tuple[float, int] | None:
     exact = history_rows(summary, exact_round=gw)
     if exact:
         row = exact[-1]
         return round(int(row["value"]) / 10, 1), club_from_history(row, fixtures_by_id)
+    # A gameweek that has not been played yet has no history row. The official
+    # price for that gameweek is the current price, set at the deadline.
+    if current_if_unplayed:
+        return round(int(element["now_cost"]) / 10, 1), int(element["team"])
     earlier = history_rows(summary, before_round=gw)
     if earlier:
         earlier.sort(key=lambda item: int(item["round"]))
@@ -413,7 +559,14 @@ class SquadState:
         )
 
 
-def market_for_gw(api: dict[str, Any], lab: dict[str, Any], gw: int, live_mode: bool, purchase: dict[str, float] | None = None) -> dict[str, dict[str, Any]]:
+def market_for_gw(
+    api: dict[str, Any],
+    lab: dict[str, Any],
+    gw: int,
+    live_mode: bool,
+    purchase: dict[str, float] | None = None,
+    current_if_unplayed: bool = False,
+) -> dict[str, dict[str, Any]]:
     by_code, fallbacks = prior_index(lab["prior"])
     rows: dict[str, dict[str, Any]] = {}
     for pid, element in api["elements"].items():
@@ -421,7 +574,9 @@ def market_for_gw(api: dict[str, Any], lab: dict[str, Any], gw: int, live_mode: 
         if position is None:
             continue
         summary = api["summaries"][pid]
-        placed = price_and_club(summary, gw, api["fixtures_by_id"], live_mode, element)
+        placed = price_and_club(
+            summary, gw, api["fixtures_by_id"], live_mode, element, current_if_unplayed
+        )
         if placed is None:
             continue
         cost, club_id = placed
@@ -625,7 +780,7 @@ def score_plan(lab: dict[str, Any], starting: list[dict[str, Any]], bench: list[
     return int(total) - int(hit), subbed
 
 
-def player_card(row: dict[str, Any], api: dict[str, Any], gw: int, points: dict[int, dict[str, int]], *, captain: bool = False, vice: bool = False, bench_order: int | None = None) -> dict[str, Any]:
+def player_card(row: dict[str, Any], api: dict[str, Any], gw: int, points: dict[int, dict[str, int]], *, captain: bool = False, vice: bool = False, bench_order: int | None = None, show_ownership: bool = False) -> dict[str, Any]:
     element = row["element"]
     week_fixtures = fixtures_for(int(row["club_id"]), gw, api["fixtures"])
     opponent, home, fdr = opponent_label(int(row["club_id"]), week_fixtures, api["teams"])
@@ -646,7 +801,7 @@ def player_card(row: dict[str, Any], api: dict[str, Any], gw: int, points: dict[
         "isHome": home,
         "fixtureDifficulty": fdr,
     }
-    if gw >= 11 and element.get("selected_by_percent") not in (None, ""):
+    if show_ownership and element.get("selected_by_percent") not in (None, ""):
         card["selectedByPercent"] = float(element["selected_by_percent"])
     if captain:
         card["isCaptain"] = True
@@ -702,7 +857,15 @@ def plan_phrase(actions: list[dict[str, Any]], hit: int) -> str:
     return f"{count}{hit_bit} ({pairs})"
 
 
-def limitations_for(kind: str, official: str, cutoff: str, built_at: str, freeze_mode: str = "") -> list[str]:
+def limitations_for(
+    kind: str,
+    official: str,
+    cutoff: str,
+    built_at: str,
+    freeze_mode: str = "",
+    built_label: str = "18 November 2026",
+    points_pending: bool = False,
+) -> list[str]:
     shared = [
         "The forecast blends the lab's published 2025/26 points-per-90 prior with official minutes from earlier gameweeks only, then scales it by official fixture difficulty. Odds, ratings and the evidence ledger are not in this input.",
         "Chips are not in the search. A single-gameweek solver would spend Triple Captain on the first strong captain.",
@@ -712,10 +875,18 @@ def limitations_for(kind: str, official: str, cutoff: str, built_at: str, freeze
         "Selling prices follow the official half-profit rule from the purchase price stored on this squad.",
     ]
     if kind == "historical-replay":
-        shared.insert(
-            0,
-            "This is a reconstructive replay. The cutoff is first kickoff minus 90 minutes. The file was built on 18 November 2026, after these matches, and was not frozen before the deadline.",
-        )
+        if points_pending:
+            opening = (
+                "This is a reconstructive replay. The cutoff is first kickoff minus 90 minutes. "
+                f"The deadline passed with no live freeze. The file was built on {built_label} from pre-deadline inputs, "
+                "and it was not frozen before the deadline. Official points are added when FPL marks the gameweek final."
+            )
+        else:
+            opening = (
+                "This is a reconstructive replay. The cutoff is first kickoff minus 90 minutes. "
+                f"The file was built on {built_label}, after these matches, and was not frozen before the deadline."
+            )
+        shared.insert(0, opening)
         shared.insert(
             1,
             "Injury and team news were not available as a pre-deadline snapshot, so every listed player was treated as available.",
@@ -780,7 +951,7 @@ def arm_summary(arm_id: str, plan: dict[str, Any], actions: list[dict[str, Any]]
     }
 
 
-def build_validated(api: dict[str, Any], market: dict[str, dict[str, Any]], selected: dict[str, Any], gw: int, points: dict[int, dict[str, int]], state_before: SquadState, *, arm_name: str, projected: float) -> tuple[dict[str, Any], int | None, bool]:
+def build_validated(api: dict[str, Any], market: dict[str, dict[str, Any]], selected: dict[str, Any], gw: int, points: dict[int, dict[str, int]], state_before: SquadState, *, arm_name: str, projected: float, show_ownership: bool = False) -> tuple[dict[str, Any], int | None, bool]:
     lineup = selected["lineup"]
     hit = int(selected.get("hit_cost") or 0)
     actions = transfer_actions(selected, market, api)
@@ -806,11 +977,12 @@ def build_validated(api: dict[str, Any], market: dict[str, dict[str, Any]], sele
             points,
             captain=pid == captain_id,
             vice=pid == vice_id,
+            show_ownership=show_ownership,
         )
         for pid in starting_ids
     ]
     bench = [
-        player_card(market[pid], api, gw, points, bench_order=index + 1)
+        player_card(market[pid], api, gw, points, bench_order=index + 1, show_ownership=show_ownership)
         for index, pid in enumerate(bench_ids)
     ]
     captain = next(card for card in starting if card.get("isCaptain"))
@@ -844,11 +1016,11 @@ def build_validated(api: dict[str, Any], market: dict[str, dict[str, Any]], sele
         "realisedSquadTotalPoints": realised,
     }
     validated["transfersIn"] = [
-        player_card(market[str(move["player_in_id"])], api, gw, points)
+        player_card(market[str(move["player_in_id"])], api, gw, points, show_ownership=show_ownership)
         for move in selected.get("transfers") or []
     ]
     validated["transfersOut"] = [
-        player_card(market[str(move["player_out_id"])], api, gw, points)
+        player_card(market[str(move["player_out_id"])], api, gw, points, show_ownership=show_ownership)
         for move in selected.get("transfers") or []
     ]
     return validated, realised, subbed
@@ -877,6 +1049,8 @@ def decision_document(
     tpl_state: SquadState,
     lab: dict[str, Any],
     model_note: str,
+    built_label: str = "18 November 2026",
+    points_pending: bool = False,
 ) -> dict[str, Any]:
     plan = optimiser
     actions = plan["transferActions"]
@@ -965,7 +1139,12 @@ def decision_document(
         if kind == "historical-replay"
         else f"Gameweek {gw} live freeze"
     )
-    status = "completed" if optimiser_points is not None else "upcoming"
+    if optimiser_points is not None:
+        status = "completed"
+    elif points_pending:
+        status = "live"
+    else:
+        status = "upcoming"
     return {
         "season": SEASON,
         "gw": gw,
@@ -995,7 +1174,13 @@ def decision_document(
             "labCommit": lab["commit"],
             "officialDeadline": iso(official_deadline),
             "limitations": limitations_for(
-                kind, iso(official_deadline), iso(deadline), iso(built_at), freeze_mode
+                kind,
+                iso(official_deadline),
+                iso(deadline),
+                iso(built_at),
+                freeze_mode,
+                built_label,
+                points_pending,
             ),
         },
         "validatedPlan": plan,
@@ -1037,6 +1222,7 @@ def load_decision(gw: int) -> dict[str, Any] | None:
 
 def write_index() -> None:
     rows = []
+    decisions = []
     files = sorted(OUT_DIR.glob("gw-*.json"))
     optimiser_points = 0
     template_points = 0
@@ -1044,6 +1230,7 @@ def write_index() -> None:
     scored = 0
     for path in files:
         decision = json.loads(path.read_text())
+        decisions.append(decision)
         plan = decision["validatedPlan"]
         template = next(arm["realisedPoints"] for arm in decision["arms"] if arm["id"] == "baseline")
         evidence = next(arm["realisedPoints"] for arm in decision["arms"] if arm["id"] == "agent")
@@ -1072,11 +1259,7 @@ def write_index() -> None:
         "id": SEASON,
         "kind": "live-freeze",
         "title": "FPL 2026/27: Team, Captain and Transfers",
-        "summary": (
-            f"Gameweeks 1 to 10 are a reconstructive replay, scored on official points. "
-            f"From Gameweek 11 the pick is frozen before the deadline. "
-            f"The totals below add the {scored} scored weeks. No chip is in the search."
-        ),
+        "summary": season_summary(decisions),
         "gameweeks": len(rows),
         "optimiserPoints": optimiser_points,
         "templatePoints": template_points,
@@ -1156,20 +1339,29 @@ def build_gameweek(api: dict[str, Any], lab: dict[str, Any], gw: int, built_at: 
     kickoff = first_kickoff(gw, api["fixtures"])
     cutoff = kickoff - timedelta(minutes=90)
     finished = bool(event.get("finished") and event.get("data_checked"))
+    deadline_passed = official <= built_at
     existing = load_decision(gw)
-    if finished and gw >= 11 and existing is None:
-        raise SystemExit(f"Gameweek {gw} is already finished and was not frozen. Refusing to backfill a live pick.")
+    # A deadline that passed with no saved squad is a reconstructive replay.
+    # It is not relabelled as a live freeze. Gameweeks 1 to 10 stay on the
+    # same path they were first built with.
+    missed = existing is None and deadline_passed
+    reconstructive = missed or (finished and gw <= 10)
     if not finished and existing and existing["provenance"].get("freezeMode") == "deadline-window" and not allow_early:
         print(f"GW{gw} already frozen in the deadline window", flush=True)
         return
-    live_mode = not finished
-    kind = "historical-replay" if finished and gw <= 10 else "live-freeze"
-    if finished and gw <= 10:
+    if reconstructive:
+        live_mode = False
+        kind = "historical-replay"
         freeze_mode = "reconstructive"
         frozen_at = cutoff
         deadline = cutoff
+        built_label = "18 November 2026" if gw <= 10 else english_date(built_at)
+        points_pending = not finished
     else:
+        live_mode = True
         kind = "live-freeze"
+        built_label = english_date(built_at)
+        points_pending = False
         remaining = official - built_at
         if remaining.total_seconds() <= 0:
             raise SystemExit(f"Gameweek {gw} deadline has passed ({iso(official)}). Not freezing a pick.")
@@ -1207,7 +1399,14 @@ def build_gameweek(api: dict[str, Any], lab: dict[str, Any], gw: int, built_at: 
         template_sub = subbed
     else:
         opt_before, tpl_before = previous_state(gw)
-        market = market_for_gw(api, lab, gw, live_mode, {**opt_before.purchase, **tpl_before.purchase})
+        market = market_for_gw(
+            api,
+            lab,
+            gw,
+            live_mode,
+            {**opt_before.purchase, **tpl_before.purchase},
+            current_if_unplayed=reconstructive and not finished,
+        )
         for pid, price in {**opt_before.purchase, **tpl_before.purchase}.items():
             if pid in market:
                 market[pid]["purchase_price"] = price
@@ -1225,6 +1424,7 @@ def build_gameweek(api: dict[str, Any], lab: dict[str, Any], gw: int, built_at: 
             opt_before,
             arm_name="optimiser",
             projected=projected_from_selected(opt_selected),
+            show_ownership=kind == "live-freeze",
         )
         template_validated, template_points, template_sub = build_validated(
             api,
@@ -1235,6 +1435,7 @@ def build_gameweek(api: dict[str, Any], lab: dict[str, Any], gw: int, built_at: 
             tpl_before,
             arm_name="baseline",
             projected=projected_from_selected(tpl_selected),
+            show_ownership=kind == "live-freeze",
         )
         opt_after = apply_selected(opt_before, opt_selected, market)
         tpl_after = apply_selected(tpl_before, tpl_selected, market)
@@ -1257,6 +1458,8 @@ def build_gameweek(api: dict[str, Any], lab: dict[str, Any], gw: int, built_at: 
         tpl_state=tpl_after,
         lab=lab,
         model_note=model_note,
+        built_label=built_label,
+        points_pending=points_pending,
     )
     write_json(OUT_DIR / f"gw-{gw:02d}.json", document)
     print(
@@ -1340,6 +1543,18 @@ def rescore(api: dict[str, Any], lab: dict[str, Any]) -> int:
         if opt_sub:
             bits.append("Automatic substitutions changed the scoring eleven. The points use the official rules.")
         decision["summaryAnalysis"]["executiveSummary"] = " ".join(bits)
+        if kind == "historical-replay":
+            limitations = decision["provenance"].get("limitations") or []
+            if limitations and "Official points are added when FPL marks the gameweek final." in limitations[0]:
+                marker = "The file was built on "
+                built_on = "the recorded build date"
+                start = limitations[0].find(marker)
+                if start != -1:
+                    built_on = limitations[0][start + len(marker):].split(" from pre-deadline inputs", 1)[0]
+                limitations[0] = (
+                    "This is a reconstructive replay. The cutoff is first kickoff minus 90 minutes. "
+                    f"The file was built on {built_on}, after these matches, and was not frozen before the deadline."
+                )
         after_hash = decision["provenance"]["snapshotHash"]
         if after_hash != before_hash:
             raise SystemExit(f"Scoring changed the GW{gw} hash. Aborting.")
@@ -1364,46 +1579,81 @@ def next_unfrozen(api: dict[str, Any], built_at: datetime) -> int | None:
     return None
 
 
+def published_for_lag() -> list[dict[str, Any]]:
+    rows = []
+    for path in sorted(OUT_DIR.glob("gw-*.json")):
+        decision = json.loads(path.read_text())
+        rows.append(
+            {
+                "gw": int(decision["gw"]),
+                "officialDeadline": decision.get("provenance", {}).get("officialDeadline") or decision["deadline"],
+            }
+        )
+    return rows
+
+
+def backfill_missed(api: dict[str, Any], lab: dict[str, Any], built_at: datetime) -> int:
+    """Publish every passed deadline that has no file, as a reconstructive replay."""
+    published = {int(row["gw"]) for row in published_for_lag()}
+    missing = missing_after_deadline(api["bootstrap"]["events"], published, built_at)
+    if not missing:
+        print("no missed gameweek to publish", flush=True)
+        return 0
+    print(
+        "publishing missed gameweeks as reconstructive replays: "
+        + ", ".join(f"GW{gw}" for gw in missing),
+        flush=True,
+    )
+    for gw in missing:
+        build_gameweek(api, lab, gw, built_at, allow_early=False)
+    return len(missing)
+
+
+def enforce_publish_lag(api: dict[str, Any]) -> None:
+    message = publish_lag_message(published_for_lag(), api["bootstrap"]["events"])
+    if not message:
+        return
+    print(message, flush=True)
+    raise SystemExit(message)
+
+
 def tick(api: dict[str, Any], lab: dict[str, Any], built_at: datetime) -> None:
+    backfill_missed(api, lab, built_at)
     rescore(api, lab)
     gw = next_unfrozen(api, built_at)
     if gw is None:
         print("no future gameweek to freeze", flush=True)
-        return
-    # A later week is only honest if the previous squad was saved before its
-    # own deadline. A missing file means that week was never frozen, so the
-    # chain stops. Do not rebuild it from today's API.
-    if gw > 1:
-        previous = load_decision(gw - 1)
-        if previous is None or "managerState" not in previous:
-            print(
-                f"GW{gw} skipped. GW{gw - 1} has no saved squad, so this pick "
-                "cannot be frozen from a pre-deadline chain. Not backfilling.",
-                flush=True,
-            )
-            return
-    existing = load_decision(gw)
-    event = event_by_id(api["bootstrap"])[gw]
-    remaining = parse_time(event["deadline_time"]) - built_at
-    in_window = timedelta(hours=2) <= remaining <= timedelta(hours=2, minutes=45)
-    catch_up = remaining < timedelta(hours=2)
-    replace_early = (
-        existing is not None
-        and existing["provenance"].get("freezeMode") == "early-publish"
-        and remaining <= timedelta(hours=2, minutes=45)
-    )
-    if existing and existing["provenance"].get("freezeMode") == "deadline-window":
-        print(f"GW{gw} deadline freeze already stored", flush=True)
-        return
-    if not existing and not in_window and not catch_up:
-        print(f"GW{gw} deadline in {remaining}. Waiting for the 2 hour window.", flush=True)
-        return
-    if existing and not replace_early:
-        print(f"GW{gw} early freeze stands until the deadline window", flush=True)
-        return
-    # A catch-up or window freeze must chain from the previous saved squad.
-    build_gameweek(api, lab, gw, built_at, allow_early=False)
+    elif gw > 1 and (
+        (previous := load_decision(gw - 1)) is None or "managerState" not in previous
+    ):
+        # The missed week should already have been published above. If it is
+        # still absent, a live freeze would skip a squad, so it waits.
+        print(
+            f"GW{gw} not frozen. GW{gw - 1} has no saved squad, so this pick "
+            "cannot chain from the previous gameweek.",
+            flush=True,
+        )
+    else:
+        existing = load_decision(gw)
+        event = event_by_id(api["bootstrap"])[gw]
+        remaining = parse_time(event["deadline_time"]) - built_at
+        in_window = timedelta(hours=2) <= remaining <= timedelta(hours=2, minutes=45)
+        catch_up = remaining < timedelta(hours=2)
+        replace_early = (
+            existing is not None
+            and existing["provenance"].get("freezeMode") == "early-publish"
+            and remaining <= timedelta(hours=2, minutes=45)
+        )
+        if existing and existing["provenance"].get("freezeMode") == "deadline-window":
+            print(f"GW{gw} deadline freeze already stored", flush=True)
+        elif not existing and not in_window and not catch_up:
+            print(f"GW{gw} deadline in {remaining}. Waiting for the 2 hour window.", flush=True)
+        elif existing and not replace_early:
+            print(f"GW{gw} early freeze stands until the deadline window", flush=True)
+        else:
+            build_gameweek(api, lab, gw, built_at, allow_early=False)
     write_index()
+    enforce_publish_lag(api)
 
 
 def main() -> int:
@@ -1433,8 +1683,10 @@ def main() -> int:
             raise SystemExit("No gameweek to freeze")
         build_gameweek(api, lab, gw, built_at, allow_early=args.allow_early)
         write_index()
+        enforce_publish_lag(api)
     elif args.command == "score":
         rescore(api, lab)
+        enforce_publish_lag(api)
     elif args.command == "tick":
         tick(api, lab, built_at)
     return 0

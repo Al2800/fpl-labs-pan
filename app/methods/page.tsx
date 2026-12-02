@@ -68,8 +68,9 @@ subject to
         <p className="text-neutral-800 leading-relaxed">
           A live week locks the plan about two hours before the official deadline, hashes the JSON,
           and does not edit the squad after that. Scoring only fills official points. The 2025/26
-          pages, and 2026/27 Gameweeks 1 to 10, use a reconstructed cutoff (first kickoff minus 90
-          minutes) built after the matches. They were not frozen before the deadline. Private bank,
+          pages use a reconstructed cutoff (first kickoff minus 90 minutes) built after the matches.
+          A 2026/27 gameweek uses that same cutoff when its deadline passed with no saved freeze.
+          Those pages were not frozen before the deadline. Private bank,
           exact pre-deadline prices and timestamped odds were not archived for 2025/26.
           See{' '}
           <Link href="/guides/reconstructive-replay" className="underline underline-offset-2">

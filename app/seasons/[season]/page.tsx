@@ -7,8 +7,11 @@ import {
   DATASET_LICENSE_URL,
   absoluteUrl,
   breadcrumbList,
+  datasetKindOf,
   gameweekPath,
   jsonAlternate,
+  kindClause,
+  seasonKindGroups,
   seasonLabel,
   seasonPath,
   seasonSnapshotPath,
@@ -55,6 +58,8 @@ export default async function SeasonHubPage({ params }: PageProps) {
   const isReplay = index.kind === 'historical-replay';
   const isLiveSeason = season === '2026-27';
   const scored = index.rows.filter((row) => row.points !== null).length;
+  const { replay, freeze } = isLiveSeason ? seasonKindGroups(weeks) : { replay: [], freeze: [] };
+  const kindByGw = new Map(weeks.map((week) => [week.gw, datasetKindOf(week)]));
 
   return (
     <div className="space-y-8">
@@ -146,14 +151,17 @@ export default async function SeasonHubPage({ params }: PageProps) {
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">How to read this season</h2>
           <p className="text-neutral-800 leading-relaxed">
-            Gameweeks 1 to 10 were rebuilt after the matches. The cutoff is first kickoff minus 90
-            minutes, the same rule as the 2025/26 replay. Those pages are not a live freeze.
+            {kindClause(replay, 'a reconstructive replay.', 'reconstructive replays.')} The cutoff
+            is first kickoff minus 90 minutes, the same rule as the 2025/26 replay.{' '}
+            {replay.length === 1 ? 'That page was' : 'Those pages were'} not frozen before the
+            deadline.
           </p>
           <p className="text-neutral-800 leading-relaxed">
-            From Gameweek 11 the pick is frozen before the official deadline and hashed. The weekly
-            job locks the next plan about two hours before the deadline, then fills official points
-            once FPL marks the gameweek final. The totals above add the {scored} scored weeks. No
-            chip is in the search.
+            {kindClause(freeze, 'a live freeze.', 'live freezes.')} The squad was locked before the
+            official deadline and hashed. The weekly job locks the next plan about two hours before
+            the deadline. If that window is missed, the gameweek is published afterwards as a
+            reconstructive replay, and it is scored on official points once FPL marks it final. The
+            totals above add the {scored} scored weeks. No chip is in the search.
           </p>
         </section>
       ) : (
@@ -227,6 +235,13 @@ export default async function SeasonHubPage({ params }: PageProps) {
                     >
                       GW{row.gw}
                     </Link>
+                    {isLiveSeason ? (
+                      <div className="text-xs text-neutral-500">
+                        {kindByGw.get(row.gw) === 'historical-replay'
+                          ? 'Reconstructive replay'
+                          : 'Live freeze'}
+                      </div>
+                    ) : null}
                   </td>
                   <td className="py-2 px-3">{row.captain}</td>
                   <td className="py-2 px-3">
