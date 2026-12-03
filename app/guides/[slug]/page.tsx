@@ -2,8 +2,26 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getGuide, GUIDES, type GuidePage as Guide } from '@/lib/content/guides';
+import { CHIP_EXPIRY_PLAN_PATH, CHIP_HALF_DEADLINE } from '@/lib/content/chip-rules';
+import { DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
 import { JsonLd } from '@/components/JsonLd';
 import { absoluteUrl, breadcrumbList, faqPage } from '@/lib/present';
+
+function WhenToPlayExpiryNote() {
+  return (
+    <p className="border border-neutral-200 bg-neutral-50 px-4 py-3 text-neutral-800 leading-relaxed">
+      The first set of chips expires at {CHIP_HALF_DEADLINE}. The{' '}
+      <Link href={CHIP_EXPIRY_PLAN_PATH} className="underline underline-offset-2">
+        Gameweek 16 to 19 plan for chips that expire
+      </Link>{' '}
+      covers those four weeks, and the{' '}
+      <Link href={DEADLINES_GUIDE_PATH} className="underline underline-offset-2">
+        full deadline list in GMT and UTC
+      </Link>{' '}
+      lists every gameweek.
+    </p>
+  );
+}
 
 function linkify(text: string, source: Array<{ href: string; label: string }> | undefined) {
   const links = [...(source ?? [])].sort((a, b) => b.label.length - a.label.length);
@@ -132,6 +150,7 @@ export default async function GuidePage({ params }: PageProps) {
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">{guide.title}</h1>
         <p className="text-neutral-800 leading-relaxed">{guide.answer}</p>
       </header>
+      {guide.slug === 'when-to-play-fpl-chips' ? <WhenToPlayExpiryNote /> : null}
       {guide.sections.map((section) => (
         <section key={section.heading} className="space-y-2">
           <h2 className="text-lg font-semibold">{section.heading}</h2>

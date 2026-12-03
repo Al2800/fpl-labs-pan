@@ -1,5 +1,14 @@
 # SEO Changelog
 
+## 2026-12-03
+- Date merged:
+- PR: #25 https://github.com/Al2800/fpl-labs-pan/pull/25
+- Page URL(s) changed: https://www.fplreplay.com/guides/when-to-play-fpl-chips. Sitemap lastmod on that URL only.
+- Search query or queries that prompted it: "when do fpl chips reset", "when do chips reset fpl", "when does fpl chips reset", "when do the chips reset in fpl". On 3 Dec 2026, URL Inspection said /guides/use-fpl-chips-before-they-expire is "URL is unknown to Google". /guides/fpl-deadlines-2026-27 and /seasons/2026-27 are "Discovered - currently not indexed".
+- GSC numbers at the time: 28 days, 5 Nov to 2 Dec 2026. /guides/when-to-play-fpl-chips: 41 clicks / 3,196 impressions / position 6.6. Last 7 days, 26 Nov to 2 Dec: 22 clicks / 1,781 impressions. Google recrawled that page on 25 Nov. Last 7 days: "when do fpl chips reset" 755 impressions (position 9.3, 0 clicks), "when do chips reset fpl" 429 impressions, "when does fpl chips reset" 147 impressions, "when do the chips reset in fpl" 143 impressions. Over 28 days, reset queries gave /chips 4,199 impressions and 2 clicks. /chips has not been recrawled since 10 Nov.
+- What changed: Added a short note on /guides/when-to-play-fpl-chips, under the opening answer and above the longer sections. It says the first set of chips expires at the Gameweek 19 deadline, from the shared deadline constant: 18:30 GMT (18:30 UTC) on Friday 1 January 2027. The note links to the Gameweek 16 to 19 plan for chips that expire (/guides/use-fpl-chips-before-they-expire) and the full deadline list in GMT and UTC (/guides/fpl-deadlines-2026-27). Those two links are also in the related row. The page already asked "When do FPL chips reset?" in the body and in FAQPage JSON-LD. That answer is now two sentences from the same constant, and the visible paragraph and the JSON-LD use the same text. Sitemap lastmod for this URL only is 3 December 2026. /chips was not edited. Result lines were filled for changelog entries whose changes had been on main on or before 19 November 2026.
+Result (check ~4 weeks after):
+
 ## 2026-12-02
 - Date merged:
 - PR: #24 https://github.com/Al2800/fpl-labs-pan/pull/24
@@ -79,7 +88,7 @@ Result (check ~4 weeks after): Impressions fell after the change (10,235 to 6,41
 - Search query or queries that prompted it: "what is triple captain in fpl", "how does triple captain work in fpl", "triple captain", "bench boost", "what is bench boost in fpl", "when to play fpl chips"
 - GSC numbers at the time: 28 days to 3 Oct 2026. Query "triple captain": 0 clicks / 21 impressions / position 12.9. Query "what is triple captain in fpl": 0 / 17 / 8.2. Query "how does triple captain work in fpl": 0 / 8 / 8.0. Query "bench boost": 0 / 14 / 18.9. Query "what is bench boost in fpl": 0 / 15 / 15.3. Page /chips/triple-captain: 1 click / 238 impressions / position 10.2. Page /chips/bench-boost: 0 / 83 / 16.5. Page /guides/when-to-play-fpl-chips: 0 / 36 / 18.1. "when to play fpl chips" itself is not a row in the export.
 - What changed: Added /chips/calculator. It ranks what Triple Captain and Bench Boost would have added on the 2025/26 replay team, week by week, from the recorded squad files. Triple Captain adds one extra copy of the captain's points. Bench Boost adds the substitute scores that are not already inside the recorded total. Gameweeks where the captain recorded 0 are left as n/a, because the file has no minutes played. Free Hit and Wildcard have no score, because the files have no alternative squad. FAQ and WebApplication JSON-LD use the same answers. Linked from the chips hub, the Triple Captain and Bench Boost pages, the when-to-play guide, and the download page.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /chips/triple-captain 4 clicks / 4503 impressions / pos 6.4 (was 1 click / 238 impressions / position 10.2). /chips/bench-boost 6 clicks / 3075 impressions / pos 7.3 (was 0 / 83 / 16.5). /guides/when-to-play-fpl-chips 41 clicks / 3196 impressions / pos 6.6 (was 0 / 36 / 18.1). /chips/calculator 1 click / 16 impressions / pos 13.1 (no page row at the time). /chips 2 clicks / 7806 impressions / pos 8.8 (no page row in that entry). /seasons/2025-26/download: no GSC rows in top pages. Later edits also changed some of these URLs.
 
 ## 2026-10-06
 - Date merged: 2026-10-06
@@ -88,7 +97,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "free hit", "freehit", "what is free hit in fpl", "freehit fpl", "free hit fpl"; "how many triple captains per season", "how many triple captain in fpl", "how many triple captains do you get in fpl", "what is triple captain in fpl"; "wildcard meaning in fpl", "wildcard fpl meaning", "when to wildcard fpl"; "is bench boost once a season", "what is bench boost in fpl", "bench boost"; "when do chips reset fpl", "fpl chip reset", "when do fpl chips reset", "fpl chips".
 - GSC numbers at the time: 28 days to 3 Oct 2026. Site: 10 clicks / 1,716 impressions / 0.6% CTR / average position 10.2. /chips/free-hit: 8 clicks / 1,126 impressions / 0.7% CTR / position 9.1. Query "free hit": 4 clicks / 513 impressions / position 8.6. Query "freehit": 2 / 154 / 8.0. Query "what is free hit in fpl": 0 / 59 / 10.1. Query "freehit fpl": 2 / 37 / 4.2. Query "free hit fpl": 0 / 28 / 9.8. /chips/triple-captain: 1 / 238 / position 10.2. Query "how many triple captains per season": 0 / 5 / 8.6. /chips/wildcard: 0 / 101 / 12.0. Query "wildcard meaning in fpl": 0 / 9 / 8.0. /chips/bench-boost: 0 / 83 / 16.5. Query "is bench boost once a season": 0 / 1 / 8.0. /chips: 0 / 53 / 17.6. Query "fpl chips": 0 / 18 / 19.6. Query "when do chips reset fpl": 0 / 3 / 33.3. Query "fpl chip reset": 0 / 2 / 33.0. Query "when do fpl chips reset": 0 / 1 / 63.0. /guides/when-to-play-fpl-chips: 0 / 36 / 18.1. /guides/gw34-blank-and-hits: 0 / 2 / 49.0. /glossary: 0 / 10 / 5.8. /seasons/2025-26/gw/37: 0 / 19 / 13.8. /decisions/gw/1: 0 / 8 / 7.9. /chips/wc/gw/2: 0 / 4 / 9.3.
 - What changed: Rewrote chip rules for 2026/27: two of each chip, first set used by the Gameweek 19 deadline (13:30 GMT, Saturday 2 January 2027), saved free transfers kept after Wildcard and Free Hit, and Free Hit not allowed in consecutive gameweeks (GW19 then GW20 is blocked). FAQPage JSON-LD uses the same answers. Free Hit, Triple Captain, Wildcard and Bench Boost pages now include 2025/26 replay cards (blank weeks, captain log, banked transfers, bench-points table). Hypothetical chip maths is labelled arithmetic. No chip was played in the replay. Added /seasons/2025-26/download with CSV, JSON, a field dictionary, CC BY 4.0, a citation line and Dataset JSON-LD. Shortened gameweek meta descriptions, added a two-question FAQ on each 2025/26 gameweek page, deepened the GW34 guide from the squad file, and set sitemap lastmod from real dates. Removed the fabricated 2026/27 sample routes.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /chips/free-hit 9 clicks / 5967 impressions / pos 9.3 (was 8 clicks / 1,126 impressions / position 9.1). /chips/triple-captain 4 clicks / 4503 impressions / pos 6.4 (was 1 / 238 / 10.2). /chips/wildcard 2 clicks / 2247 impressions / pos 10.2 (was 0 / 101 / 12.0). /chips/bench-boost 6 clicks / 3075 impressions / pos 7.3 (was 0 / 83 / 16.5). /chips 2 clicks / 7806 impressions / pos 8.8 (was 0 / 53 / 17.6). /guides/when-to-play-fpl-chips 41 clicks / 3196 impressions / pos 6.6 (was 0 / 36 / 18.1). / 1 click / 15 impressions / pos 6.3 (no page row at the time). /about 0 clicks / 3 impressions / pos 34.0 (no page row at the time). /seasons/2025-26/gw/1 1 click / 48 impressions / pos 12.7 (no page row at the time). /seasons/2025-26/gw/35 2 clicks / 87 impressions / pos 19.1 (no page row at the time). /guides/gw34-blank-and-hits, /glossary, /seasons/2025-26, /seasons/2025-26/gw/37, /seasons/2025-26/download, /decisions/gw/1, /chips/wc/gw/2, /sims, /decisions, /methods: no GSC rows in top pages. The site total in that entry (10 clicks / 1,716 impressions) is not a page in this export. Later edits also changed some of these URLs.
 
 ## 2026-09-30
 - Date merged: 2026-09-30
@@ -97,7 +106,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "fpl chips" (cluster already deepened on /chips); when-to-play timing intent (query-level counts not recorded)
 - GSC numbers at the time: 28 days to 27 Sep 2026. Query "fpl chips": 0 clicks / 17 impressions / position 20.2 (same window as the chips hub; that URL already targets the cluster). Page /guides/when-to-play-fpl-chips: 0 clicks / 32 impressions / 0% CTR / position 15.3. Site: 2 clicks / 444 impressions / 0.5% CTR / average position 15.8.
 - What changed: Retitled the when-to-play guide so Wildcard, Bench Boost, Free Hit and Triple Captain lead the title, meta description, H1, and opening sentence. Kept the existing FAQs. Added one FAQ, "What are the FPL chips and when do you play them?", with a first-sentence inventory and links to /chips and the four chip hubs. Did not add new sections or chip scores.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /guides/when-to-play-fpl-chips 41 clicks / 3196 impressions / pos 6.6 (was 0 clicks / 32 impressions / position 15.3). The site total in that entry (2 clicks / 444 impressions) is not a page in this export. Later edits also changed this URL.
 
 ## 2026-09-30
 - Date merged: 2026-09-30
@@ -106,7 +115,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "wildcard fpl meaning", "when to wildcard fpl", "wildcard in fpl meaning"
 - GSC numbers at the time: 28 days to 27 Sep 2026. Query "wildcard fpl meaning": 0 clicks / 6 impressions / position 15.2. Query "when to wildcard fpl": 0 clicks / 4 impressions / position 15.0. Query "wildcard in fpl meaning": 2 impressions (clicks and position not recorded). Page /chips/wildcard: 0 clicks / 39 impressions / 0% CTR / position 15.5. Site: 2 clicks / 444 impressions / 0.5% CTR / average position 15.8.
 - What changed: Retitled the Wildcard hub so the title, meta description, and H1 carry Wildcard FPL meaning alongside when to Wildcard. The opening sentence now says Wildcard in FPL means unlimited free transfers for one gameweek, and the new squad stays. Left the definition FAQ first in the FAQ list and tightened its answer. Added a FAQ on how many Wildcards per season: two, with the first lost after the late December cut-off. Reworded the first-half versus second-half FAQ so the answer leads with that choice, and simplified the cancel FAQ. FAQPage JSON-LD uses the same FAQ list. Did not add a Wildcard score. Left the reconstructive notice below the lead. Did not rewrite Free Hit, Bench Boost, Triple Captain, or the chips hub page.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /chips/wildcard 2 clicks / 2247 impressions / pos 10.2 (was 0 clicks / 39 impressions / position 15.5). The site total in that entry (2 clicks / 444 impressions) is not a page in this export. Later edits also changed this URL.
 
 ## 2026-09-30
 - Date merged: 2026-09-30
@@ -115,7 +124,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "fpl chips", "what are the chips in fpl"
 - GSC numbers at the time: 28 days to 27 Sep 2026. Query "fpl chips": 0 clicks / 17 impressions / position 20.2. Query "what are the chips in fpl": 0 clicks / 2 impressions / position 9.0. Page /chips: 0 clicks / 38 impressions / 0% CTR / position 17.2. Site: 2 clicks / 444 impressions / 0.5% CTR / average position 15.8.
 - What changed: Added a FAQ block and FAQPage JSON-LD on the chips hub. The questions answer what the FPL chips are, how many there are, playing more than one in a season, two chips in one gameweek, and where Triple Captain, Bench Boost, Free Hit and Wildcard fit, with links to the four hubs. The title, meta description, H1 and opening sentence now name all four chips. Did not rewrite the Free Hit, Bench Boost, Triple Captain or Wildcard hub bodies. Left the top reconstructive notice on /chips.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /chips 2 clicks / 7806 impressions / pos 8.8 (was 0 clicks / 38 impressions / position 17.2). The site total in that entry (2 clicks / 444 impressions) is not a page in this export. Later edits also changed this URL.
 
 ## 2026-09-30
 - Date merged: 2026-09-30
@@ -124,7 +133,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "what is bench boost in fpl", "bench boost fpl", "bench boost"
 - GSC numbers at the time: 28 days to 27 Sep 2026. Query "what is bench boost in fpl": 0 clicks / 12 impressions / position 17.0. Query "bench boost fpl": 0 clicks / 7 impressions / position 24.4. Query "bench boost": 0 clicks / 7 impressions / position 26.1. Page /chips/bench-boost: 0 clicks / 51 impressions / 0% CTR / position 19.5. Site: 2 clicks / 444 impressions / 0.5% CTR / average position 15.8.
 - What changed: Retitled the Bench Boost hub so the title, meta description, H1, and opening sentence lead with what Bench Boost is in FPL. The first sentence now says Bench Boost in FPL is a once-per-season chip that adds the points from your four substitutes. Rewrote the definition FAQ so it answers that query first, and added FAQs on how Bench Boost works in FPL and on playing it in a single gameweek, where bench points still count for that one round. FAQPage JSON-LD uses the same FAQ list. Left the GW37 bench card labelled as an illustrative calculation (6 bench points on a 70-point score, 76 not an observed chip score). Did not add a played Bench Boost score. Left the reconstructive notice below the lead.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /chips/bench-boost 6 clicks / 3075 impressions / pos 7.3 (was 0 clicks / 51 impressions / position 19.5). The site total in that entry (2 clicks / 444 impressions) is not a page in this export. Later edits also changed this URL.
 
 ## 2026-09-30
 - Date merged: 2026-09-30
@@ -133,7 +142,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "free hit"
 - GSC numbers at the time: 28 days to 27 Sep 2026. Query "free hit": 0 clicks / 12 impressions / position 29.0. Page /chips/free-hit: 0 clicks / 56 impressions / 0% CTR / position 33.1. Site: 2 clicks / 444 impressions / 0.5% CTR / average position 15.8.
 - What changed: Retitled the Free Hit hub so the title, meta description, H1, and opening sentence lead with free hit, including the freehit spelling. The first sentence now says a free hit is a one-week squad. Rewrote the definition FAQ so it answers what Free Hit means, and added FAQs on how Free Hit differs from Wildcard and on using it as a one-week squad in a blank week. FAQPage JSON-LD uses the same FAQ list. Moved the reconstructive demo notice below the content lead on all four chip hubs. Left the GW34 hit record in place and did not add a Free Hit score.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /chips/free-hit 9 clicks / 5967 impressions / pos 9.3 (was 0 clicks / 56 impressions / position 33.1). /chips/triple-captain 4 clicks / 4503 impressions / pos 6.4 (no page row at the time). /chips/bench-boost 6 clicks / 3075 impressions / pos 7.3 (no page row at the time). /chips/wildcard 2 clicks / 2247 impressions / pos 10.2 (no page row at the time). The site total in that entry (2 clicks / 444 impressions) is not a page in this export. Later edits also changed some of these URLs.
 
 ## 2026-09-24
 - Date merged: 2026-09-24 (direct update on main)
@@ -142,7 +151,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "what is triple captain in fpl", "bench boost", "free hit / freehit", "wildcard fpl meaning", "when to play chips", "fpl gameweek 37"
 - GSC numbers at the time: 2 clicks, 228 impressions, average position 13.8 for the 28 days to 2026-09-20. /chips/triple-captain had 1 click and 95 impressions. Query-level counts were not supplied.
 - What changed: Added source-linked scenario cards to the four chip hubs. Triple Captain and Bench Boost examples are labelled as illustrative calculations; the Free Hit and Wildcard cards show replay records and say no chip counterfactual was scored. Added the GW37 score and no-chip note to the 2025/26 season page. Corrected GW34 copy that had incorrectly attributed the 8-point hit to the template.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: /chips/triple-captain 4 clicks / 4503 impressions / pos 6.4 (was 1 click and 95 impressions, position not recorded). /chips/bench-boost 6 clicks / 3075 impressions / pos 7.3 (no page row at the time). /chips/free-hit 9 clicks / 5967 impressions / pos 9.3 (no page row at the time). /chips/wildcard 2 clicks / 2247 impressions / pos 10.2 (no page row at the time). /guides/when-to-play-fpl-chips 41 clicks / 3196 impressions / pos 6.6 (no page row at the time). /seasons/2025-26: no GSC rows in top pages. /guides/2025-26-season-review: no GSC rows in top pages. The entry's site figure (2 clicks, 228 impressions, average position 13.8) is not a page in this export. Later edits also changed some of these URLs.
 
 ## 2026-09-22
 - Date merged: 2026-09-22
@@ -151,7 +160,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "what is triple captain in fpl", "free hit / freehit", "bench boost / bench boost fpl", "when to wildcard fpl / wildcard fpl meaning", "when to play chips (cluster)", "fpl gameweek 37"
 - GSC numbers at the time: not recorded
 - What changed: Expanded Triple Captain FAQs from five to eight direct-answer entries to match search intent. Refined metadata, lead copy, and FAQs across Free Hit, Wildcard, and chip timing guides.
-Result (check ~4 weeks after): 
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: GSC numbers at the time were not recorded. /chips 2 clicks / 7806 impressions / pos 8.8. /chips/triple-captain 4 clicks / 4503 impressions / pos 6.4. /chips/free-hit 9 clicks / 5967 impressions / pos 9.3. /chips/wildcard 2 clicks / 2247 impressions / pos 10.2. /guides/when-to-play-fpl-chips 41 clicks / 3196 impressions / pos 6.6.
 
 ## 2026-09-17
 - Date merged: 2026-09-17
@@ -160,7 +169,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: wildcard, bench boost, free hit, when-to-play-fpl-chips
 - GSC numbers at the time: wildcard pos 4-13
 - What changed: Humanised title tags, lead copy, and FAQ openers across chip hubs and guides, adding FAQPage JSON-LD schema. Added the IndexNow verification key file and a submission helper script.
-Result (check ~4 weeks after): 
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: the entry recorded wildcard position 4-13, not page clicks or impressions. /chips 2 clicks / 7806 impressions / pos 8.8. /chips/bench-boost 6 clicks / 3075 impressions / pos 7.3. /chips/free-hit 9 clicks / 5967 impressions / pos 9.3. /chips/triple-captain 4 clicks / 4503 impressions / pos 6.4. /chips/wildcard 2 clicks / 2247 impressions / pos 10.2. /guides/when-to-play-fpl-chips 41 clicks / 3196 impressions / pos 6.6. /4de897cbe51c0a37829aee6ad40e199b.txt: no GSC rows in top pages.
 
 ## 2026-09-16
 - Date merged: 2026-09-16
@@ -169,7 +178,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: not recorded
 - GSC numbers at the time: not recorded
 - What changed: Added a creative commons license field to Dataset structured data. This resolved a Google Search Console missing license warning.
-Result (check ~4 weeks after): 
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: GSC numbers at the time were not recorded. /seasons/2025-26: no GSC rows in top pages. /sims/2026-27/gw/2/chip-vs-no-chip: no GSC rows in top pages.
 
 ## 2026-09-14
 - Date merged: 2026-09-14
@@ -178,7 +187,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: not recorded
 - GSC numbers at the time: not recorded
 - What changed: Updated canonical host and OpenGraph tags to use the www subdomain. Removed JSON snapshot endpoints from the sitemap to keep only indexable HTML routes.
-Result (check ~4 weeks after): 
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: GSC numbers at the time were not recorded. / 1 click / 15 impressions / pos 6.3. /chips 2 clicks / 7806 impressions / pos 8.8. /seasons 4 clicks / 19 impressions / pos 6.8. /about 0 clicks / 3 impressions / pos 34.0. /guides, /decisions, /glossary, /methods, /sims: no GSC rows in top pages.
 
 ## 2026-09-09
 - Date merged: 2026-09-09
@@ -187,7 +196,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: not recorded
 - GSC numbers at the time: not recorded
 - What changed: Ingested the full 2025/26 season replay as structured gameweek pages and JSON twins. Added evergreen chip hubs, strategy guides, a glossary, and llms.txt.
-Result (check ~4 weeks after): 
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: GSC numbers at the time were not recorded. / 1 click / 15 impressions / pos 6.3. /chips 2 clicks / 7806 impressions / pos 8.8. /seasons/2025-26, /guides, /glossary: no GSC rows in top pages.
 
 ## 2026-09-09
 - Date merged: 2026-09-09
@@ -196,4 +205,4 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: not recorded
 - GSC numbers at the time: not recorded
 - What changed: Introduced answer-first gameweek pages with query-shaped headings, squad tables, and JSON snapshot twins. Switched styling from neon dark mode to a clean light theme.
-Result (check ~4 weeks after): 
+Result (check ~4 weeks after): as of 3 Dec 2026, 28 days 5 Nov to 2 Dec: GSC numbers at the time were not recorded. / 1 click / 15 impressions / pos 6.3. /about 0 clicks / 3 impressions / pos 34.0. /decisions, /decisions/gw/3, /methods, /sims: no GSC rows in top pages.
