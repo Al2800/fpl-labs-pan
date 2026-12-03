@@ -9,17 +9,23 @@ import {
   DEADLINES_CHECKED_ON_LABEL,
   DEADLINES_GUIDE_PATH,
   DEADLINES_GUIDE_TITLE,
-  DEADLINES_META_DESCRIPTION,
-  DEADLINES_META_TITLE,
   FIXTURE_CHECK,
   GW19_FIRST_KICKOFF,
-  nextDeadline,
+  deadlineRows,
+  deadlineZoneNote,
+  deadlinesPageDescription,
+  deadlinesPageTitle,
+  earlyDeadlineNote,
   utcClock,
+  type DeadlineFact,
   type DeadlineRow,
 } from '@/lib/content/deadlines-2026-27';
 import { absoluteUrl, breadcrumbList, faqPage } from '@/lib/present';
 
-function requireGameweek19(): DeadlineRow {
+// Hourly, so the next deadline moves on after it passes.
+export const revalidate = 3600;
+
+function requireGameweek19(): DeadlineFact {
   const row = DEADLINE_ROWS.find((item) => item.id === 19);
   if (!row || CHIP_RESET_CLOCK !== `${row.paired} on ${row.dayAndDate}`) {
     throw new Error('Chip reset clock does not match the Gameweek 19 deadline');
@@ -27,46 +33,94 @@ function requireGameweek19(): DeadlineRow {
   return row;
 }
 
-const next = nextDeadline();
 const gw19 = requireGameweek19();
 
 const chipAnswer = `The first chip set expires at the Gameweek 19 deadline, ${CHIP_RESET_CLOCK}. The second set runs from Gameweek 20 to Gameweek 38.`;
 
-const faqs = [
-  {
-    q: 'When is the FPL deadline this week?',
-    a: `As of ${DEADLINES_CHECKED_ON_LABEL}, the FPL deadline this week is Gameweek ${next.id}, ${next.dayAndDate}, ${next.paired}.`,
-  },
-  {
-    q: 'What time is the FPL deadline in UTC?',
-    a: `The next FPL deadline is ${next.utcTime} on ${next.dayAndDate}, which is ${next.ukTime} on the UK clock. In the table, a BST time is one hour ahead of the UTC time on that row. A GMT time matches UTC.`,
-  },
-  {
-    q: 'When do FPL chips expire in 2026/27?',
-    a: chipAnswer,
-  },
-];
+const chipDeadlineAnswer =
+  'A chip has to be played before the gameweek deadline. Free Hit uses the same cutoff as Wildcard, Bench Boost and Triple Captain. The times are in the deadline table.';
 
-export const metadata: Metadata = {
-  title: DEADLINES_META_TITLE,
-  description: DEADLINES_META_DESCRIPTION,
-  alternates: {
-    canonical: DEADLINES_GUIDE_PATH,
-  },
-  openGraph: {
-    title: DEADLINES_META_TITLE,
-    description: DEADLINES_META_DESCRIPTION,
-    url: DEADLINES_GUIDE_PATH,
-  },
-};
+type Faq = { q: string; a: string; linkLabel?: string; linkHref?: string };
+
+function buildFaqs(next: DeadlineRow | undefined): Faq[] {
+  const thisWeek = next
+    ? `The next FPL deadline is Gameweek ${next.id}, ${next.dayAndDate}, ${next.paired}.`
+    : 'Every 2026/27 gameweek deadline has passed.';
+  const utcAnswer = next
+    ? `The next FPL deadline is ${next.utcTime} on ${next.dayAndDate}, which is ${next.ukTime} on the UK clock. In the table, a BST time is one hour ahead of the UTC time on that row. A GMT time matches UTC.`
+    : 'Each row gives the deadline in UTC and in UK time. A BST time is one hour ahead of the UTC time on that row. A GMT time matches UTC.';
+  return [
+    {
+      q: 'When is the FPL deadline this week?',
+      a: thisWeek,
+    },
+    {
+      q: 'What time is the FPL deadline in UTC?',
+      a: utcAnswer,
+    },
+    {
+      q: 'When do FPL chips expire in 2026/27?',
+      a: chipAnswer,
+    },
+    {
+      q: 'When is the Free Hit deadline in FPL?',
+      a: chipDeadlineAnswer,
+      linkLabel: 'deadline table',
+      linkHref: '#deadlines',
+    },
+  ];
+}
+
+export function generateMetadata(): Metadata {
+  const now = new Date();
+  const title = deadlinesPageTitle(now);
+  const description = deadlinesPageDescription(now);
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: DEADLINES_GUIDE_PATH,
+    },
+    openGraph: {
+      title,
+      description,
+      url: DEADLINES_GUIDE_PATH,
+    },
+  };
+}
+
+function FaqAnswer({ faq }: { faq: Faq }) {
+  if (!faq.linkLabel || !faq.linkHref) {
+    return <>{faq.a}</>;
+  }
+  const index = faq.a.indexOf(faq.linkLabel);
+  if (index === -1) {
+    return <>{faq.a}</>;
+  }
+  return (
+    <>
+      {faq.a.slice(0, index)}
+      <Link href={faq.linkHref} className="underline underline-offset-2">
+        {faq.linkLabel}
+      </Link>
+      {faq.a.slice(index + faq.linkLabel.length)}
+    </>
+  );
+}
 
 export default function FplDeadlinesPage() {
+  const now = new Date();
+  const rows = deadlineRows(now);
+  const next = rows.find((row) => row.status === 'Next');
+  const faqs = buildFaqs(next);
+  const description = deadlinesPageDescription(now);
+  const earlyNote = next ? earlyDeadlineNote(next) : null;
   const pageUrl = absoluteUrl(DEADLINES_GUIDE_PATH);
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: DEADLINES_GUIDE_TITLE,
-    description: DEADLINES_META_DESCRIPTION,
+    description,
     url: pageUrl,
     datePublished: DEADLINES_CHECKED_ON,
     dateModified: DEADLINES_CHECKED_ON,
@@ -76,7 +130,7 @@ export default function FplDeadlinesPage() {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: DEADLINES_GUIDE_TITLE,
-    description: DEADLINES_META_DESCRIPTION,
+    description,
     url: pageUrl,
     dateModified: DEADLINES_CHECKED_ON,
   };
@@ -92,7 +146,7 @@ export default function FplDeadlinesPage() {
             { name: 'Guides', path: '/guides' },
             { name: DEADLINES_GUIDE_TITLE, path: DEADLINES_GUIDE_PATH },
           ]),
-          faqPage(faqs),
+          faqPage(faqs.map(({ q, a }) => ({ q, a }))),
         ]}
       />
       <nav className="text-sm text-neutral-600">
@@ -105,20 +159,23 @@ export default function FplDeadlinesPage() {
       <header className="space-y-3">
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">{DEADLINES_GUIDE_TITLE}</h1>
         <p className="text-neutral-800 leading-relaxed">
-          The next FPL deadline is Gameweek {next.id}, {next.dayAndDate}, {next.paired}.
+          {next
+            ? `The next FPL deadline is Gameweek ${next.id}, ${next.dayAndDate}, ${next.paired}.`
+            : 'Every 2026/27 gameweek deadline has passed.'}
         </p>
+        {earlyNote ? <p className="text-neutral-800 leading-relaxed">{earlyNote}</p> : null}
         <p className="text-neutral-800 leading-relaxed">
-          Checked on {DEADLINES_CHECKED_ON_LABEL} against the FPL API (deadline_time {next.deadlineTime}).
-          The UK is on GMT that day, so GMT and UTC show the same clock time.
+          Checked on {DEADLINES_CHECKED_ON_LABEL} against the FPL API.
+          {next ? ` ${deadlineZoneNote(next)}` : ''}
         </p>
       </header>
 
-      <section className="space-y-3">
+      <section id="deadlines" className="space-y-3">
         <h2 className="text-lg font-semibold">Gameweek 1 to Gameweek 38</h2>
         <p className="text-neutral-800 leading-relaxed">
           Each row is one gameweek. The date is the UK date. UK time is GMT or BST, matching the UK clock
-          that day. The UTC column is the same moment. Passed means the deadline fell before{' '}
-          {DEADLINES_CHECKED_ON_LABEL}. Next is the first deadline after that date.
+          that day. The UTC column is the same moment. Passed means the deadline is already over. Next is
+          the first deadline still to come.
         </p>
         <div className="overflow-x-auto border border-neutral-200 bg-white">
           <table className="w-full text-sm text-left">
@@ -145,7 +202,7 @@ export default function FplDeadlinesPage() {
               </tr>
             </thead>
             <tbody>
-              {DEADLINE_ROWS.map((row) => (
+              {rows.map((row) => (
                 <tr
                   key={row.id}
                   id={row.status === 'Next' ? 'next-deadline' : undefined}
@@ -212,7 +269,9 @@ export default function FplDeadlinesPage() {
       {faqs.map((faq) => (
         <section key={faq.q} className="space-y-2">
           <h2 className="text-lg font-semibold">{faq.q}</h2>
-          <p className="text-neutral-800 leading-relaxed">{faq.a}</p>
+          <p className="text-neutral-800 leading-relaxed">
+            <FaqAnswer faq={faq} />
+          </p>
         </section>
       ))}
 
