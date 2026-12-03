@@ -2,7 +2,7 @@
 
 ## 2026-12-03
 - Date merged:
-- PR: PENDING
+- PR: #25 https://github.com/Al2800/fpl-labs-pan/pull/25
 - Page URL(s) changed: https://www.fplreplay.com/guides/when-to-play-fpl-chips. Sitemap lastmod on that URL only.
 - Search query or queries that prompted it: "when do fpl chips reset", "when do chips reset fpl", "when does fpl chips reset", "when do the chips reset in fpl". On 3 Dec 2026, URL Inspection said /guides/use-fpl-chips-before-they-expire is "URL is unknown to Google". /guides/fpl-deadlines-2026-27 and /seasons/2026-27 are "Discovered - currently not indexed".
 - GSC numbers at the time: 28 days, 5 Nov to 2 Dec 2026. /guides/when-to-play-fpl-chips: 41 clicks / 3,196 impressions / position 6.6. Last 7 days, 26 Nov to 2 Dec: 22 clicks / 1,781 impressions. Google recrawled that page on 25 Nov. Last 7 days: "when do fpl chips reset" 755 impressions (position 9.3, 0 clicks), "when do chips reset fpl" 429 impressions, "when does fpl chips reset" 147 impressions, "when do the chips reset in fpl" 143 impressions. Over 28 days, reset queries gave /chips 4,199 impressions and 2 clicks. /chips has not been recrawled since 10 Nov.
