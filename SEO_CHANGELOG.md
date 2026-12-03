@@ -2,7 +2,7 @@
 
 ## 2026-12-03
 - Date merged:
-- PR: PENDING
+- PR: #26 https://github.com/Al2800/fpl-labs-pan/pull/26
 - Page URL(s) changed: https://www.fplreplay.com/guides/fpl-deadlines-2026-27. Sitemap lastmod on that URL only. The guides index blurb for the same link, https://www.fplreplay.com/guides, no longer names a gameweek.
 - Search query or queries that prompted it: "free hit deadline fpl", "fpl chips deadline". The deadlines page had no rows in the 28-day query/page data, and was "Discovered - currently not indexed" per an earlier URL Inspection.
 - GSC numbers at the time: 4 Nov to 1 Dec 2026, sc-domain:fplreplay.com. "free hit deadline fpl": 1 click / 65 impressions / position 11.1, landing on /guides/when-to-play-fpl-chips. "fpl chips deadline": 0 clicks / 15 impressions / position 9.5 on /chips. The deadlines page had no rows in the 28-day query/page data.
