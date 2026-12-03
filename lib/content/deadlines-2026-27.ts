@@ -1,11 +1,13 @@
 /**
  * 2026/27 FPL gameweek deadlines.
- * Checked on 23 November 2026 from
+ * Checked on 3 December 2026 from
  * https://fantasy.premierleague.com/api/bootstrap-static/
  * (events[].id and events[].deadline_time).
+ * Every stored deadline_time still matched the API that day.
  * Fixtures were checked the same day from
  * https://fantasy.premierleague.com/api/fixtures/.
- * This file is a static snapshot. Do not fetch the FPL API at build or request time.
+ * This file stores those deadline_time values. Do not fetch the FPL API
+ * at build or request time.
  *
  * Fixture check that day: 380 fixtures. Every fixture had an event id and a
  * kickoff_time, so none were unscheduled. Each gameweek from 1 to 38 had 10
@@ -14,12 +16,12 @@
  * kickoff_time. The earliest Gameweek 19 kickoff was 2027-01-01T20:00:00Z.
  *
  * UK labels use Europe/London. GMT is UTC+0. BST is one hour ahead of UTC.
- * A deadline before 2026-11-23T00:00:00Z is Passed. The first deadline after
- * that instant is Next (Gameweek 12).
+ * Passed, Next and Later are not stored. The page works them out from the
+ * current time, so Next moves on after a deadline without a new edit.
  */
 
-export const DEADLINES_CHECKED_ON = '2026-11-23';
-export const DEADLINES_CHECKED_ON_LABEL = '23 November 2026';
+export const DEADLINES_CHECKED_ON = '2026-12-03';
+export const DEADLINES_CHECKED_ON_LABEL = '3 December 2026';
 export const DEADLINE_OFFSET_MINUTES = 90;
 export const GW19_FIRST_KICKOFF = '2027-01-01T20:00:00Z';
 
@@ -64,6 +66,9 @@ export interface FplEventDeadline {
   deadline_time: string;
 }
 
+/** A usual deadline is Friday at 17:00 or later on the UK clock. */
+const FRIDAY_EVENING_MINUTES = 17 * 60;
+
 export const DEADLINES_2026_27: readonly FplEventDeadline[] = [
   { id: 1, deadline_time: '2026-08-21T17:30:00Z' },
   { id: 2, deadline_time: '2026-08-28T17:30:00Z' },
@@ -107,17 +112,19 @@ export const DEADLINES_2026_27: readonly FplEventDeadline[] = [
 
 export type DeadlineStatus = 'Passed' | 'Next' | 'Later';
 
-export interface DeadlineRow {
+export interface DeadlineFact {
   id: number;
   deadlineTime: string;
   dayAndDate: string;
+  shortDate: string;
   ukTime: string;
   utcTime: string;
   paired: string;
-  status: DeadlineStatus;
 }
 
-const CHECKED_AT_MS = Date.parse(`${DEADLINES_CHECKED_ON}T00:00:00Z`);
+export interface DeadlineRow extends DeadlineFact {
+  status: DeadlineStatus;
+}
 
 function part(
   parts: Intl.DateTimeFormatPart[],
@@ -156,12 +163,21 @@ function clockMinutes(clock: string): number {
   return hour * 60 + minute;
 }
 
-function buildRows(): DeadlineRow[] {
+function shortUkDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(iso));
+}
+
+function buildRows(): DeadlineFact[] {
   if (DEADLINES_2026_27.length !== 38) {
     throw new Error(`Expected 38 deadlines, found ${DEADLINES_2026_27.length}`);
   }
 
-  const rows: DeadlineRow[] = DEADLINES_2026_27.map((event) => {
+  const rows: DeadlineFact[] = DEADLINES_2026_27.map((event) => {
     const uk = formatInstant(event.deadline_time, 'Europe/London');
     const utc = formatInstant(event.deadline_time, 'UTC');
     if (uk.zone !== 'GMT' && uk.zone !== 'BST') {
@@ -182,32 +198,16 @@ function buildRows(): DeadlineRow[] {
     }
     const ukTime = `${uk.clock} ${uk.zone}`;
     const utcTime = `${utc.clock} UTC`;
-    const status: DeadlineStatus =
-      Date.parse(event.deadline_time) < CHECKED_AT_MS ? 'Passed' : 'Later';
     return {
       id: event.id,
       deadlineTime: event.deadline_time,
       dayAndDate: uk.dayAndDate,
+      shortDate: shortUkDate(event.deadline_time),
       ukTime,
       utcTime,
       paired: `${ukTime} (${utcTime})`,
-      status,
     };
   });
-
-  const next = rows.find((row) => row.status === 'Later');
-  if (!next) {
-    throw new Error('No upcoming deadline in the snapshot');
-  }
-  next.status = 'Next';
-  if (
-    next.id !== 12 ||
-    next.dayAndDate !== 'Friday 27 November 2026' ||
-    next.paired !== '18:30 GMT (18:30 UTC)' ||
-    next.deadlineTime !== '2026-11-27T18:30:00Z'
-  ) {
-    throw new Error(`Gameweek 12 snapshot mismatch: ${next.paired} ${next.dayAndDate}`);
-  }
 
   const gw19 = rows.find((row) => row.id === 19);
   if (
@@ -226,18 +226,71 @@ function buildRows(): DeadlineRow[] {
   return rows;
 }
 
-export const DEADLINE_ROWS: readonly DeadlineRow[] = buildRows();
+export const DEADLINE_ROWS: readonly DeadlineFact[] = buildRows();
 
-export function nextDeadline(): DeadlineRow {
-  const row = DEADLINE_ROWS.find((item) => item.status === 'Next');
-  if (!row) {
-    throw new Error('Next deadline missing');
+export function deadlineRows(now: Date): DeadlineRow[] {
+  const nowMs = now.getTime();
+  if (Number.isNaN(nowMs)) {
+    throw new Error('Invalid date for deadline status');
   }
-  return row;
+  const rows: DeadlineRow[] = DEADLINE_ROWS.map((row) => ({
+    ...row,
+    status: Date.parse(row.deadlineTime) < nowMs ? 'Passed' : 'Later',
+  }));
+  const upcoming = rows.find((row) => row.status === 'Later');
+  if (upcoming) upcoming.status = 'Next';
+  return rows;
 }
 
-const NEXT_DEADLINE = nextDeadline();
+export function nextDeadline(now: Date): DeadlineRow | undefined {
+  return deadlineRows(now).find((row) => row.status === 'Next');
+}
 
-export const DEADLINES_META_TITLE = `GW${NEXT_DEADLINE.id} FPL deadline: ${NEXT_DEADLINE.paired}, 27 Nov 2026`;
+function ukClockMinutes(ukTime: string): number {
+  const clock = ukTime.split(' ')[0] ?? '';
+  if (!/^\d{2}:\d{2}$/.test(clock)) {
+    throw new Error(`UK time did not start with a clock: ${ukTime}`);
+  }
+  return clockMinutes(clock);
+}
 
-export const DEADLINES_META_DESCRIPTION = `The next FPL deadline is Gameweek ${NEXT_DEADLINE.id}, ${NEXT_DEADLINE.dayAndDate}, ${NEXT_DEADLINE.paired}. Every 2026/27 gameweek deadline is listed in GMT or BST and in UTC.`;
+export function isFridayEvening(row: Pick<DeadlineFact, 'dayAndDate' | 'ukTime'>): boolean {
+  return row.dayAndDate.startsWith('Friday ') && ukClockMinutes(row.ukTime) >= FRIDAY_EVENING_MINUTES;
+}
+
+export function earlyDeadlineNote(row: DeadlineFact): string | null {
+  if (isFridayEvening(row)) return null;
+  const weekday = row.dayAndDate.split(' ')[0];
+  const comparison =
+    ukClockMinutes(row.ukTime) < FRIDAY_EVENING_MINUTES
+      ? 'earlier than the usual Friday evening'
+      : 'not the usual Friday evening';
+  return `Gameweek ${row.id} is a ${weekday} ${row.paired} deadline, ${comparison}.`;
+}
+
+export function deadlineZoneNote(row: DeadlineFact): string {
+  if (row.ukTime.endsWith(' GMT')) {
+    return 'The UK is on GMT for this deadline, so GMT and UTC show the same clock time.';
+  }
+  if (row.ukTime.endsWith(' BST')) {
+    return 'The UK is on BST for this deadline, so the UK clock is one hour ahead of UTC.';
+  }
+  throw new Error(`Unknown UK zone in ${row.ukTime}`);
+}
+
+export const DEADLINES_META_DESCRIPTION =
+  'Every 2026/27 gameweek deadline is listed in GMT or BST and in UTC.';
+
+export function deadlinesPageTitle(now: Date): string {
+  const next = nextDeadline(now);
+  if (!next) return 'FPL deadlines 2026/27';
+  return `GW${next.id} FPL deadline: ${next.paired}, ${next.shortDate}`;
+}
+
+export function deadlinesPageDescription(now: Date): string {
+  const next = nextDeadline(now);
+  if (!next) {
+    return `Every 2026/27 gameweek deadline has passed. ${DEADLINES_META_DESCRIPTION}`;
+  }
+  return `The next FPL deadline is Gameweek ${next.id}, ${next.dayAndDate}, ${next.paired}. ${DEADLINES_META_DESCRIPTION}`;
+}
