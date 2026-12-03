@@ -1,6 +1,6 @@
 import {
+  CHIP_EXPIRY_PLAN_PATH,
   CHIP_HALF_DEADLINE,
-  CHIP_RESET_ANSWER,
   CHIP_RESET_CLOCK,
   CHIP_RESET_PATH,
 } from '@/lib/content/chip-rules';
@@ -20,6 +20,12 @@ export interface GuidePage {
   faqs: Array<{ q: string; a: string; links?: Array<{ href: string; label: string }> }>;
   related: Array<{ href: string; label: string }>;
 }
+
+/** Visible FAQ and FAQPage JSON-LD on the when-to-play guide use this same text. */
+export const WHEN_TO_PLAY_RESET_ANSWER =
+  'FPL chips reset at ' +
+  CHIP_HALF_DEADLINE +
+  '. The first set does not carry over, and a new set of four is available from Gameweek 20.';
 
 export const GUIDES: GuidePage[] = [
   {
@@ -290,7 +296,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: 'When do FPL chips reset?',
         body: [
-          CHIP_RESET_ANSWER,
+          WHEN_TO_PLAY_RESET_ANSWER,
           'Use the first set in 2026/27 before that deadline. Play Free Hit in a blank, when you are short of starters. Play Wildcard when free transfers will not fix the squad. Play Bench Boost when your four substitutes start. Play Triple Captain when your captain starts twice. Only one chip can be played in a gameweek.',
         ],
       },
@@ -328,7 +334,7 @@ export const GUIDES: GuidePage[] = [
     faqs: [
       {
         q: 'When do FPL chips reset?',
-        a: CHIP_RESET_ANSWER,
+        a: WHEN_TO_PLAY_RESET_ANSWER,
       },
       {
         q: 'When should you play Free Hit in FPL 2026?',
@@ -360,6 +366,8 @@ export const GUIDES: GuidePage[] = [
       },
     ],
     related: [
+      { href: CHIP_EXPIRY_PLAN_PATH, label: 'Gameweek 16 to 19 plan for chips that expire' },
+      { href: DEADLINES_GUIDE_PATH, label: 'Full deadline list in GMT and UTC' },
       { href: '/chips/calculator', label: 'Chip calculator' },
       { href: '/chips', label: 'All Chip Hubs' },
       { href: '/chips/wildcard', label: 'Wildcard Timing Guide' },
