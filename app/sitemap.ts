@@ -12,6 +12,7 @@ const SEASON_2026_UPDATED = new Date('2026-11-18T00:00:00.000Z');
 const LIVE_BACKFILL_UPDATED = new Date('2026-12-02T00:00:00.000Z');
 const INTERNAL_LINKS_UPDATED = new Date('2026-11-26T00:00:00.000Z');
 const WHEN_TO_PLAY_UPDATED = new Date('2026-12-03T00:00:00.000Z');
+const DEADLINES_UPDATED = new Date('2026-12-03T00:00:00.000Z');
 const GUIDE_UPDATED = new Date('2026-09-09T00:00:00.000Z');
 const SEASON_REVIEW_UPDATED = new Date('2026-09-24T00:00:00.000Z');
 
@@ -90,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   routes.push({
     url: `${baseUrl}${DEADLINES_GUIDE_PATH}`,
-    lastModified: INTERNAL_LINKS_UPDATED,
+    lastModified: DEADLINES_UPDATED,
     changeFrequency: 'weekly',
     priority: 0.7,
   });
