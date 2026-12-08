@@ -17,7 +17,7 @@ export const GLOSSARY = [
     term: 'T-120 freeze',
     id: 't-120',
     definition:
-      'Live product rule: lock odds, minutes and the plan two hours before the official FPL deadline, hash the JSON, and do not edit after results. Not used for the 2025/26 reconstructive pages.',
+      'Live product rule: lock odds, minutes and the plan two hours before the official FPL deadline, hash the plan choices, and keep those choices fixed when adding official points. Not used for reconstructive pages.',
   },
   {
     term: 'Reconstructed cutoff',

@@ -66,7 +66,7 @@ subject to
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">2. Live freeze versus reconstructive replay</h2>
         <p className="text-neutral-800 leading-relaxed">
-          A live week locks the plan about two hours before the official deadline, hashes the JSON,
+          A live week locks the plan about two hours before the official deadline, hashes the plan choices,
           and does not edit the squad after that. Scoring only fills official points. The 2025/26
           pages use a reconstructed cutoff (first kickoff minus 90 minutes) built after the matches.
           A 2026/27 gameweek uses that same cutoff when its deadline passed with no saved freeze.

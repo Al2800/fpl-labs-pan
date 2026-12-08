@@ -111,27 +111,28 @@ export const GUIDES: GuidePage[] = [
     slug: 'how-freeze-and-hash-work',
     title: 'How the freeze and SHA-256 snapshot work',
     description:
-      'Each published plan has a JSON twin and a SHA-256 hash so humans and agents can download the same object the page was built from.',
+      'Download a gameweek’s JSON snapshot, understand what its SHA-256 covers, and check whether the plan was published before the deadline.',
     answer:
       'Every gameweek page has a JSON snapshot at the same URL plus /snapshot.json. The trust strip shows the cutoff time and a shortened SHA-256. Download the file to inspect the squad, transfers and limitations. A live 2026/27 week freezes about two hours before the deadline. 2025/26 is reconstructive. A 2026/27 gameweek is reconstructive too when the deadline passed with no saved freeze.',
     sections: [
       {
         heading: 'For humans',
         body: [
-          'Open a gameweek, read the answer paragraph, then use Download snapshot if you want the raw object. The hash is a checksum of that object, not a secret.',
+          'Open a gameweek and choose Download snapshot to see the data behind the page. The 2026/27 gameweek hash checks the selected plan, not the whole file. It covers choices such as the starting XI, bench order, captain and transfers. Official points can be added later without changing that hash.',
         ],
       },
       {
         heading: 'For agents',
         body: [
-          'Prefer the JSON twin over scraping HTML. Start at /llms.txt for the catalog, then fetch /seasons/2026-27/snapshot.json or a gameweek snapshot. The Content-Type is application/json. X-Snapshot-Hash repeats the digest. Scoring a finished week fills official points and does not change the plan hash.',
+          'Prefer the JSON twin over scraping HTML. Start at /llms.txt and open a gameweek snapshot. X-Snapshot-Hash repeats the plan digest. Hashing the downloaded file will not reproduce it: official points and timestamps are not part of the 2026/27 gameweek plan hash.',
+          'Check datasetKind before interpreting timestamps. On historical replay files, legacy frozenAt and executionTimestamp fields can both contain the reconstructed cutoff, not the build or publication time.',
         ],
       },
     ],
     faqs: [
       {
         q: 'Can I use the hash to prove the plan was live?',
-        a: 'Only for seasons that were frozen before results. A reconstructive hash proves the published JSON has not been silently rewritten since ingest, not that it existed before kick-off.',
+        a: 'No. The hash says nothing about when a plan existed. Keep a copy or check an independently timestamped publication record from before the deadline. Comparing its plan hash after scoring shows whether the covered choices stayed the same. A reconstruction was built after the deadline.',
       },
     ],
     related: [
