@@ -18,12 +18,9 @@
 #   open or update one pull request. If creating that pull request fails,
 #   the same data commit is pushed to main instead.
 #
-# A push to main from this job happens only when both checks pass:
-# - the built-in token can write contents (this file sets contents: write,
-#   and the token's repository access includes push)
-# - every path in the commit is under data/
-# Code is never pushed that way. If the token cannot write contents, the job
-# logs the reason and exits successfully so the schedule does not stay red.
+# The job publishes only a single commit whose changed paths are all under
+# data/. The checkout token requests contents: write. Git itself reports
+# whether the push is allowed; a rejected push fails the job.
 # The push is a fast-forward. It is not a force push.
 #
 # No secrets and no repository variables are required. The FPL API is public.
@@ -99,7 +96,7 @@ jobs:
 
           commit_is_data_only() {
             local path count=0
-            while IFS= read -r path; do
+            while IFS= read -r -d '' path; do
               [ -n "$path" ] || continue
               count=$((count + 1))
               case "$path" in
@@ -110,44 +107,11 @@ jobs:
                   ;;
                 *) return 1 ;;
               esac
-            done < <(git diff-tree --no-commit-id --name-only -r HEAD)
+            done < <(git diff-tree --no-commit-id --no-renames --name-only -z -r HEAD)
             [ "$count" -gt 0 ]
           }
 
-          token_can_push_contents() {
-            local push header
-            if ! command -v gh >/dev/null 2>&1; then
-              echo "gh is not on the runner, so contents write was not checked."
-              return 1
-            fi
-            if [ -z "${GITHUB_REPOSITORY:-}" ]; then
-              echo "GITHUB_REPOSITORY is empty, so contents write was not checked."
-              return 1
-            fi
-            push=$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.permissions.push // false' 2>/dev/null || true)
-            if [ "$push" = "true" ]; then
-              return 0
-            fi
-            header=$(gh api --include "repos/${GITHUB_REPOSITORY}" 2>/dev/null | tr -d '\r' | grep -i '^x-accepted-github-permissions:' || true)
-            if printf '%s' "$header" | grep -qi 'contents=write'; then
-              return 0
-            fi
-            return 1
-          }
-
           push_data_to_main() {
-            if ! commit_is_data_only; then
-              echo "Refusing to push to main. This commit is not limited to data/ files:"
-              git diff-tree --no-commit-id --name-only -r HEAD
-              echo "No push was attempted. Code stays off main."
-              exit 0
-            fi
-            if ! token_can_push_contents; then
-              echo "The workflow token cannot write contents, so the data commit was not pushed to main."
-              echo "The workflow file asks for contents: write. The repository Workflow permissions setting can still drop that to read."
-              echo "The job stops here without failing. Nothing outside data/ would have been pushed."
-              exit 0
-            fi
             git push origin HEAD:main
             echo "Pushed the data commit to main."
           }
@@ -161,11 +125,17 @@ jobs:
           if [ -n "$staged_outside" ]; then
             echo "Refusing to commit. Staged paths are outside data/:"
             printf '%s\n' "$staged_outside"
-            exit 0
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update 2026/27 gameweek data from the FPL API"
+
+          if ! commit_is_data_only; then
+            echo "Refusing to publish. This commit is not limited to data/ files:"
+            git diff-tree --no-commit-id --no-renames --name-only -r HEAD
+            exit 1
+          fi
 
           if [ "${PUBLISH_MODE}" = "main" ] || [ -z "${PUBLISH_MODE}" ]; then
             if [ -z "${PUBLISH_MODE}" ]; then
