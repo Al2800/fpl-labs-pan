@@ -3,7 +3,7 @@
   "gw": 13,
   "title": "Gameweek 13 reconstructive replay",
   "deadline": "2026-12-01T18:30:00Z",
-  "status": "live",
+  "status": "completed",
   "datasetKind": "historical-replay",
   "provenance": {
     "modelVersion": "wp07-wc-fh-rebuild-v0.3 prior-blend-v1 e138d5ff2e38",
@@ -27,7 +27,7 @@
     "labCommit": "e138d5ff2e387b762bf211f3c4b56cdcf628587f",
     "officialDeadline": "2026-12-01T18:30:00Z",
     "limitations": [
-      "This is a reconstructive replay. The cutoff is first kickoff minus 90 minutes. The deadline passed with no live freeze. The file was built on 2 December 2026 from pre-deadline inputs, and it was not frozen before the deadline. Official points are added when FPL marks the gameweek final.",
+      "This is a reconstructive replay. The cutoff is first kickoff minus 90 minutes. The file was built on 2 December 2026, after these matches, and was not frozen before the deadline.",
       "Injury and team news were not available as a pre-deadline snapshot, so every listed player was treated as available.",
       "The forecast blends the lab's published 2025/26 points-per-90 prior with official minutes from earlier gameweeks only, then scales it by official fixture difficulty. Odds, ratings and the evidence ledger are not in this input.",
       "Chips are not in the search. A single-gameweek solver would spend Triple Captain on the first strong captain.",
@@ -86,7 +86,7 @@
         "cost": 6.2,
         "projectedMinutes": 88.9,
         "expectedPoints": 4.04,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "BRE (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -100,7 +100,7 @@
         "cost": 5.3,
         "projectedMinutes": 88.9,
         "expectedPoints": 5.56,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "FUL (H)",
         "isHome": true,
         "fixtureDifficulty": 2,
@@ -116,7 +116,7 @@
         "cost": 8.1,
         "projectedMinutes": 87.0,
         "expectedPoints": 5.19,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "BRE (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -130,7 +130,7 @@
         "cost": 6.1,
         "projectedMinutes": 81.5,
         "expectedPoints": 4.3,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "AVL (A)",
         "isHome": false,
         "fixtureDifficulty": 3
@@ -144,7 +144,7 @@
         "cost": 5.9,
         "projectedMinutes": 79.5,
         "expectedPoints": 4.16,
-        "realisedPoints": null,
+        "realisedPoints": 9,
         "opponent": "LEE (H)",
         "isHome": true,
         "fixtureDifficulty": 3
@@ -158,7 +158,7 @@
         "cost": 8.2,
         "projectedMinutes": 88.2,
         "expectedPoints": 5.41,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "CRY (H)",
         "isHome": true,
         "fixtureDifficulty": 2,
@@ -173,7 +173,7 @@
         "cost": 7.8,
         "projectedMinutes": 80.8,
         "expectedPoints": 5.39,
-        "realisedPoints": null,
+        "realisedPoints": 8,
         "opponent": "HUL (A)",
         "isHome": false,
         "fixtureDifficulty": 2
@@ -187,7 +187,7 @@
         "cost": 11.6,
         "projectedMinutes": 81.3,
         "expectedPoints": 5.37,
-        "realisedPoints": null,
+        "realisedPoints": 1,
         "opponent": "NEW (A)",
         "isHome": false,
         "fixtureDifficulty": 3
@@ -201,7 +201,7 @@
         "cost": 6.4,
         "projectedMinutes": 88.5,
         "expectedPoints": 4.38,
-        "realisedPoints": null,
+        "realisedPoints": 3,
         "opponent": "BOU (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -215,7 +215,7 @@
         "cost": 6.9,
         "projectedMinutes": 83.3,
         "expectedPoints": 4.29,
-        "realisedPoints": null,
+        "realisedPoints": 1,
         "opponent": "BHA (H)",
         "isHome": true,
         "fixtureDifficulty": 4
@@ -229,7 +229,7 @@
         "cost": 5.6,
         "projectedMinutes": 51.5,
         "expectedPoints": 3.77,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "BOU (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -245,7 +245,7 @@
         "cost": 4.8,
         "projectedMinutes": 90.0,
         "expectedPoints": 3.54,
-        "realisedPoints": null,
+        "realisedPoints": 10,
         "opponent": "BOU (A)",
         "isHome": false,
         "fixtureDifficulty": 4,
@@ -260,7 +260,7 @@
         "cost": 5.8,
         "projectedMinutes": 67.5,
         "expectedPoints": 3.68,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "BRE (A)",
         "isHome": false,
         "fixtureDifficulty": 4,
@@ -275,7 +275,7 @@
         "cost": 6.1,
         "projectedMinutes": 84.0,
         "expectedPoints": 3.1,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "MCI (A)",
         "isHome": false,
         "fixtureDifficulty": 5,
@@ -290,7 +290,7 @@
         "cost": 4.4,
         "projectedMinutes": 2.9,
         "expectedPoints": 0.18,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "COV (A)",
         "isHome": false,
         "fixtureDifficulty": 2,
@@ -307,7 +307,7 @@
         "cost": 7.8,
         "projectedMinutes": 80.8,
         "expectedPoints": 5.39,
-        "realisedPoints": null,
+        "realisedPoints": 8,
         "opponent": "HUL (A)",
         "isHome": false,
         "fixtureDifficulty": 2
@@ -323,7 +323,7 @@
         "cost": 5.5,
         "projectedMinutes": 74.8,
         "expectedPoints": 3.82,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "ARS (H)",
         "isHome": true,
         "fixtureDifficulty": 4
@@ -353,7 +353,7 @@
       }
     ],
     "projectedSquadTotalXP": 57.4,
-    "realisedSquadTotalPoints": null
+    "realisedSquadTotalPoints": 32
   },
   "arms": [
     {
@@ -363,7 +363,7 @@
       "category": "Heuristic",
       "description": "Lewis-Potter to Gibbs-White",
       "objectiveEP": 57.4,
-      "realisedPoints": null,
+      "realisedPoints": 32,
       "varianceScore": 0,
       "transfersCount": 1,
       "hits": 0,
@@ -372,7 +372,7 @@
       "chip": "none",
       "formation": "4-5-1",
       "decisionDeltaVsBaseline": 0,
-      "realisedRankEffect": null,
+      "realisedRankEffect": "32 pts net",
       "solverRuntimeMs": 0
     },
     {
@@ -382,7 +382,7 @@
       "category": "Mixed-Integer Linear (ILP)",
       "description": "Lewis-Potter to Gibbs-White",
       "objectiveEP": 57.4,
-      "realisedPoints": null,
+      "realisedPoints": 32,
       "varianceScore": 0,
       "transfersCount": 1,
       "hits": 0,
@@ -391,7 +391,7 @@
       "chip": "none",
       "formation": "4-5-1",
       "decisionDeltaVsBaseline": 0,
-      "realisedRankEffect": null,
+      "realisedRankEffect": "32 pts net",
       "solverRuntimeMs": 0
     },
     {
@@ -401,7 +401,7 @@
       "category": "Multi-Objective Agent",
       "description": "Same squad as the optimiser. No pre-deadline evidence ledger was available.",
       "objectiveEP": 57.4,
-      "realisedPoints": null,
+      "realisedPoints": 32,
       "varianceScore": 0,
       "transfersCount": 1,
       "hits": 0,
@@ -410,12 +410,12 @@
       "chip": "none",
       "formation": "4-5-1",
       "decisionDeltaVsBaseline": 0,
-      "realisedRankEffect": null,
+      "realisedRankEffect": "32 pts net",
       "solverRuntimeMs": 0
     }
   ],
   "summaryAnalysis": {
-    "executiveSummary": "Reconstructive replay for 2026/27 Gameweek 13. The optimiser captained Van Hecke (vice Rogers), formation 4-5-1, and made one transfer (Lewis-Potter out, Gibbs-White in). Results are pending. The projected squad total, with the captain doubled and any hit removed, was 57.4.",
+    "executiveSummary": "Reconstructive replay for 2026/27 Gameweek 13. The optimiser captained Van Hecke (vice Rogers), formation 4-5-1, and made one transfer (Lewis-Potter out, Gibbs-White in). It scored 32 net points after hits. The projected squad total, with the captain doubled and any hit removed, was 57.4. Automatic substitutions changed the scoring eleven. The points use the official rules.",
     "keyTradeoffs": [
       "Transfers: Lewis-Potter to Gibbs-White.",
       "No chip was played. Chips were left out of the search."
@@ -554,7 +554,7 @@
         "cost": 6.2,
         "projectedMinutes": 88.9,
         "expectedPoints": 4.04,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "BRE (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -568,7 +568,7 @@
         "cost": 5.3,
         "projectedMinutes": 88.9,
         "expectedPoints": 5.56,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "FUL (H)",
         "isHome": true,
         "fixtureDifficulty": 2,
@@ -584,7 +584,7 @@
         "cost": 8.1,
         "projectedMinutes": 87.0,
         "expectedPoints": 5.19,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "BRE (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -598,7 +598,7 @@
         "cost": 6.1,
         "projectedMinutes": 81.5,
         "expectedPoints": 4.3,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "AVL (A)",
         "isHome": false,
         "fixtureDifficulty": 3
@@ -612,7 +612,7 @@
         "cost": 5.9,
         "projectedMinutes": 79.5,
         "expectedPoints": 4.16,
-        "realisedPoints": null,
+        "realisedPoints": 9,
         "opponent": "LEE (H)",
         "isHome": true,
         "fixtureDifficulty": 3
@@ -626,7 +626,7 @@
         "cost": 8.2,
         "projectedMinutes": 88.2,
         "expectedPoints": 5.41,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "CRY (H)",
         "isHome": true,
         "fixtureDifficulty": 2,
@@ -641,7 +641,7 @@
         "cost": 7.8,
         "projectedMinutes": 80.8,
         "expectedPoints": 5.39,
-        "realisedPoints": null,
+        "realisedPoints": 8,
         "opponent": "HUL (A)",
         "isHome": false,
         "fixtureDifficulty": 2
@@ -655,7 +655,7 @@
         "cost": 11.6,
         "projectedMinutes": 81.3,
         "expectedPoints": 5.37,
-        "realisedPoints": null,
+        "realisedPoints": 1,
         "opponent": "NEW (A)",
         "isHome": false,
         "fixtureDifficulty": 3
@@ -669,7 +669,7 @@
         "cost": 6.4,
         "projectedMinutes": 88.5,
         "expectedPoints": 4.38,
-        "realisedPoints": null,
+        "realisedPoints": 3,
         "opponent": "BOU (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -683,7 +683,7 @@
         "cost": 6.9,
         "projectedMinutes": 83.3,
         "expectedPoints": 4.29,
-        "realisedPoints": null,
+        "realisedPoints": 1,
         "opponent": "BHA (H)",
         "isHome": true,
         "fixtureDifficulty": 4
@@ -697,7 +697,7 @@
         "cost": 5.6,
         "projectedMinutes": 51.5,
         "expectedPoints": 3.77,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "BOU (A)",
         "isHome": false,
         "fixtureDifficulty": 4
@@ -713,7 +713,7 @@
         "cost": 4.8,
         "projectedMinutes": 90.0,
         "expectedPoints": 3.54,
-        "realisedPoints": null,
+        "realisedPoints": 10,
         "opponent": "BOU (A)",
         "isHome": false,
         "fixtureDifficulty": 4,
@@ -728,7 +728,7 @@
         "cost": 5.8,
         "projectedMinutes": 67.5,
         "expectedPoints": 3.68,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "BRE (A)",
         "isHome": false,
         "fixtureDifficulty": 4,
@@ -743,7 +743,7 @@
         "cost": 6.1,
         "projectedMinutes": 84.0,
         "expectedPoints": 3.1,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "MCI (A)",
         "isHome": false,
         "fixtureDifficulty": 5,
@@ -758,7 +758,7 @@
         "cost": 4.4,
         "projectedMinutes": 2.9,
         "expectedPoints": 0.18,
-        "realisedPoints": null,
+        "realisedPoints": 0,
         "opponent": "COV (A)",
         "isHome": false,
         "fixtureDifficulty": 2,
@@ -775,7 +775,7 @@
         "cost": 7.8,
         "projectedMinutes": 80.8,
         "expectedPoints": 5.39,
-        "realisedPoints": null,
+        "realisedPoints": 8,
         "opponent": "HUL (A)",
         "isHome": false,
         "fixtureDifficulty": 2
@@ -791,7 +791,7 @@
         "cost": 5.5,
         "projectedMinutes": 74.8,
         "expectedPoints": 3.82,
-        "realisedPoints": null,
+        "realisedPoints": 2,
         "opponent": "ARS (H)",
         "isHome": true,
         "fixtureDifficulty": 4
@@ -821,6 +821,6 @@
       }
     ],
     "projectedSquadTotalXP": 57.4,
-    "realisedSquadTotalPoints": null
+    "realisedSquadTotalPoints": 32
   }
 }

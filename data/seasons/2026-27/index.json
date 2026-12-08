@@ -2,11 +2,11 @@
   "id": "2026-27",
   "kind": "live-freeze",
   "title": "FPL 2026/27: Team, Captain and Transfers",
-  "summary": "Gameweeks 1 to 10 and 12 are reconstructive replays, scored on official points. Gameweek 13 is a reconstructive replay with points still pending. Gameweek 11 is a live freeze. The totals below add the 12 scored weeks. No chip is in the search.",
-  "gameweeks": 13,
-  "optimiserPoints": 699,
-  "templatePoints": 699,
-  "evidencePoints": 699,
+  "summary": "Gameweeks 1 to 10 and 12 to 14 are reconstructive replays, scored on official points. Gameweek 11 is a live freeze. The totals below add the 14 scored weeks. No chip is in the search.",
+  "gameweeks": 14,
+  "optimiserPoints": 810,
+  "templatePoints": 810,
+  "evidencePoints": 810,
   "chipsPlayed": [],
   "rows": [
     {
@@ -170,13 +170,26 @@
       "captain": "Van Hecke",
       "formation": "4-5-1",
       "projected": 57.4,
-      "points": null,
-      "templatePoints": null,
-      "evidencePoints": null,
+      "points": 32,
+      "templatePoints": 32,
+      "evidencePoints": 32,
       "transfers": 1,
       "hits": 0,
       "chip": "none",
       "hash": "ceff77716a91a8d58c07cd8e4fe8cec753dd924d5c0c2a004e38b1b0d69d983c"
+    },
+    {
+      "gw": 14,
+      "captain": "B.Fernandes",
+      "formation": "4-4-2",
+      "projected": 62.6,
+      "points": 79,
+      "templatePoints": 79,
+      "evidencePoints": 79,
+      "transfers": 1,
+      "hits": 0,
+      "chip": "none",
+      "hash": "0f76588973df95ce280dbeb77c50a68181ce1899664cd7300a56c7a1947f6290"
     }
   ]
 }
