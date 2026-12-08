@@ -1,5 +1,12 @@
 # SEO Changelog
 
+## 2026-12-08
+- Date merged: 8 December 2026 (direct to main).
+- Pages changed: /chips, /chips/triple-captain, /chips/free-hit, /guides/use-fpl-chips-before-they-expire.
+- GSC (30 Nov to 6 Dec, final): /chips 0 clicks / 8,218 impressions (position 9.1). Exact query "when do fpl chips reset" on /chips: 0 clicks / 1,109 impressions (position 9.4).
+- What changed: explain the last start for four unused chips, remove the suggestion that a blank or double is required, and distinguish Gameweek 20 (blocked after a Gameweek 19 Free Hit) from Gameweek 21 (not blocked). Checked the official FPL fixtures and Gameweek 19 deadline on 8 December. No new URLs or title changes.
+- Result (check after recrawl):
+
 ## 2026-12-03
 - Date merged:
 - PR: #26 https://github.com/Al2800/fpl-labs-pan/pull/26

@@ -34,12 +34,12 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     name: 'Triple Captain',
     metaTitle: 'How Many Triple Captains in FPL? You Get Two, First by GW19',
     metaDescription:
-      'You get two Triple Captains in FPL 2026/27. Your captain’s points are tripled. Use the first on a double before 18:30 GMT (18:30 UTC) on 1 January 2027.',
+      'You get two Triple Captains in FPL 2026/27. Your captain’s points are tripled. Play the first before 18:30 GMT (18:30 UTC) on 1 January 2027.',
     h1: 'How many Triple Captains do you get in FPL?',
     oneLiner:
-      'You get two Triple Captains in FPL, one in each half of 2026/27. For that gameweek your captain’s points are tripled. In 2026/27, save the first for a double where your captain starts both matches, and play it before ' +
+      'You get two Triple Captains in FPL, one in each half of 2026/27. For that gameweek your captain’s points are tripled. Use the first on your strongest captaincy week before ' +
       CHIP_RESET_CLOCK +
-      '. It does not carry over. The second is available from Gameweek 20.',
+      '. A double helps if your captain plays both matches. If none is scheduled, pick a strong single fixture. The first chip does not carry over. The second is available from Gameweek 20.',
     howItWorks:
       'The selected captain scores three times their official FPL points instead of two. You get two Triple Captains, one for each half of the season. The first is available from the start and must be used by ' +
       CHIP_HALF_DEADLINE +
@@ -159,12 +159,12 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     name: 'Free Hit',
     metaTitle: 'What Is a Free Hit in FPL? You Get Two, First by GW19',
     metaDescription:
-      'A free hit in FPL (freehit) is a one-week squad. You get two in 2026/27. Use the first in a blank before 18:30 GMT (18:30 UTC) on 1 January 2027.',
+      'A free hit in FPL (freehit) is a one-week squad. You get two in 2026/27. Play the first before 18:30 GMT (18:30 UTC) on 1 January 2027.',
     h1: 'What is a free hit in FPL?',
     oneLiner:
-      'A free hit in FPL, also written freehit, is a squad for one gameweek, and you get two in 2026/27. You can make as many transfers as you like that week, with no points hit, and your previous 15 come back afterwards. In 2026/27, play the first in a blank gameweek, before ' +
+      'A free hit in FPL, also written freehit, is a squad for one gameweek, and you get two in 2026/27. You can make as many transfers as you like that week, with no points hit, and your previous 15 come back afterwards. The first expires at ' +
       CHIP_RESET_CLOCK +
-      '. You cannot play it in Gameweek 1, and you cannot play the two free hits in consecutive gameweeks. If you want the new squad to stay, that is a Wildcard.',
+      '. If there is no blank, look for a week when a temporary squad would clearly improve on yours. You cannot play it in Gameweek 1 or in consecutive gameweeks. If you want the new squad to stay, that is a Wildcard.',
     howItWorks:
       'Free Hit lets you make unlimited transfers for a single gameweek with no points hit. At the next deadline your squad goes back to how it was at the start of that gameweek. You get two Free Hits. The first is available after Gameweek 1 and must be played by ' +
       CHIP_HALF_DEADLINE +

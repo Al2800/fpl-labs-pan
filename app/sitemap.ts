@@ -11,6 +11,7 @@ const CONTENT_UPDATED = new Date('2026-10-06T00:00:00.000Z');
 const SEASON_2026_UPDATED = new Date('2026-11-18T00:00:00.000Z');
 const LIVE_BACKFILL_UPDATED = new Date('2026-12-02T00:00:00.000Z');
 const INTERNAL_LINKS_UPDATED = new Date('2026-11-26T00:00:00.000Z');
+const FESTIVE_CHIPS_UPDATED = new Date('2026-12-08T00:00:00.000Z');
 const WHEN_TO_PLAY_UPDATED = new Date('2026-12-03T00:00:00.000Z');
 const DEADLINES_UPDATED = new Date('2026-12-03T00:00:00.000Z');
 const GUIDE_UPDATED = new Date('2026-09-09T00:00:00.000Z');
@@ -45,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     { url: `${baseUrl}/decisions`, lastModified: CONTENT_UPDATED, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${baseUrl}/chips`, lastModified: INTERNAL_LINKS_UPDATED, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/chips`, lastModified: FESTIVE_CHIPS_UPDATED, changeFrequency: 'weekly', priority: 0.85 },
     {
       url: `${baseUrl}${CHIP_CALCULATOR_PATH}`,
       lastModified: CONTENT_UPDATED,
@@ -67,7 +68,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const hub of CHIP_HUBS) {
     routes.push({
       url: `${baseUrl}/chips/${hub.slug}`,
-      lastModified: INTERNAL_LINKS_UPDATED,
+      lastModified: hub.slug === 'free-hit' || hub.slug === 'triple-captain'
+        ? FESTIVE_CHIPS_UPDATED
+        : INTERNAL_LINKS_UPDATED,
       changeFrequency: 'weekly',
       priority: 0.8,
     });
@@ -80,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         guide.slug === 'when-to-play-fpl-chips'
           ? WHEN_TO_PLAY_UPDATED
           : guide.slug === 'use-fpl-chips-before-they-expire'
-            ? INTERNAL_LINKS_UPDATED
+            ? FESTIVE_CHIPS_UPDATED
             : guide.slug === 'reconstructive-replay' || guide.slug === 'how-freeze-and-hash-work'
               ? LIVE_BACKFILL_UPDATED
               : (UNCHANGED_GUIDE_DATES[guide.slug] ?? CONTENT_UPDATED),

@@ -36,9 +36,8 @@ export function ChipExpiryLinks({ page }: { page: 'index' | 'tc' | 'bb' | 'fh' |
       ) : null}
       {page === 'fh' ? (
         <>
-          On the 23 November 2026 fixture list, Gameweeks 16 to 19 are not blanks, so play the first Free
-          Hit in the week you are short of starters, and keep it off Gameweek 19 if you want the next one
-          in Gameweek 21. Those dates are in the <PlanLink /> and the <DeadlinesLink />.
+          On the 8 December 2026 fixture list, Gameweeks 16 to 19 are not blanks. Consider the first Free Hit
+          when you are short of starters. If you use it in Gameweek 19, the next one cannot be used in Gameweek 20. Those dates are in the <PlanLink /> and the <DeadlinesLink />.
         </>
       ) : null}
       {page === 'wc' ? (

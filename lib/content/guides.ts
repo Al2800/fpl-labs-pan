@@ -155,7 +155,7 @@ export const GUIDES: GuidePage[] = [
         heading: 'Deadlines for Gameweeks 16 to 19',
         body: [
           'These are the last four deadlines of the first chip set. Anything still unused expires at the Gameweek 19 deadline, the last row. Each time is the same instant in GMT and UTC. The UK is on Greenwich Mean Time then, and GMT is UTC+0.',
-          'At the time of writing (20 November 2026) the fixture list has no blank and no double gameweek. Every gameweek has 10 fixtures. That can change if fixtures are moved.',
+          'On the 8 December 2026 fixture list, Gameweeks 16 to 19 each have 10 matches, one per club. No blank or double is scheduled in those weeks. That can change if fixtures are moved.',
           'All 38 gameweeks, with GMT and UTC on each row, are in the full deadline list in GMT and UTC. The 2026/27 season has the published gameweeks.',
         ],
         links: [
@@ -214,7 +214,7 @@ export const GUIDES: GuidePage[] = [
         heading: 'Fitting the four chips into four weeks',
         body: [
           'You can play only one chip in a gameweek. If all four first-half chips are still unused at the Gameweek 16 deadline, these four weeks give you a week for each. If you have already used some, play the ones you have left. This page does not know your chip history.',
-          'If the 20 November 2026 fixture list has not changed, share the four weeks like this. Use Wildcard in the earliest week where free transfers will not fix the squad, so the new side plays more than Gameweek 19. Use Bench Boost in a later week, once the four substitutes start. Use Triple Captain in the week you trust your captain for a single match, because there is no double to wait for. Use Free Hit in a week you are short of starters, and keep it off Gameweek 19 if you want the next one in Gameweek 21. A Free Hit in Gameweek 19 cannot be active again until then.',
+          'If the 8 December 2026 fixture list has not changed, share the four weeks like this. Use Wildcard in the earliest week where free transfers will not fix the squad, so the new side plays more than Gameweek 19. Use Bench Boost in a later week, once the four substitutes start. Use Triple Captain in the week you trust your captain for a single match, because there is no double to wait for. Use Free Hit in a week you are short of starters, and keep it off Gameweek 19 if you want to use the second one in Gameweek 20. Using it in Gameweek 19 does not block Gameweek 21.',
           'The deadlines sit close together. Gameweek 16 closes at 11:00 GMT (11:00 UTC) on Saturday 19 December 2026. Gameweek 17 closes at 11:00 GMT (11:00 UTC) on Saturday 26 December 2026, Boxing Day. Gameweek 18 closes at 18:00 GMT (18:00 UTC) on Tuesday 29 December 2026. Gameweek 19 closes at ' +
             CHIP_RESET_CLOCK +
             '. After that, the first set is gone.',
