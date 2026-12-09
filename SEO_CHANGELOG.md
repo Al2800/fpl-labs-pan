@@ -1,5 +1,13 @@
 # SEO Changelog
 
+## 2026-12-09
+- Date merged: 9 December 2026 (direct to main).
+- Page URL changed: https://www.fplreplay.com/guides/when-to-play-fpl-chips, plus its sitemap lastmod.
+- Search queries: general Free Hit timing and the first-half chip reset.
+- GSC baseline: November Search Console report, 39 clicks to this guide out of 70 site-wide. Guide impressions not recorded here.
+- What changed: Put the dated first-half fixture exception and four-week plan above the evergreen advice. Checked the official FPL fixture list on 9 December. Updated the visible FAQ and FAQPage JSON-LD to explain why Gameweek 16 is the last starting point for all four chips. URL, title and metadata unchanged.
+- Result (check after recrawl):
+
 ## 2026-12-08
 - Date merged: 8 December 2026 (direct to main).
 - Pages changed: /chips, /chips/triple-captain, /chips/free-hit, /guides/use-fpl-chips-before-they-expire.

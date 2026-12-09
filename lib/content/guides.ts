@@ -25,7 +25,7 @@ export interface GuidePage {
 export const WHEN_TO_PLAY_RESET_ANSWER =
   'FPL chips reset at ' +
   CHIP_HALF_DEADLINE +
-  '. The first set does not carry over, and a new set of four is available from Gameweek 20.';
+  '. The first set does not carry over, and a new set of four is available from Gameweek 20. You can play only one chip per gameweek, so if all four remain, start by Gameweek 16.';
 
 export const GUIDES: GuidePage[] = [
   {
@@ -290,15 +290,13 @@ export const GUIDES: GuidePage[] = [
     description:
       'Play Free Hit in a blank in 2026/27, when you are short of starters. You get two. The first has to be used by 18:30 GMT (18:30 UTC) on 1 January 2027.',
     answer:
-      'Play Free Hit in FPL 2026 in a blank gameweek, when postponed matches leave you short of starters. You get two Free Hits in 2026/27, one in each half, and your previous squad comes back the next week. The first has to be used by ' +
-      CHIP_HALF_DEADLINE +
-      '. You cannot play Free Hit in Gameweek 1, and you cannot play the two Free Hits in consecutive gameweeks. Play Wildcard when free transfers will not fix the squad, Bench Boost when your substitutes start in a double, and Triple Captain when your captain has two fixtures. In the 2025/26 replay, every chip stayed unused, including Gameweek 34, when the optimiser took an 8-point hit and did not play Free Hit or Wildcard.',
+      'Free Hit is usually best in a blank gameweek, when postponed matches leave you short of starters. It replaces your squad for one week, then your old squad returns. You get one Free Hit in each half of 2026/27, and you cannot play them in consecutive gameweeks.',
     sections: [
       {
         heading: 'When do FPL chips reset?',
         body: [
           WHEN_TO_PLAY_RESET_ANSWER,
-          'Use the first set in 2026/27 before that deadline. Play Free Hit in a blank, when you are short of starters. Play Wildcard when free transfers will not fix the squad. Play Bench Boost when your four substitutes start. Play Triple Captain when your captain starts twice. Only one chip can be played in a gameweek.',
+          'Play Wildcard when free transfers will not fix the squad. For the other chips, judge the fixtures and likely starts before the deadline rather than saving a chip for a blank or double that may not happen.',
         ],
       },
       {
@@ -314,14 +312,14 @@ export const GUIDES: GuidePage[] = [
         heading: 'What Bench Boost does and when to use it',
         body: [
           'Bench Boost adds the points scored by your substitute goalkeeper and three outfield bench players to your gameweek score for one round. You get two, one in each half. Automatic substitutions do not apply while it is active, because all 15 players count.',
-          'A single gameweek is usually a weak time, because the cheap players on the bench often do not start. Save it for a confirmed double (often Gameweek 34 or 37) where those four can play twice. The 2025/26 bench table on the Bench Boost page shows what the substitutes actually scored. That table is arithmetic. Bench Boost was not played.',
+          'A confirmed double can be a good time if all four substitutes are likely to play twice. If no double is scheduled before the chip expires, choose a single gameweek when all four are likely to start and have decent fixtures. The 2025/26 bench table shows what the substitutes actually scored; Bench Boost was not played.',
         ],
       },
       {
         heading: 'Free Hit (freehit) and Triple Captain strategy',
         body: [
-          'Free Hit (often searched as freehit) replaces your squad for one round, then your previous 15 come back. You get two. You cannot play it in Gameweek 1, and you cannot play the two Free Hits in consecutive gameweeks, so Gameweek 19 then Gameweek 20 is not allowed. Saved free transfers are kept. A blank, when you are short of starters, is the usual time.',
-          'Triple Captain triples your captain’s points instead of doubling them. You get two. Do not spend the first one on a single home fixture if a proper double is still ahead. Wait for two favourable matches for an in-form, penalty-taking premium.',
+          'Free Hit (often searched as freehit) replaces your squad for one round, then your previous 15 come back. You get two. You cannot play it in Gameweek 1, and you cannot play the two Free Hits in consecutive gameweeks, so Gameweek 19 then Gameweek 20 is not allowed. Saved free transfers are kept. A blank, when you are short of starters, is the usual time. If there is no blank before the chip expires, look for a single gameweek when your regular starters have tough fixtures and players you do not own have better ones.',
+          'Triple Captain triples your captain’s points instead of doubling them. You get two. A confirmed double is attractive if your captain is likely to start twice. If no double is scheduled before the chip expires, choose a strong single fixture for a captain you expect to start.',
         ],
       },
       {
@@ -339,12 +337,12 @@ export const GUIDES: GuidePage[] = [
       },
       {
         q: 'When should you play Free Hit in FPL 2026?',
-        a: 'Play Free Hit in FPL 2026 in a blank gameweek, when postponed fixtures leave you short of starters. You get two Free Hits in 2026/27. Your old squad comes back the next week. You cannot play Free Hit in Gameweek 1, or in two gameweeks running.',
+        a: 'Free Hit is usually best in a blank gameweek, when postponed fixtures leave you short of starters. If there is no blank before it expires, choose a week when your usual starters have tough fixtures and alternatives have better ones. Your old squad comes back the next week.',
         links: [{ href: '/chips/free-hit', label: 'Free Hit' }],
       },
       {
         q: 'When to play Free Hit in FPL?',
-        a: 'Play Free Hit when fielding eleven players would otherwise cost you several transfer hits. Keep it for a blank gameweek. Use it in a double only when your season squad is built around the wrong clubs.',
+        a: 'Consider Free Hit when fielding eleven players would otherwise cost several transfer hits. If no blank is scheduled before it expires, compare what your usual squad can do with a one-week squad instead.',
         links: [{ href: '/chips/free-hit', label: 'Free Hit' }],
       },
       {
@@ -357,12 +355,12 @@ export const GUIDES: GuidePage[] = [
       },
       {
         q: 'When should you play Bench Boost in FPL?',
-        a: 'Play Bench Boost when your four substitutes are starting, usually in a double gameweek so they can play twice. You get two in 2026/27, one in each half.',
+        a: 'Play Bench Boost when all four substitutes are likely to start. A confirmed double can offer extra points, but if none is scheduled before the chip expires, pick a single gameweek with good fixtures for the bench.',
         links: [{ href: '/chips/bench-boost', label: 'Bench Boost' }],
       },
       {
         q: 'When should you play Triple Captain in FPL?',
-        a: 'Play Triple Captain when your captain starts both matches in a confirmed double. You get two in 2026/27, one in each half. If your captain has only one match and a double is still coming, wait.',
+        a: 'A confirmed double is a good option if your captain is likely to start both matches. If no double is scheduled before the chip expires, choose a strong single fixture for a captain you expect to start.',
         links: [{ href: '/chips/triple-captain', label: 'Triple Captain' }],
       },
     ],
