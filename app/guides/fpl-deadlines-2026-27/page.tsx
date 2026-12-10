@@ -15,7 +15,7 @@ import {
   deadlineZoneNote,
   deadlinesPageDescription,
   deadlinesPageTitle,
-  earlyDeadlineNote,
+  unusualDeadlineNote,
   utcClock,
   type DeadlineFact,
   type DeadlineRow,
@@ -114,7 +114,7 @@ export default function FplDeadlinesPage() {
   const next = rows.find((row) => row.status === 'Next');
   const faqs = buildFaqs(next);
   const description = deadlinesPageDescription(now);
-  const earlyNote = next ? earlyDeadlineNote(next) : null;
+  const weekdayNote = next ? unusualDeadlineNote(next) : null;
   const pageUrl = absoluteUrl(DEADLINES_GUIDE_PATH);
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -163,7 +163,7 @@ export default function FplDeadlinesPage() {
             ? `The next FPL deadline is Gameweek ${next.id}, ${next.dayAndDate}, ${next.paired}.`
             : 'Every 2026/27 gameweek deadline has passed.'}
         </p>
-        {earlyNote ? <p className="text-neutral-800 leading-relaxed">{earlyNote}</p> : null}
+        {weekdayNote ? <p className="text-neutral-800 leading-relaxed">{weekdayNote}</p> : null}
         <p className="text-neutral-800 leading-relaxed">
           Checked on {DEADLINES_CHECKED_ON_LABEL} against the FPL API.
           {next ? ` ${deadlineZoneNote(next)}` : ''}

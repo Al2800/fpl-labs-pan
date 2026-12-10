@@ -1,5 +1,12 @@
 # SEO Changelog
 
+## 2026-12-10
+- Date merged: 10 December 2026 (direct to main).
+- Page URL changed: https://www.fplreplay.com/guides/fpl-deadlines-2026-27, plus its sitemap lastmod.
+- Search queries: FPL deadline this week and Free Hit deadline. GSC: no rows for this page in the final 28 days through 7 December.
+- What changed: On the next page render, a deadline is passed at the exact lock. The note for unusual days gives the weekday and paired times without comparing the calendar date to Friday evening. Rechecked all 38 deadlines and 380 fixtures against the official API on 10 December. Hourly revalidation is unchanged.
+- Result (check after recrawl):
+
 ## 2026-12-09
 - Date merged: 9 December 2026 (direct to main).
 - Page URL changed: https://www.fplreplay.com/guides/when-to-play-fpl-chips, plus its sitemap lastmod.

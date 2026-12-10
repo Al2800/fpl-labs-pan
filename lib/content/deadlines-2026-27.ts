@@ -1,6 +1,6 @@
 /**
  * 2026/27 FPL gameweek deadlines.
- * Checked on 3 December 2026 from
+ * Checked on 10 December 2026 from
  * https://fantasy.premierleague.com/api/bootstrap-static/
  * (events[].id and events[].deadline_time).
  * Every stored deadline_time still matched the API that day.
@@ -20,8 +20,8 @@
  * current time, so Next moves on after a deadline without a new edit.
  */
 
-export const DEADLINES_CHECKED_ON = '2026-12-03';
-export const DEADLINES_CHECKED_ON_LABEL = '3 December 2026';
+export const DEADLINES_CHECKED_ON = '2026-12-10';
+export const DEADLINES_CHECKED_ON_LABEL = '10 December 2026';
 export const DEADLINE_OFFSET_MINUTES = 90;
 export const GW19_FIRST_KICKOFF = '2027-01-01T20:00:00Z';
 
@@ -235,7 +235,7 @@ export function deadlineRows(now: Date): DeadlineRow[] {
   }
   const rows: DeadlineRow[] = DEADLINE_ROWS.map((row) => ({
     ...row,
-    status: Date.parse(row.deadlineTime) < nowMs ? 'Passed' : 'Later',
+    status: Date.parse(row.deadlineTime) <= nowMs ? 'Passed' : 'Later',
   }));
   const upcoming = rows.find((row) => row.status === 'Later');
   if (upcoming) upcoming.status = 'Next';
@@ -258,14 +258,10 @@ export function isFridayEvening(row: Pick<DeadlineFact, 'dayAndDate' | 'ukTime'>
   return row.dayAndDate.startsWith('Friday ') && ukClockMinutes(row.ukTime) >= FRIDAY_EVENING_MINUTES;
 }
 
-export function earlyDeadlineNote(row: DeadlineFact): string | null {
+export function unusualDeadlineNote(row: DeadlineFact): string | null {
   if (isFridayEvening(row)) return null;
   const weekday = row.dayAndDate.split(' ')[0];
-  const comparison =
-    ukClockMinutes(row.ukTime) < FRIDAY_EVENING_MINUTES
-      ? 'earlier than the usual Friday evening'
-      : 'not the usual Friday evening';
-  return `Gameweek ${row.id} is a ${weekday} ${row.paired} deadline, ${comparison}.`;
+  return `Gameweek ${row.id} has a ${weekday} deadline at ${row.paired}.`;
 }
 
 export function deadlineZoneNote(row: DeadlineFact): string {

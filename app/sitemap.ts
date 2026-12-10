@@ -3,7 +3,7 @@ import { getSeasonGameweeks } from '@/lib/data';
 import { CHIP_HUBS } from '@/lib/present';
 import { getSiteUrl } from '@/lib/site';
 import { GUIDES } from '@/lib/content/guides';
-import { DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
+import { DEADLINES_CHECKED_ON, DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
 import { CHIP_CALCULATOR_PATH } from '@/lib/chip-calculator';
 import { LIVE_DOWNLOAD_PATH, REPLAY_DOWNLOAD_PATH } from '@/lib/replay-2025';
 
@@ -13,7 +13,7 @@ const LIVE_BACKFILL_UPDATED = new Date('2026-12-02T00:00:00.000Z');
 const INTERNAL_LINKS_UPDATED = new Date('2026-11-26T00:00:00.000Z');
 const FESTIVE_CHIPS_UPDATED = new Date('2026-12-08T00:00:00.000Z');
 const WHEN_TO_PLAY_UPDATED = new Date('2026-12-09T00:00:00.000Z');
-const DEADLINES_UPDATED = new Date('2026-12-03T00:00:00.000Z');
+const DEADLINES_UPDATED = new Date(DEADLINES_CHECKED_ON);
 const GUIDE_UPDATED = new Date('2026-09-09T00:00:00.000Z');
 const SEASON_REVIEW_UPDATED = new Date('2026-09-24T00:00:00.000Z');
 
