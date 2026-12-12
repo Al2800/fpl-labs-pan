@@ -2,8 +2,8 @@
   "id": "2026-27",
   "kind": "live-freeze",
   "title": "FPL 2026/27: Team, Captain and Transfers",
-  "summary": "Gameweeks 1 to 10 and 12 to 14 are reconstructive replays, scored on official points. Gameweek 11 is a live freeze. The totals below add the 14 scored weeks. No chip is in the search.",
-  "gameweeks": 14,
+  "summary": "Gameweeks 1 to 10 and 12 to 14 are reconstructive replays, scored on official points. Gameweek 11 is a live freeze. Gameweek 15 is a live freeze with points still pending. The totals below add the 14 scored weeks. No chip is in the search.",
+  "gameweeks": 15,
   "optimiserPoints": 810,
   "templatePoints": 810,
   "evidencePoints": 810,
@@ -190,6 +190,19 @@
       "hits": 0,
       "chip": "none",
       "hash": "0f76588973df95ce280dbeb77c50a68181ce1899664cd7300a56c7a1947f6290"
+    },
+    {
+      "gw": 15,
+      "captain": "B.Fernandes",
+      "formation": "4-4-2",
+      "projected": 57.7,
+      "points": null,
+      "templatePoints": null,
+      "evidencePoints": null,
+      "transfers": 1,
+      "hits": 0,
+      "chip": "none",
+      "hash": "d007d533927b25479cdc183b75bd1d9d2ff4ec4f5327f8fd4a2d37de88cfa8ce"
     }
   ]
 }
