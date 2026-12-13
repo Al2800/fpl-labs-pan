@@ -1,5 +1,12 @@
 # SEO Changelog
 
+## 2026-12-13
+- Date merged: 13 December 2026 (direct to main).
+- Page URL changed: https://www.fplreplay.com/guides/use-fpl-chips-before-they-expire, plus its sitemap lastmod.
+- Search query: does the FPL Festive Fixtures League change when chips expire? GSC: no final page row for this URL, 5 to 11 December; metrics for the new question not recorded.
+- What changed: One source-linked FAQ explains automatic entry with your regular squad, no additional chips, and the difference between the 3 January last matches and the Gameweek 19 chip deadline on 1 January. Visible answer and FAQPage JSON-LD share the same copy. No new URL or metadata changes.
+- Result (check after recrawl):
+
 ## 2026-12-10
 - Date merged: 10 December 2026 (direct to main).
 - Page URL changed: https://www.fplreplay.com/guides/fpl-deadlines-2026-27, plus its sitemap lastmod.

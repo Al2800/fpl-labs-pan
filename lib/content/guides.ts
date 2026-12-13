@@ -223,6 +223,19 @@ export const GUIDES: GuidePage[] = [
     ],
     faqs: [
       {
+        q: 'Does the FPL Festive Fixtures League change when chips expire?',
+        a:
+          'No. If you already play FPL, your regular squad is automatically entered into the Festive Fixtures League. Only these separate Gameweek 16 to 19 standings start at zero. Your squad, season points and chips do not reset for it, and you do not get extra chips. The last matches are on Sunday 3 January 2027, but your first-half chips expire at ' +
+          CHIP_HALF_DEADLINE +
+          '.',
+        links: [
+          {
+            href: 'https://www.premierleague.com/en/news/4783040/play-fantasy-during-festive-fixtures-in-new-global-league',
+            label: 'Festive Fixtures League',
+          },
+        ],
+      },
+      {
         q: 'Do FPL chips reset in January?',
         a:
           'Yes. The first Wildcard, Free Hit, Bench Boost and Triple Captain expire at ' +

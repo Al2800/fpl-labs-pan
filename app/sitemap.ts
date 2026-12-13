@@ -83,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         guide.slug === 'when-to-play-fpl-chips'
           ? WHEN_TO_PLAY_UPDATED
           : guide.slug === 'use-fpl-chips-before-they-expire'
-            ? FESTIVE_CHIPS_UPDATED
+            ? new Date('2026-12-13T00:00:00.000Z')
             : guide.slug === 'reconstructive-replay' || guide.slug === 'how-freeze-and-hash-work'
               ? LIVE_BACKFILL_UPDATED
               : (UNCHANGED_GUIDE_DATES[guide.slug] ?? CONTENT_UPDATED),
