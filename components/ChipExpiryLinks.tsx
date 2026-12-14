@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { FIRST_WILDCARD_GW16 } from '@/lib/content/chips';
 import { CHIP_EXPIRY_PLAN_PATH, CHIP_RESET_CLOCK } from '@/lib/content/chip-rules';
-import { DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
+import { DEADLINE_ROWS, DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
 
 const linkClass = 'underline underline-offset-2';
 
@@ -20,11 +21,51 @@ function DeadlinesLink() {
   );
 }
 
+const FIRST_HALF_GAMEWEEKS = [16, 17, 18, 19] as const;
+
+function firstHalfDeadlineRows() {
+  return FIRST_HALF_GAMEWEEKS.map((id) => {
+    const row = DEADLINE_ROWS.find((item) => item.id === id);
+    if (!row) {
+      throw new Error(`Missing Gameweek ${id} deadline`);
+    }
+    return row;
+  });
+}
+
 /**
- * Short note under the lead on the chips hub and the four chip pages.
- * Titles, meta descriptions and H1s stay on the page. This block only adds links.
+ * Deadlines for a first Wildcard still unused at Gameweek 16.
+ * Replaces the short Wildcard note so the two guide links appear once.
  */
-export function ChipExpiryLinks({ page }: { page: 'index' | 'tc' | 'bb' | 'fh' | 'wc' }) {
+export function FirstWildcardTiming() {
+  const rows = firstHalfDeadlineRows();
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{FIRST_WILDCARD_GW16.heading}</h2>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.intro}</p>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.listLead}</p>
+      <ul className="list-disc pl-5 space-y-2 text-neutral-800">
+        {rows.map((row) => (
+          <li key={row.id}>
+            Gameweek {row.id}: <time dateTime={row.deadlineTime}>{row.paired}</time> on {row.dayAndDate}
+          </li>
+        ))}
+      </ul>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.oneChip}</p>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.expiry}</p>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.fixtures}</p>
+      <p className="text-neutral-800 leading-relaxed">
+        The <PlanLink /> says where each chip fits. Every gameweek deadline is in the <DeadlinesLink />.
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Short note under the lead on the chips hub and Free Hit, Bench Boost and Triple Captain.
+ * The Wildcard page uses FirstWildcardTiming instead of this note.
+ */
+export function ChipExpiryLinks({ page }: { page: 'index' | 'tc' | 'bb' | 'fh' }) {
   return (
     <p className="border border-neutral-200 bg-neutral-50 px-4 py-3 text-neutral-800 leading-relaxed">
       {page === 'index' ? (
@@ -38,13 +79,6 @@ export function ChipExpiryLinks({ page }: { page: 'index' | 'tc' | 'bb' | 'fh' |
         <>
           On the 8 December 2026 fixture list, Gameweeks 16 to 19 are not blanks. Consider the first Free Hit
           when you are short of starters. If you use it in Gameweek 19, the next one cannot be used in Gameweek 20. Those dates are in the <PlanLink /> and the <DeadlinesLink />.
-        </>
-      ) : null}
-      {page === 'wc' ? (
-        <>
-          A Gameweek 16 Wildcard leaves the new squad in place for Gameweeks 17, 18 and 19, while a Gameweek
-          19 Wildcard only has that week left in the first half. If you have not used it by {CHIP_RESET_CLOCK},
-          it is lost, and those weeks are in the <PlanLink /> and the <DeadlinesLink />.
         </>
       ) : null}
       {page === 'bb' ? (

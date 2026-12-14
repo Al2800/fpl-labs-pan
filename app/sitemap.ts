@@ -12,6 +12,7 @@ const SEASON_2026_UPDATED = new Date('2026-11-18T00:00:00.000Z');
 const LIVE_BACKFILL_UPDATED = new Date('2026-12-02T00:00:00.000Z');
 const INTERNAL_LINKS_UPDATED = new Date('2026-11-26T00:00:00.000Z');
 const FESTIVE_CHIPS_UPDATED = new Date('2026-12-08T00:00:00.000Z');
+const WILDCARD_UPDATED = new Date('2026-12-14T00:00:00.000Z');
 const WHEN_TO_PLAY_UPDATED = new Date('2026-12-09T00:00:00.000Z');
 const DEADLINES_UPDATED = new Date(DEADLINES_CHECKED_ON);
 const GUIDE_UPDATED = new Date('2026-09-09T00:00:00.000Z');
@@ -68,9 +69,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const hub of CHIP_HUBS) {
     routes.push({
       url: `${baseUrl}/chips/${hub.slug}`,
-      lastModified: hub.slug === 'free-hit' || hub.slug === 'triple-captain'
-        ? FESTIVE_CHIPS_UPDATED
-        : INTERNAL_LINKS_UPDATED,
+      lastModified:
+        hub.slug === 'free-hit' || hub.slug === 'triple-captain'
+          ? FESTIVE_CHIPS_UPDATED
+          : hub.slug === 'wildcard'
+            ? WILDCARD_UPDATED
+            : INTERNAL_LINKS_UPDATED,
       changeFrequency: 'weekly',
       priority: 0.8,
     });
