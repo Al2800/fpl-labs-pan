@@ -2,7 +2,7 @@
 
 ## 2026-12-14
 - Date merged:
-- PR:
+- PR: #27 https://github.com/Al2800/fpl-labs-pan/pull/27
 - Page URL changed: https://www.fplreplay.com/chips/wildcard, plus its sitemap lastmod.
 - Search queries: "how many wildcards in fpl", "how many wildcards do you get in fpl", "when does wildcard reset fpl"
 - GSC numbers at the time: 14 Nov to 11 Dec 2026, sc-domain:fplreplay.com. /chips/wildcard: 3 clicks / 2,877 impressions / average position 10.0. "how many wildcards" queries on that page (19 variants): 1 click / 360 impressions / weighted position 9.6. Top ones: "how many wildcards in fpl" 0 / 106 / 11.5; "how many wildcards do you get in fpl" 0 / 90 / 9.3; "do you get 2 wildcards in fpl" 0 / 62 / 8.2. Reset/expiry queries (16 variants): 0 clicks / 197 impressions / weighted position 8.8. "when does wildcard reset fpl": 0 / 82 / 8.7. "wildcard fpl meaning": 1 / 171 / 10.7. "what is wildcard in fpl": 0 / 152 / 10.9.
