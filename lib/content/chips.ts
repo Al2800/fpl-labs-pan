@@ -13,6 +13,8 @@ export interface ChipHubContent {
   metaDescription?: string;
   h1?: string;
   oneLiner: string;
+  /** Direct count, shown above the meaning lead. Set only on Wildcard. */
+  countAnswer?: string;
   howItWorks: string;
   whenToPlay: string[];
   replay2025: string;
@@ -216,10 +218,12 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     id: 'wc',
     slug: 'wildcard',
     name: 'Wildcard',
-    metaTitle: 'Wildcard Meaning in FPL: You Get Two, First by GW19',
+    metaTitle: 'How Many Wildcards in FPL? You Get Two, First by GW19',
     metaDescription:
-      'A Wildcard in FPL is unlimited free transfers, and the new squad stays. You get two in 2026/27. Use the first before 18:30 GMT (18:30 UTC) on 1 January 2027.',
-    h1: 'Wildcard meaning in FPL',
+      'You get two Wildcards in 2026/27. A Wildcard means unlimited free transfers. The new squad stays. Use the first before 18:30 GMT (18:30 UTC) on 1 January 2027.',
+    h1: 'How many Wildcards do you get in FPL?',
+    countAnswer:
+      'You get two Wildcards in FPL 2026/27. The first runs from Gameweek 2 to the Gameweek 19 deadline. The second runs from Gameweek 20 to Gameweek 38. They do not carry over.',
     oneLiner:
       'Wildcard in FPL means unlimited free transfers for one gameweek, the new squad stays, and you get two in 2026/27. In 2026/27, play the first when several players are injured or the fixtures have gone against you, before ' +
       CHIP_RESET_CLOCK +
@@ -229,7 +233,7 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
       CHIP_HALF_DEADLINE +
       '. You cannot play it in Gameweek 1. The second is available after that deadline, for the rest of the season. They do not carry over. You play it when you confirm transfers, and you cannot cancel it once it is played. Hits already taken earlier that gameweek are wiped, because transfers already made become free. Saved free transfers are kept. If a player you sell has risen in price, you still keep only half the profit, rounded down to £0.1m.',
     whenToPlay: [
-      'Ahead of a fixture swing, often somewhere in Gameweeks 6 to 10 for the first Wildcard, once you know who is actually starting.',
+      'Ahead of a fixture swing, once you know who is actually starting. If your first Wildcard was still unused at the Gameweek 16 deadline, that was the last week it covered Gameweeks 17, 18 and 19 as well.',
       'When three or more problems have piled up (injuries, lost minutes, a bad run) and free transfers will not fix them.',
       'Over an international break, if you need the extra time to move the squad.',
       'In the spring, a week or two before a double, so the Bench Boost has 15 starters.',
@@ -248,6 +252,20 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     },
     faqs: [
       {
+        q: 'How many Wildcards do you get in FPL?',
+        a:
+          'You get two Wildcards in FPL 2026/27. The first runs from Gameweek 2 to the Gameweek 19 deadline at ' +
+          CHIP_RESET_CLOCK +
+          '. The second runs from Gameweek 20 to Gameweek 38. They do not carry over.',
+      },
+      {
+        q: 'When does the FPL Wildcard reset?',
+        a:
+          'The FPL Wildcard resets at ' +
+          CHIP_RESET_CLOCK +
+          ', the Gameweek 19 deadline. The first Wildcard does not carry over. The second Wildcard is available from Gameweek 20 to Gameweek 38.',
+      },
+      {
         q: 'What does wildcard mean in FPL?',
         a: 'Wildcard in FPL means unlimited free transfers for one gameweek, and the new squad stays. You get two in 2026/27, one in each half.',
       },
@@ -260,19 +278,28 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
         a: 'A wildcard in FPL is the chip that makes every transfer that gameweek free, and the new 15 stays. You get two in 2026/27. You cannot play Wildcard in Gameweek 1, and you cannot cancel it once you have confirmed it.',
       },
       {
-        q: 'How many wildcards do you get in FPL?',
-        a:
-          'You get two wildcards in FPL 2026/27, one in each half. The first must be played by ' +
-          CHIP_HALF_DEADLINE +
-          ', or it is lost. The second is available after that deadline, until the end of the season.',
-      },
-      {
         q: 'What does a wildcard do in FPL?',
         a: 'A wildcard takes the points cost off your transfers for that gameweek and keeps the squad you build. Saved free transfers stay for the next gameweek. If you had two saved, you still have two.',
       },
     ],
   },
 ];
+
+/** Dated Gameweek 16 note. Phrased so it still reads after that deadline. */
+export const FIRST_WILDCARD_GW16 = {
+  heading: 'Still have your first Wildcard before Gameweek 16?',
+  intro:
+    'If your first Wildcard was still unused at the Gameweek 16 deadline, Gameweek 16 was the last week that still covered four first-half gameweeks. A Wildcard played for Gameweek 16 keeps the new squad for Gameweek 17, Gameweek 18 and Gameweek 19. A later Wildcard covers fewer first-half weeks.',
+  listLead: 'These are the four deadlines, in GMT and UTC.',
+  oneChip:
+    'You can play only one chip in a gameweek. If all four first-half chips were still unused, Gameweek 16 was the last week to start using them all.',
+  expiry:
+    'The first Wildcard expires at ' +
+    CHIP_RESET_CLOCK +
+    ', the Gameweek 19 deadline. It does not carry over. The second Wildcard runs from Gameweek 20 to Gameweek 38.',
+  fixtures:
+    'On 14 December 2026, Gameweeks 16 to 19 each had 10 matches. All 20 clubs played once in each of those gameweeks. No blank or double was scheduled.',
+} as const;
 
 export function getChipHub(slug: string): ChipHubContent | null {
   return CHIP_HUB_CONTENT.find((hub) => hub.slug === slug || hub.id === slug) ?? null;

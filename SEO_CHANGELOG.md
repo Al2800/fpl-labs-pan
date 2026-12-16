@@ -1,5 +1,14 @@
 # SEO Changelog
 
+## 2026-12-14
+- Date merged:
+- PR: #27 https://github.com/Al2800/fpl-labs-pan/pull/27
+- Page URL changed: https://www.fplreplay.com/chips/wildcard, plus its sitemap lastmod.
+- Search queries: "how many wildcards in fpl", "how many wildcards do you get in fpl", "when does wildcard reset fpl"
+- GSC numbers at the time: 14 Nov to 11 Dec 2026, sc-domain:fplreplay.com. /chips/wildcard: 3 clicks / 2,877 impressions / average position 10.0. "how many wildcards" queries on that page (19 variants): 1 click / 360 impressions / weighted position 9.6. Top ones: "how many wildcards in fpl" 0 / 106 / 11.5; "how many wildcards do you get in fpl" 0 / 90 / 9.3; "do you get 2 wildcards in fpl" 0 / 62 / 8.2. Reset/expiry queries (16 variants): 0 clicks / 197 impressions / weighted position 8.8. "when does wildcard reset fpl": 0 / 82 / 8.7. "wildcard fpl meaning": 1 / 171 / 10.7. "what is wildcard in fpl": 0 / 152 / 10.9.
+- What changed: The Wildcard page now answers how many you get in the title, the H1 and the opening paragraph: two in 2026/27, the first from Gameweek 2 to the Gameweek 19 deadline, the second from Gameweek 20 to Gameweek 38, and they do not carry over. The meaning answer stays in the next paragraph. A section for a first Wildcard still unused at the Gameweek 16 deadline lists the Gameweek 16 to 19 deadlines in GMT and UTC. It says a Gameweek 16 Wildcard keeps the new squad for Gameweeks 17, 18 and 19, a later one covers fewer first-half weeks, and one chip per gameweek makes Gameweek 16 the last week to start using all four if they are still unused. The Gameweeks 6 to 10 timing line is gone. Visible FAQs and FAQPage JSON-LD add when the Wildcard resets and update how many Wildcards you get. Deadlines and fixtures were rechecked on 14 December 2026 against the official API. Gameweeks 16 to 19 still have 10 matches each, all 20 clubs once, and no blank or double. Sitemap lastmod for this URL is 14 December 2026.
+- Result (check ~4 weeks after):
+
 ## 2026-12-13
 - Date merged: 13 December 2026 (direct to main).
 - Page URL changed: https://www.fplreplay.com/guides/use-fpl-chips-before-they-expire, plus its sitemap lastmod.
