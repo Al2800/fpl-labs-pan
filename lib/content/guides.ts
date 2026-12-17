@@ -176,7 +176,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: 'The first Wildcard',
         body: [
-          'The first Wildcard runs from Gameweek 2 to Gameweek 19. It is unlimited transfers for one gameweek, and the new squad stays. You cannot cancel it once you have confirmed it. Saved free transfers are kept. If you had two, you still have two in the next gameweek.',
+          'The first Wildcard is available after your opening Gameweek until the Gameweek 19 deadline. It is unlimited transfers for one gameweek, and the new squad stays. You cannot cancel it once you have confirmed it. Saved free transfers are kept. If you had two, you still have two in the next gameweek.',
           'Play it in the earliest of these four weeks where free transfers will not fix the squad. A Gameweek 16 Wildcard leaves the new 15 in place for Gameweek 17, Gameweek 18 and Gameweek 19 as well. A Gameweek 19 Wildcard still counts, but that squad only has Gameweek 19 left in the first half. The second Wildcard runs from Gameweek 20 to Gameweek 38 either way. If the first is still unused at ' +
             CHIP_RESET_CLOCK +
             ', it is lost.',
@@ -185,7 +185,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: 'The first Free Hit',
         body: [
-          'The first Free Hit runs from Gameweek 2 to Gameweek 19. It is a squad for one gameweek, then your previous 15 come back. You cannot cancel it once it is confirmed. Saved free transfers are kept.',
+          'The first Free Hit is available after your opening Gameweek until the Gameweek 19 deadline. It is a squad for one gameweek, then your previous 15 come back. You cannot cancel it once it is confirmed. Saved free transfers are kept.',
           'A blank is the usual reason to play it, when postponed matches leave you short of starters. At the time of writing, Gameweeks 16 to 19 are not blanks. If a fixture move creates one, that is the week to look at. The chip still expires at ' +
             CHIP_HALF_DEADLINE +
             ' if you do not play it.',
@@ -253,7 +253,7 @@ export const GUIDES: GuidePage[] = [
         a:
           'The first Free Hit deadline is ' +
           CHIP_RESET_CLOCK +
-          ', the Gameweek 19 deadline. You can play that Free Hit from Gameweek 2 to Gameweek 19. Free Hit cannot be played in consecutive gameweeks, so a Free Hit in Gameweek 19 cannot be active again until Gameweek 21.',
+          ', the Gameweek 19 deadline. You can play that Free Hit after your opening Gameweek until the Gameweek 19 deadline. Free Hit cannot be played in consecutive gameweeks, so a Free Hit in Gameweek 19 cannot be active again until Gameweek 21.',
         links: [{ href: '/chips/free-hit', label: 'Free Hit' }],
       },
       {
@@ -317,7 +317,7 @@ export const GUIDES: GuidePage[] = [
         body: [
           'You get two Wildcards, one in each half. The first must be used by ' +
             CHIP_HALF_DEADLINE +
-            '. Gameweeks 6 to 10 are often a sensible window: the teams have settled, and a good run of fixtures can last a while. You cannot play Wildcard in Gameweek 1.',
+            '. Gameweeks 6 to 10 are often a sensible window: the teams have settled, and a good run of fixtures can last a while. You cannot play Wildcard in your opening Gameweek.',
           'The second Wildcard is usually better in the spring, often somewhere in Gameweeks 27 to 33. Playing it a week or two before a big double lets you build a 15 of players who all have two games, without a hit, so Bench Boost has a full squad.',
         ],
       },
@@ -331,7 +331,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: 'Free Hit (freehit) and Triple Captain strategy',
         body: [
-          'Free Hit (often searched as freehit) replaces your squad for one round, then your previous 15 come back. You get two. You cannot play it in Gameweek 1, and you cannot play the two Free Hits in consecutive gameweeks, so Gameweek 19 then Gameweek 20 is not allowed. Saved free transfers are kept. A blank, when you are short of starters, is the usual time. If there is no blank before the chip expires, look for a single gameweek when your regular starters have tough fixtures and players you do not own have better ones.',
+          'Free Hit (often searched as freehit) replaces your squad for one round, then your previous 15 come back. You get two. You cannot play it in your opening Gameweek, and you cannot play the two Free Hits in consecutive gameweeks, so Gameweek 19 then Gameweek 20 is not allowed. Saved free transfers are kept. A blank, when you are short of starters, is the usual time. If there is no blank before the chip expires, look for a single gameweek when your regular starters have tough fixtures and players you do not own have better ones.',
           'Triple Captain triples your captain’s points instead of doubling them. You get two. A confirmed double is attractive if your captain is likely to start twice. If no double is scheduled before the chip expires, choose a strong single fixture for a captain you expect to start.',
         ],
       },

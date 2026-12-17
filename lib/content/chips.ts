@@ -166,9 +166,9 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     oneLiner:
       'A free hit in FPL, also written freehit, is a squad for one gameweek, and you get two in 2026/27. You can make as many transfers as you like that week, with no points hit, and your previous 15 come back afterwards. The first expires at ' +
       CHIP_RESET_CLOCK +
-      '. If there is no blank, look for a week when a temporary squad would clearly improve on yours. You cannot play it in Gameweek 1 or in consecutive gameweeks. If you want the new squad to stay, that is a Wildcard.',
+      '. If there is no blank, look for a week when a temporary squad would clearly improve on yours. You cannot play it in your opening Gameweek or in consecutive gameweeks. If you want the new squad to stay, that is a Wildcard.',
     howItWorks:
-      'Free Hit lets you make unlimited transfers for a single gameweek with no points hit. At the next deadline your squad goes back to how it was at the start of that gameweek. You get two Free Hits. The first is available after Gameweek 1 and must be played by ' +
+      'Free Hit lets you make unlimited transfers for a single gameweek with no points hit. At the next deadline your squad goes back to how it was at the start of that gameweek. You get two Free Hits. The first is available after your opening Gameweek and must be played by ' +
       CHIP_HALF_DEADLINE +
       '. The second is available after that deadline. Free Hit cannot be played in consecutive gameweeks, so a Free Hit in Gameweek 19 blocks Gameweek 20. You confirm it with your transfers, and you cannot cancel it once it is confirmed. Saved free transfers are kept for the following gameweek.',
     whenToPlay: [
@@ -206,7 +206,7 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
         a:
           'You get two free hits in FPL 2026/27, one in each half of the season. The first has to be played by ' +
           CHIP_HALF_DEADLINE +
-          '. You cannot play Free Hit in Gameweek 1. A Free Hit in Gameweek 19 blocks Gameweek 20.',
+          '. You cannot play Free Hit in your opening Gameweek. A Free Hit in Gameweek 19 blocks Gameweek 20.',
       },
       {
         q: 'What is freehit?',
@@ -223,13 +223,13 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
       'You get two Wildcards in 2026/27. A Wildcard means unlimited free transfers. The new squad stays. Use the first before 18:30 GMT (18:30 UTC) on 1 January 2027.',
     h1: 'How many Wildcards do you get in FPL?',
     countAnswer:
-      'You get two Wildcards in FPL 2026/27. The first runs from Gameweek 2 to the Gameweek 19 deadline. The second runs from Gameweek 20 to Gameweek 38. They do not carry over.',
+      'You get two Wildcards in FPL 2026/27. The first is available after your opening Gameweek (from Gameweek 2 if you started in Gameweek 1) until the Gameweek 19 deadline. The second runs from Gameweek 20 to Gameweek 38. They do not carry over.',
     oneLiner:
       'Wildcard in FPL means unlimited free transfers for one gameweek, the new squad stays, and you get two in 2026/27. In 2026/27, play the first when several players are injured or the fixtures have gone against you, before ' +
       CHIP_RESET_CLOCK +
       '. You cannot play it in Gameweek 1. If everyone is still starting, wait. The second is available after that deadline.',
     howItWorks:
-      'Wildcard gives you unlimited free transfers for one gameweek, and the new squad stays. You get two. The first is available after Gameweek 1 and must be played by ' +
+      'Wildcard gives you unlimited free transfers for one gameweek, and the new squad stays. You get two. The first is available after your opening Gameweek and must be played by ' +
       CHIP_HALF_DEADLINE +
       '. You cannot play it in Gameweek 1. The second is available after that deadline, for the rest of the season. They do not carry over. You play it when you confirm transfers, and you cannot cancel it once it is played. Hits already taken earlier that gameweek are wiped, because transfers already made become free. Saved free transfers are kept. If a player you sell has risen in price, you still keep only half the profit, rounded down to £0.1m.',
     whenToPlay: [
@@ -254,7 +254,7 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
       {
         q: 'How many Wildcards do you get in FPL?',
         a:
-          'You get two Wildcards in FPL 2026/27. The first runs from Gameweek 2 to the Gameweek 19 deadline at ' +
+          'You get two Wildcards in FPL 2026/27. The first is available after your opening Gameweek (from Gameweek 2 if you started in Gameweek 1) until the Gameweek 19 deadline at ' +
           CHIP_RESET_CLOCK +
           '. The second runs from Gameweek 20 to Gameweek 38. They do not carry over.',
       },
@@ -275,7 +275,7 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
       },
       {
         q: 'What is a wildcard in FPL?',
-        a: 'A wildcard in FPL is the chip that makes every transfer that gameweek free, and the new 15 stays. You get two in 2026/27. You cannot play Wildcard in Gameweek 1, and you cannot cancel it once you have confirmed it.',
+        a: 'A wildcard in FPL is the chip that makes every transfer that gameweek free, and the new 15 stays. You get two in 2026/27. You cannot play Wildcard in your opening Gameweek, and you cannot cancel it once you have confirmed it.',
       },
       {
         q: 'What does a wildcard do in FPL?',

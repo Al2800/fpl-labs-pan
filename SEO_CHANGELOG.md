@@ -1,5 +1,12 @@
 # SEO Changelog
 
+## 2026-12-17
+- Date merged: 17 December 2026 (direct to main).
+- Pages changed: /chips/wildcard, /chips/free-hit, /guides/when-to-play-fpl-chips and /guides/use-fpl-chips-before-they-expire.
+- Search query: when can I use my first Wildcard or Free Hit? GSC not recorded for this clarification.
+- What changed: Clarify that each manager cannot use those chips in their opening Gameweek, including people who join late. Gameweek 2 is the earliest for Gameweek 1 entrants, not a universal eligibility date. Expiry unchanged. Official source: https://www.premierleague.com/en/news/4783040
+- Result (check after recrawl):
+
 ## 2026-12-14
 - Date merged:
 - PR: #27 https://github.com/Al2800/fpl-labs-pan/pull/27
