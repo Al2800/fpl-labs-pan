@@ -42,6 +42,13 @@ The GW37 Triple Captain card's 18 captain points and six-point increase are illu
 
 The 2025/26 pages describe a reconstructive replay, not a live two-hour freeze. The 2026/27 pages are illustrative samples. Keep those limits visible when describing the data.
 
+## Manual backup for a live freeze
+
+- Check the official Fantasy deadline, current main and Actions before starting. If the week already has a live snapshot, do not regenerate it. Use a clean, up-to-date site checkout with an empty `data/.cache/2026-27/`. If reusing a workspace, pass `--refresh-cache`; do not use `--built-at` or `--allow-early` for a deadline-window backup.
+- In the normal deadline window, run `FPL_LAB_ROOT=/path/to/solver python scripts/fpl_2026_27.py freeze --gw N --refresh-cache` with the public solver checkout and the same inputs as Actions. Record the solver revision, UTC fetch/run start, and actual completion separately. A start timestamp or local digest alone is not publication proof.
+- Check for a concurrent publish, verify the expected data-only diff, and use the normal fast-forward release. Record the resulting main commit and UTC time when the public HTML and `/snapshot.json` both serve the same freeze and plan hash. If public publication was not verified before lock, do not claim that it was.
+- GW16's backup used a fresh workspace. Its same-state evidence arm copied the optimiser by construction; matching totals do not independently validate the plan.
+
 ## Weekday workflow
 
 1. Read the latest entries in `SEO_CHANGELOG.md` before editing a page.
