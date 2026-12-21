@@ -1,5 +1,14 @@
 # SEO Changelog
 
+## 2026-12-21
+- Date merged:
+- PR: pending
+- Page URL changed: https://www.fplreplay.com/chips/triple-captain, plus its sitemap lastmod.
+- Search queries: "how many triple captains do you get in fpl", "do you get two triple captains in fpl", "do you get 2 triple captains in fpl", "do you get 2 triple captains in fpl 26/27", "do you get triple captain twice in fpl", "do you get another triple captain after christmas"
+- GSC numbers at the time: 22 Nov to 19 Dec 2026, sc-domain:fplreplay.com. /chips/triple-captain: 4 clicks / 8,331 impressions / 0.05% CTR / position 7.1. Last 7 days, 13 to 19 Dec: 3 clicks / 2,931 impressions / position 8.0 (up 2 clicks and 1,199 impressions vs the prior 7 days, 1 click / 1,732 impressions / position 7.0). Top queries on that page, 28 days: "how many triple captains do you get in fpl" 1 / 1,100 / 6.4; "do you get two triple captains in fpl" 0 / 211 / 8.3; "do you get 2 triple captains in fpl" 0 / 151 / 8.3; "do you get 2 triple captains in fpl 26/27" 0 / 80 / 6.3; "do you get triple captain twice in fpl" 0 / 59 / 8.0; "do you get another triple captain after christmas" 0 / 34 / 8.2.
+- What changed: Added a section for a first Triple Captain still unused at the Gameweek 18 deadline. It lists the Gameweek 18 deadline, 18:00 GMT (18:00 UTC) on Tuesday 29 December 2026, and the Gameweek 19 deadline, 18:30 GMT (18:30 UTC) on Friday 1 January 2027. It says only one chip can be played in a gameweek, so another unused chip cannot share Gameweek 18 or Gameweek 19 with Triple Captain. It says how to weigh the two weeks from the captain you would pick, without fixture scores or predictions. Deadlines and fixtures were rechecked on 21 December 2026 against the official API. Gameweek 18 and Gameweek 19 still have 10 matches each, all 20 clubs once, and no blank or double. Visible FAQs and FAQPage JSON-LD add "Do you get another Triple Captain after Christmas?": yes, the second Triple Captain arrives from Gameweek 20 after the first expires at the Gameweek 19 deadline, and unused first-half chips do not carry over. Existing Triple Captain copy and the links to /guides/use-fpl-chips-before-they-expire and /guides/fpl-deadlines-2026-27 stay. Sitemap lastmod for this URL only is 21 December 2026.
+- Result (check ~4 weeks after):
+
 ## 2026-12-17
 - Date merged: 17 December 2026 (direct to main).
 - Pages changed: /chips/wildcard, /chips/free-hit, /guides/when-to-play-fpl-chips and /guides/use-fpl-chips-before-they-expire.
@@ -55,40 +64,40 @@
 Result (check ~4 weeks after):
 
 ## 2026-12-03
-- Date merged:
+- Date merged: 3 December 2026
 - PR: #25 https://github.com/Al2800/fpl-labs-pan/pull/25
 - Page URL(s) changed: https://www.fplreplay.com/guides/when-to-play-fpl-chips. Sitemap lastmod on that URL only.
 - Search query or queries that prompted it: "when do fpl chips reset", "when do chips reset fpl", "when does fpl chips reset", "when do the chips reset in fpl". On 3 Dec 2026, URL Inspection said /guides/use-fpl-chips-before-they-expire is "URL is unknown to Google". /guides/fpl-deadlines-2026-27 and /seasons/2026-27 are "Discovered - currently not indexed".
 - GSC numbers at the time: 28 days, 5 Nov to 2 Dec 2026. /guides/when-to-play-fpl-chips: 41 clicks / 3,196 impressions / position 6.6. Last 7 days, 26 Nov to 2 Dec: 22 clicks / 1,781 impressions. Google recrawled that page on 25 Nov. Last 7 days: "when do fpl chips reset" 755 impressions (position 9.3, 0 clicks), "when do chips reset fpl" 429 impressions, "when does fpl chips reset" 147 impressions, "when do the chips reset in fpl" 143 impressions. Over 28 days, reset queries gave /chips 4,199 impressions and 2 clicks. /chips has not been recrawled since 10 Nov.
 - What changed: Added a short note on /guides/when-to-play-fpl-chips, under the opening answer and above the longer sections. It says the first set of chips expires at the Gameweek 19 deadline, from the shared deadline constant: 18:30 GMT (18:30 UTC) on Friday 1 January 2027. The note links to the Gameweek 16 to 19 plan for chips that expire (/guides/use-fpl-chips-before-they-expire) and the full deadline list in GMT and UTC (/guides/fpl-deadlines-2026-27). Those two links are also in the related row. The page already asked "When do FPL chips reset?" in the body and in FAQPage JSON-LD. That answer is now two sentences from the same constant, and the visible paragraph and the JSON-LD use the same text. Sitemap lastmod for this URL only is 3 December 2026. /chips was not edited. Result lines were filled for changelog entries whose changes had been on main on or before 19 November 2026.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): /guides/when-to-play-fpl-chips recrawled 18 Dec. 28d 33c / 3,740i / p7.1 (7d 0c / 210i / p8.8 as GW19 approaches). /guides/use-fpl-chips-before-they-expire moved from unknown to "Discovered - currently not indexed".
 
 ## 2026-12-02
-- Date merged:
+- Date merged: 2 December 2026
 - PR: #24 https://github.com/Al2800/fpl-labs-pan/pull/24
 - Page URL(s) changed: https://www.fplreplay.com/seasons/2026-27, https://www.fplreplay.com/seasons/2026-27/gw/12, https://www.fplreplay.com/seasons/2026-27/gw/13. Also the homepage, https://www.fplreplay.com/seasons, the 2026/27 CSV and JSON download, https://www.fplreplay.com/llms.txt, https://www.fplreplay.com/sitemap.xml, the methods page, the reconstructive-replay and freeze guides, and the glossary note that names how 2026/27 weeks are labelled.
 - Search query or queries that prompted it: 2026/27 gameweek pages stuck at GW11; /seasons/2026-27 is "URL is unknown to Google" in Search Console.
 - GSC numbers at the time: site, last 28 days 4 Nov to 1 Dec 2026: 73 clicks, 25,939 impressions, 0.28% CTR, average position 8.3. Last 7 days: 31 clicks / 13,220 impressions. Previous 7 days: 14 clicks / 5,647 impressions.
 - What changed: Gameweek 12 and Gameweek 13 now build. Both are reconstructive replays (first kickoff minus 90 minutes, not a live freeze). Gameweek 12 is scored on official points (Rogers captain, 40 net). Gameweek 13's deadline passed with no saved freeze, and most matches had not kicked off on 2 Dec 2026, so its points stay pending. Gameweek 14 is not finished and is outside the freeze window, so it is not published. The season page, homepage, download, llms.txt and sitemap list the new weeks. Each new gameweek page links to the previous and next published week. The weekly job now publishes every missed deadline the same way, still freezes the next week live, and fails if the newest published gameweek is more than 8 days behind the API's latest finished gameweek.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): Weekly data publishing is running cleanly on main (79 sitemap URLs, all HTTP 200). /seasons/2026-27 moved from unknown to "Discovered - currently not indexed" as of 21 Dec.
 
 ## 2026-12-01
-- Date merged: not merged
+- Date merged: 1 December 2026
 - PR: #23 https://github.com/Al2800/fpl-labs-pan/pull/23
 - Page URL(s) changed: https://www.fplreplay.com/seasons/2026-27, https://www.fplreplay.com/seasons/2026-27/gw/11. https://www.fplreplay.com/seasons/2026-27/gw/12 and https://www.fplreplay.com/seasons/2026-27/gw/13 stay unpublished.
 - Search query or queries that prompted it: Gameweek 12 and Gameweek 13 pages return 404, and Gameweek 11 shows points pending.
 - GSC numbers at the time: 7 days, 17 clicks / 6,410 impressions / position 8.1. Supplied with this fix. A page or query breakdown was not included.
 - What changed: The weekly workflow no longer needs permission to open pull requests. When FPL_PUBLISH_MODE is unset or main, or when opening a pull request fails, it pushes the data commit straight to main if the token can write contents. The commit has to be limited to data/ files, and the push is not a force push. If the token cannot write contents, the job logs that and exits without failing. Gameweek 11 is now scored: 39 net points for the optimiser and the template, season total 659, freeze hash unchanged from the 18 November 2026 lock. That score matches the data/2026-27-weekly branch and a local rescore on 1 December 2026. Gameweek 12 is not in this PR. Its deadline was Friday 27 November 2026, 18:30 GMT, the gameweek is finished and data-checked, and no pre-deadline squad was saved. The generator refuses to backfill it. Gameweek 13 is not in this PR either. A live pick has to chain from the saved Gameweek 12 squad, and that file does not exist. The deadline is Tuesday 1 December 2026, 18:30 GMT, which was still outside the two-hour freeze window when this was checked.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): Weekly data publishing is running cleanly on main (79 sitemap URLs, all HTTP 200). /seasons/2026-27 moved from unknown to "Discovered - currently not indexed" as of 21 Dec.
 
 ## 2026-11-26
-- Date merged: not merged
+- Date merged: 26 November 2026
 - PR: #22 https://github.com/Al2800/fpl-labs-pan/pull/22
 - Page URL(s) changed: https://www.fplreplay.com/chips, https://www.fplreplay.com/chips/free-hit, https://www.fplreplay.com/chips/triple-captain, https://www.fplreplay.com/chips/bench-boost, https://www.fplreplay.com/chips/wildcard, https://www.fplreplay.com/guides, https://www.fplreplay.com/guides/use-fpl-chips-before-they-expire, https://www.fplreplay.com/guides/fpl-deadlines-2026-27. Sitemap lastmod on those URLs only.
 - Search query or queries that prompted it: "fpl chips reset", plus "do fpl chips reset in january" and "fpl chip reset". On 26 Nov 2026, GSC URL Inspection said "Discovered - currently not indexed" for /guides/use-fpl-chips-before-they-expire, /guides/fpl-deadlines-2026-27 and /seasons/2026-27. All three return HTTP 200 and are in the sitemap.
 - GSC numbers at the time: 7 days, 18 to 24 Nov 2026. /chips: 1 click / 1,103 impressions / position 9.1. /chips/free-hit: 0 / 1,563 / 9.8. /chips/triple-captain: 2 / 1,053 / 5.6. /chips/bench-boost: 0 / 716 / 6.7. /chips/wildcard: 1 / 553 / 10.2. Site, 28 Oct to 24 Nov 2026: 46 clicks / 17,921 impressions / position 8.7. "fpl chips reset": 61 impressions / position 8.3 (28 days). "do fpl chips reset in january": 30 impressions. "fpl chip reset": 48 impressions.
 - What changed: Added a short block under the lead on /chips and the four chip pages. It links to the Gameweek 16 to 19 plan for chips that expire and the full deadline list in GMT and UTC. Free Hit, Wildcard, Bench Boost and Triple Captain each say which of those four weeks suits that chip. Times stay in GMT with UTC alongside. /chips and the guides index now link to /seasons/2026-27. The two guides link to each other and to /seasons/2026-27. Titles, meta descriptions and H1s on the chip pages were left as they were. Sitemap URLs are unchanged. lastmod on the edited pages is 26 November 2026.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): Site 28d rose to 63c / 49,140i / p8.7 (from 46c / 17,921i / p8.7). /chips recrawled 17 Dec (7d 0c/3,896i p9.9; 28d 1c/19,363i p9.3). /chips/free-hit 7d 5c/2,757i p9.2. /chips/triple-captain 7d 3c/2,931i p8.0. /chips/bench-boost 7d 0c/556i p8.2. /chips/wildcard recrawled 20 Dec (7d 0c/622i p10.4). All three linked pages (/guides/use-fpl-chips-before-they-expire, /guides/fpl-deadlines-2026-27, /seasons/2026-27) are now "Discovered - currently not indexed" in GSC (no longer unknown).
 
 ## 2026-11-23
 - Date merged: not merged

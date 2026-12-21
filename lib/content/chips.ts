@@ -90,6 +90,13 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
           CHIP_RESET_CLOCK +
           ' and one after it. Only one chip can be played in a gameweek.',
       },
+      {
+        q: 'Do you get another Triple Captain after Christmas?',
+        a:
+          'Yes. The second Triple Captain arrives from Gameweek 20 after the first expires at the Gameweek 19 deadline, ' +
+          CHIP_RESET_CLOCK +
+          '. Unused first-half chips do not carry over.',
+      },
     ],
   },
   {
@@ -284,6 +291,22 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     ],
   },
 ];
+
+/** Dated Gameweek 18 and 19 note. Phrased so it still reads after those deadlines. */
+export const FIRST_TRIPLE_CAPTAIN_GW18 = {
+  heading: 'Still holding your first Triple Captain for Gameweek 18 or 19?',
+  intro:
+    'If your first Triple Captain is still unused when the Gameweek 18 deadline arrives, Gameweek 18 and Gameweek 19 are the last two first-half weeks to play it. The first chip expires at the Gameweek 19 deadline. It does not carry over.',
+  listLead: 'These are the two deadlines, in GMT and UTC.',
+  oneChip:
+    'You can play only one chip in a gameweek. If Bench Boost, Free Hit or Wildcard is also unused, you cannot play it in the same week as Triple Captain. With Gameweek 18 and Gameweek 19 left, you can still play two unused first-half chips, one in each week. A third unused first-half chip would expire at the Gameweek 19 deadline.',
+  weigh:
+    'On 21 December 2026, Gameweek 18 and Gameweek 19 each had 10 matches. All 20 clubs played once in each of those gameweeks. No blank or double was scheduled, so Triple Captain triples one match in either week. Look at the captain you would pick in each week. Check that the player is expected to start, and check flags before the deadline. If you wait for Gameweek 19, you will have seen Gameweek 18 first. Gameweek 19 is still the last week. If your captain is a doubt then, the unused first Triple Captain is lost. If you play it in Gameweek 18, that is the week it scores. You can cancel Triple Captain before the deadline. If your captain plays any minutes, the chip is spent.',
+  expiry:
+    'The first Triple Captain expires at ' +
+    CHIP_RESET_CLOCK +
+    ', the Gameweek 19 deadline. The second Triple Captain is available from Gameweek 20 to Gameweek 38.',
+} as const;
 
 /** Dated Gameweek 16 note. Phrased so it still reads after that deadline. */
 export const FIRST_WILDCARD_GW16 = {
