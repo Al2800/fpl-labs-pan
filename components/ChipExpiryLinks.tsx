@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FIRST_WILDCARD_GW16 } from '@/lib/content/chips';
+import { FIRST_TRIPLE_CAPTAIN_GW18, FIRST_WILDCARD_GW16 } from '@/lib/content/chips';
 import { CHIP_EXPIRY_PLAN_PATH, CHIP_RESET_CLOCK } from '@/lib/content/chip-rules';
 import { DEADLINE_ROWS, DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
 
@@ -22,15 +22,20 @@ function DeadlinesLink() {
 }
 
 const FIRST_HALF_GAMEWEEKS = [16, 17, 18, 19] as const;
+const LAST_TRIPLE_CAPTAIN_GAMEWEEKS = [18, 19] as const;
 
-function firstHalfDeadlineRows() {
-  return FIRST_HALF_GAMEWEEKS.map((id) => {
+function deadlineRowsFor(ids: readonly number[]) {
+  return ids.map((id) => {
     const row = DEADLINE_ROWS.find((item) => item.id === id);
     if (!row) {
       throw new Error(`Missing Gameweek ${id} deadline`);
     }
     return row;
   });
+}
+
+function firstHalfDeadlineRows() {
+  return deadlineRowsFor(FIRST_HALF_GAMEWEEKS);
 }
 
 /**
@@ -54,6 +59,34 @@ export function FirstWildcardTiming() {
       <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.oneChip}</p>
       <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.expiry}</p>
       <p className="text-neutral-800 leading-relaxed">{FIRST_WILDCARD_GW16.fixtures}</p>
+      <p className="text-neutral-800 leading-relaxed">
+        The <PlanLink /> says where each chip fits. Every gameweek deadline is in the <DeadlinesLink />.
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Deadlines for a first Triple Captain still unused at Gameweek 18.
+ * Sits under the short Triple Captain note so the two guide links stay on the page.
+ */
+export function FirstTripleCaptainTiming() {
+  const rows = deadlineRowsFor(LAST_TRIPLE_CAPTAIN_GAMEWEEKS);
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{FIRST_TRIPLE_CAPTAIN_GW18.heading}</h2>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_TRIPLE_CAPTAIN_GW18.intro}</p>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_TRIPLE_CAPTAIN_GW18.listLead}</p>
+      <ul className="list-disc pl-5 space-y-2 text-neutral-800">
+        {rows.map((row) => (
+          <li key={row.id}>
+            Gameweek {row.id}: <time dateTime={row.deadlineTime}>{row.paired}</time> on {row.dayAndDate}
+          </li>
+        ))}
+      </ul>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_TRIPLE_CAPTAIN_GW18.oneChip}</p>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_TRIPLE_CAPTAIN_GW18.weigh}</p>
+      <p className="text-neutral-800 leading-relaxed">{FIRST_TRIPLE_CAPTAIN_GW18.expiry}</p>
       <p className="text-neutral-800 leading-relaxed">
         The <PlanLink /> says where each chip fits. Every gameweek deadline is in the <DeadlinesLink />.
       </p>
