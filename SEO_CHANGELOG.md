@@ -2,7 +2,7 @@
 
 ## 2026-12-21
 - Date merged:
-- PR: pending
+- PR: #28 https://github.com/Al2800/fpl-labs-pan/pull/28
 - Page URL changed: https://www.fplreplay.com/chips/triple-captain, plus its sitemap lastmod.
 - Search queries: "how many triple captains do you get in fpl", "do you get two triple captains in fpl", "do you get 2 triple captains in fpl", "do you get 2 triple captains in fpl 26/27", "do you get triple captain twice in fpl", "do you get another triple captain after christmas"
 - GSC numbers at the time: 22 Nov to 19 Dec 2026, sc-domain:fplreplay.com. /chips/triple-captain: 4 clicks / 8,331 impressions / 0.05% CTR / position 7.1. Last 7 days, 13 to 19 Dec: 3 clicks / 2,931 impressions / position 8.0 (up 2 clicks and 1,199 impressions vs the prior 7 days, 1 click / 1,732 impressions / position 7.0). Top queries on that page, 28 days: "how many triple captains do you get in fpl" 1 / 1,100 / 6.4; "do you get two triple captains in fpl" 0 / 211 / 8.3; "do you get 2 triple captains in fpl" 0 / 151 / 8.3; "do you get 2 triple captains in fpl 26/27" 0 / 80 / 6.3; "do you get triple captain twice in fpl" 0 / 59 / 8.0; "do you get another triple captain after christmas" 0 / 34 / 8.2.
