@@ -234,11 +234,11 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     oneLiner:
       'Wildcard in FPL means unlimited free transfers for one gameweek, the new squad stays, and you get two in 2026/27. In 2026/27, play the first when several players are injured or the fixtures have gone against you, before ' +
       CHIP_RESET_CLOCK +
-      '. You cannot play it in Gameweek 1. If everyone is still starting, wait. The second is available after that deadline.',
+      '. You cannot play it in your opening Gameweek. If everyone is still starting, wait. The second is available after that deadline.',
     howItWorks:
       'Wildcard gives you unlimited free transfers for one gameweek, and the new squad stays. You get two. The first is available after your opening Gameweek and must be played by ' +
       CHIP_HALF_DEADLINE +
-      '. You cannot play it in Gameweek 1. The second is available after that deadline, for the rest of the season. They do not carry over. You play it when you confirm transfers, and you cannot cancel it once it is played. Hits already taken earlier that gameweek are wiped, because transfers already made become free. Saved free transfers are kept. If a player you sell has risen in price, you still keep only half the profit, rounded down to £0.1m.',
+      '. You cannot play it in your opening Gameweek. The second is available after that deadline, for the rest of the season. They do not carry over. You play it when you confirm transfers, and you cannot cancel it once it is played. Hits already taken earlier that gameweek are wiped, because transfers already made become free. Saved free transfers are kept. If a player you sell has risen in price, you still keep only half the profit, rounded down to £0.1m.',
     whenToPlay: [
       'Ahead of a fixture swing, once you know who is actually starting. If your first Wildcard was still unused at the Gameweek 16 deadline, that was the last week it covered Gameweeks 17, 18 and 19 as well.',
       'When three or more problems have piled up (injuries, lost minutes, a bad run) and free transfers will not fix them.',

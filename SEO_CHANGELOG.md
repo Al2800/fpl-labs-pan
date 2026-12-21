@@ -1,5 +1,12 @@
 # SEO Changelog
 
+## 2026-12-21: Chip hub clarification
+- Date merged: 21 December 2026 (direct to main).
+- Pages changed: /chips and /chips/wildcard.
+- Search query: "when do fpl chips reset"; /chips recorded 0 clicks / 617 impressions / position 10.2 for this query from 13 to 19 December.
+- What changed: Rephrase the past Gameweek 16 starting point and clarify that the Wildcard is unavailable in a manager's opening Gameweek. The existing 1 January lock and Gameweek 20 availability are unchanged.
+- Result (check after recrawl):
+
 ## 2026-12-21
 - Date merged:
 - PR: #28 https://github.com/Al2800/fpl-labs-pan/pull/28

@@ -93,7 +93,8 @@ export default function ChipsIndexPage() {
         <p className="text-neutral-800 leading-relaxed max-w-3xl">
           The FPL chips are Triple Captain, Bench Boost, Free Hit and Wildcard. You get two of each in 2026/27,
           eight in total, and only one chip in a gameweek. They reset at {CHIP_RESET_CLOCK}, the Gameweek 19
-          deadline. If you still have all four, start by Gameweek 16 to use them all. A blank or double can help,
+          deadline. Gameweek 16 was the last chance to start using all four. Each deadline left through Gameweek 19
+          is a chance to use one eligible chip. A blank or double can help,
           but do not let a chip expire waiting for a fixture change.
           In the 2025/26 replay, all four were left unused, including Gameweek 34, when the optimiser took an 8-point
           hit in a blank and did not play Free Hit or Wildcard.
