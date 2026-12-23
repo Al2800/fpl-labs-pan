@@ -18,6 +18,20 @@ def event(gw: int, deadline: str, finished: bool) -> dict:
 
 
 class PublishRulesTest(unittest.TestCase):
+    def test_named_role_cards_receive_raw_xi_points_including_zero(self) -> None:
+        plan = {
+            "startingXI": [
+                {"id": "fpl:1", "realisedPoints": 0},
+                {"id": "fpl:2", "realisedPoints": 8},
+            ],
+            "captain": {"id": "fpl:1", "realisedPoints": None},
+            "viceCaptain": {"id": "fpl:2", "realisedPoints": None},
+        }
+        job.sync_captain_card_points(plan)
+        self.assertEqual(plan["captain"]["realisedPoints"], 0)
+        self.assertEqual(plan["viceCaptain"]["realisedPoints"], 8)
+        self.assertEqual([card["realisedPoints"] for card in plan["startingXI"]], [0, 8])
+
     def test_phrase_groups_ranges(self) -> None:
         self.assertEqual(job.gw_number_phrase([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13]), "1 to 10 and 12 to 13")
         self.assertEqual(job.week_label([11]), "Gameweek 11")

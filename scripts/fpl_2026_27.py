@@ -1470,6 +1470,15 @@ def build_gameweek(api: dict[str, Any], lab: dict[str, Any], gw: int, built_at: 
     )
 
 
+def sync_captain_card_points(plan: dict[str, Any]) -> None:
+    """Keep the named role cards in sync with the same player's raw points."""
+    by_id = {card["id"]: card["realisedPoints"] for card in plan["startingXI"]}
+    for role in ("captain", "viceCaptain"):
+        card = plan[role]
+        if card["id"] in by_id:
+            card["realisedPoints"] = by_id[card["id"]]
+
+
 def rescore(api: dict[str, Any], lab: dict[str, Any]) -> int:
     """Fill official points on frozen picks. Does not change the plan hash."""
     changed = 0
@@ -1492,6 +1501,7 @@ def rescore(api: dict[str, Any], lab: dict[str, Any]) -> int:
                 for card in group:
                     pid = int(card["id"].rsplit(":", 1)[-1])
                     card["realisedPoints"] = points.get(pid, {}).get("points", 0)
+            sync_captain_card_points(plan)
             starting = [
                 {"player_id": card["id"].rsplit(":", 1)[-1], "position": card["position"]}
                 for card in plan["startingXI"]
