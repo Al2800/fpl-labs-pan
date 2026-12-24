@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CHIP_RESET_CLOCK, CHIP_RESET_PATH } from '@/lib/content/chip-rules';
 import { CHIP_HUB_CONTENT, getChipHub } from '@/lib/content/chips';
-import { ChipExpiryLinks, FirstTripleCaptainTiming, FirstWildcardTiming } from '@/components/ChipExpiryLinks';
+import { ChipExpiryLinks, FirstBenchBoostTiming, FirstTripleCaptainTiming, FirstWildcardTiming } from '@/components/ChipExpiryLinks';
 import { DemoNoticeBanner } from '@/components/DemoNoticeBanner';
 import { ChipReplayCards, blankWeeksFaqAnswer } from '@/components/ChipReplayCards';
 import { JsonLd } from '@/components/JsonLd';
@@ -98,6 +98,7 @@ export default async function ChipHubPage({ params }: PageProps) {
         <>
           <ChipExpiryLinks page={hub.id} />
           {hub.id === 'tc' ? <FirstTripleCaptainTiming /> : null}
+          {hub.id === 'bb' ? <FirstBenchBoostTiming /> : null}
         </>
       )}
       <section className="space-y-2">
