@@ -13,7 +13,7 @@ export interface ChipHubContent {
   metaDescription?: string;
   h1?: string;
   oneLiner: string;
-  /** Direct count, shown above the meaning lead. Set only on Wildcard. */
+  /** Direct count, shown above the meaning lead. Set on Wildcard and Bench Boost. */
   countAnswer?: string;
   howItWorks: string;
   whenToPlay: string[];
@@ -107,6 +107,8 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     metaDescription:
       'You get two Bench Boosts in 2026/27. It adds your four substitutes’ points. Use the first when they start, before 18:30 GMT (18:30 UTC) on 1 January 2027.',
     h1: 'How many Bench Boosts do you get in FPL?',
+    countAnswer:
+      'You get two Bench Boosts in FPL 2026/27. The first is usable from Gameweek 1 up to the Gameweek 19 deadline. The second runs from Gameweek 20 to Gameweek 38. An unused first Bench Boost does not carry over.',
     oneLiner:
       'You get two Bench Boosts in FPL, one in each half of 2026/27. Bench Boost adds the points from your four substitutes for one gameweek. In 2026/27, play the first when those four are starting, often in a double, before ' +
       CHIP_RESET_CLOCK +
@@ -137,9 +139,23 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
       {
         q: 'How many Bench Boosts do you get in FPL?',
         a:
-          'You get two Bench Boosts in FPL, one in each half of 2026/27. The first has to be used by ' +
-          CHIP_HALF_DEADLINE +
-          ', or it is lost. The second is available from Gameweek 20.',
+          'You get two Bench Boosts in FPL 2026/27. The first is usable from Gameweek 1 up to the Gameweek 19 deadline at ' +
+          CHIP_RESET_CLOCK +
+          '. The second runs from Gameweek 20 to Gameweek 38. An unused first Bench Boost does not carry over.',
+      },
+      {
+        q: 'Do you get a second Bench Boost?',
+        a:
+          'Yes. You get a second Bench Boost in 2026/27. It runs from Gameweek 20 to Gameweek 38, after the first expires at the Gameweek 19 deadline, ' +
+          CHIP_RESET_CLOCK +
+          '. An unused first Bench Boost does not carry over.',
+      },
+      {
+        q: 'When does the Bench Boost reset?',
+        a:
+          'The Bench Boost resets at ' +
+          CHIP_RESET_CLOCK +
+          ', the Gameweek 19 deadline. The first Bench Boost does not carry over. The second Bench Boost is available from Gameweek 20 to Gameweek 38.',
       },
       {
         q: 'What is Bench Boost in FPL?',
@@ -291,6 +307,22 @@ export const CHIP_HUB_CONTENT: ChipHubContent[] = [
     ],
   },
 ];
+
+/** Dated Gameweek 17 to 19 note. Phrased so it still reads after those deadlines. */
+export const FIRST_BENCH_BOOST_GW17 = {
+  heading: 'Still holding your first Bench Boost before Gameweek 17?',
+  intro:
+    'If your first Bench Boost is still unused when the Gameweek 17 deadline arrives, Gameweek 17, Gameweek 18 and Gameweek 19 are the last first-half weeks to play it. The first chip expires at the Gameweek 19 deadline. It does not carry over.',
+  listLead: 'These are the three deadlines, in GMT and UTC.',
+  oneChip:
+    'You can play only one chip in a gameweek. If you still hold several unused first-half chips, spread them across Gameweek 17, Gameweek 18 and Gameweek 19. With those three weeks left, you can still play three unused first-half chips, one in each week. A fourth unused first-half chip would expire at the Gameweek 19 deadline.',
+  weigh:
+    'On 24 December 2026, Gameweek 17, Gameweek 18 and Gameweek 19 each had 10 matches. All 20 clubs played once in each of those gameweeks. No blank or double was scheduled, so a Bench Boost in these weeks is a normal single-fixture week. Weigh the three weeks from your own bench. Ask if all 15 players are likely to play. A substitute who does not play scores zero. Automatic substitutions do not step in while Bench Boost is active. Check flags before each deadline. If you wait for Gameweek 19, you will have seen Gameweek 17 and Gameweek 18 first. Gameweek 19 is still the last week. If a bench player is a doubt then, the unused first Bench Boost is lost. You can cancel Bench Boost before the deadline.',
+  expiry:
+    'The first Bench Boost expires at ' +
+    CHIP_RESET_CLOCK +
+    ', the Gameweek 19 deadline. The second Bench Boost is available from Gameweek 20 to Gameweek 38.',
+} as const;
 
 /** Dated Gameweek 18 and 19 note. Phrased so it still reads after those deadlines. */
 export const FIRST_TRIPLE_CAPTAIN_GW18 = {
