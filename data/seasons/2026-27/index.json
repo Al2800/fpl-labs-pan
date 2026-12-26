@@ -2,8 +2,8 @@
   "id": "2026-27",
   "kind": "live-freeze",
   "title": "FPL 2026/27: Team, Captain and Transfers",
-  "summary": "Gameweeks 1 to 10 and 12 to 14 are reconstructive replays, scored on official points. Gameweeks 11 and 15 to 16 are live freezes. The totals below add the 16 scored weeks. No chip is in the search.",
-  "gameweeks": 16,
+  "summary": "Gameweeks 1 to 10 and 12 to 14 are reconstructive replays, scored on official points. Gameweeks 11 and 15 to 16 are live freezes. Gameweek 17 is a live freeze with points still pending. The totals below add the 16 scored weeks. No chip is in the search.",
+  "gameweeks": 17,
   "optimiserPoints": 909,
   "templatePoints": 909,
   "evidencePoints": 909,
@@ -216,6 +216,19 @@
       "hits": 0,
       "chip": "none",
       "hash": "a080e320a1bec46420e407944c5f753d9fc8ba4c5ea01e8addec872174569553"
+    },
+    {
+      "gw": 17,
+      "captain": "Gabriel",
+      "formation": "4-5-1",
+      "projected": 65.3,
+      "points": null,
+      "templatePoints": null,
+      "evidencePoints": null,
+      "transfers": 1,
+      "hits": 0,
+      "chip": "none",
+      "hash": "6ba9d1c3d22020748de7102f803f4e8262bab5eeb4f6b29c101c6f95a30f2453"
     }
   ]
 }
