@@ -177,7 +177,7 @@ export const GUIDES: GuidePage[] = [
         heading: 'The first Wildcard',
         body: [
           'The first Wildcard is available after your opening Gameweek until the Gameweek 19 deadline. It is unlimited transfers for one gameweek, and the new squad stays. You cannot cancel it once you have confirmed it. Saved free transfers are kept. If you had two, you still have two in the next gameweek.',
-          'Play it in the earliest of these four weeks where free transfers will not fix the squad. A Gameweek 16 Wildcard leaves the new 15 in place for Gameweek 17, Gameweek 18 and Gameweek 19 as well. A Gameweek 19 Wildcard still counts, but that squad only has Gameweek 19 left in the first half. The second Wildcard runs from Gameweek 20 to Gameweek 38 either way. If the first is still unused at ' +
+          'If free transfers cannot fix your squad for Gameweek 18, a Wildcard then also covers Gameweek 19. A Gameweek 19 Wildcard still counts, but that squad only has Gameweek 19 left in the first half. The second Wildcard runs from Gameweek 20 to Gameweek 38 either way. If the first is still unused at ' +
             CHIP_RESET_CLOCK +
             ', it is lost.',
         ],
@@ -211,10 +211,10 @@ export const GUIDES: GuidePage[] = [
         ],
       },
       {
-        heading: 'Fitting the four chips into four weeks',
+        heading: 'Using your remaining chips',
         body: [
-          'You can play only one chip in a gameweek. If all four first-half chips are still unused at the Gameweek 16 deadline, these four weeks give you a week for each. If you have already used some, play the ones you have left. This page does not know your chip history.',
-          'If the 8 December 2026 fixture list has not changed, share the four weeks like this. Use Wildcard in the earliest week where free transfers will not fix the squad, so the new side plays more than Gameweek 19. Use Bench Boost in a later week, once the four substitutes start. Use Triple Captain in the week you trust your captain for a single match, because there is no double to wait for. Use Free Hit in a week you are short of starters, and keep it off Gameweek 19 if you want to use the second one in Gameweek 20. Using it in Gameweek 19 does not block Gameweek 21.',
+          'You can play only one chip in a gameweek. With Gameweeks 18 and 19 left, you can still use up to two eligible first-half chips, one per week. If you have more than two left, at least one will expire unused.',
+          'Choose the two chips that help your squad most. If you want to pair Wildcard and Bench Boost, Wildcard in Gameweek 18 to build a playing bench for Gameweek 19. If you are choosing between Triple Captain and Bench Boost, compare your likely captain with your four bench players in each week. A Gameweek 19 Free Hit blocks another Free Hit in Gameweek 20, but not Gameweek 21.',
           'The deadlines sit close together. Gameweek 16 closes at 11:00 GMT (11:00 UTC) on Saturday 19 December 2026. Gameweek 17 closes at 11:00 GMT (11:00 UTC) on Saturday 26 December 2026, Boxing Day. Gameweek 18 closes at 18:00 GMT (18:00 UTC) on Tuesday 29 December 2026. Gameweek 19 closes at ' +
             CHIP_RESET_CLOCK +
             '. After that, the first set is gone.',

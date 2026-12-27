@@ -7,6 +7,13 @@
 - What changed: Rephrase the past Gameweek 16 starting point and clarify that the Wildcard is unavailable in a manager's opening Gameweek. The existing 1 January lock and Gameweek 20 availability are unchanged.
 - Result (check after recrawl):
 
+## 2026-12-27: Seasonal guide follow-up
+- Date merged: 27 December 2026 (direct to main).
+- Page changed: /guides/use-fpl-chips-before-they-expire.
+- Search queries: first-half FPL chip expiry; exact-page figures not recorded for this correction.
+- What changed: The checklist now starts from the two deadlines still ahead after Boxing Day, with an eligible chip at each. Historical deadline table, official expiry, URL, title and FAQs unchanged. Dates cross-checked against the Premier League Scout: https://www.premierleague.com/en/news/4802875.
+- Result (check after recrawl):
+
 ## 2026-12-21
 - Date merged:
 - PR: #28 https://github.com/Al2800/fpl-labs-pan/pull/28
