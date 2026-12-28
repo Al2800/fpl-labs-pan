@@ -2,7 +2,7 @@
 
 ## 2026-12-28
 - Date merged:
-- PR: this pull request
+- PR: #30 https://github.com/Al2800/fpl-labs-pan/pull/30
 - Page URL(s) changed: https://www.fplreplay.com/chips, https://www.fplreplay.com/chips/free-hit, https://www.fplreplay.com/chips/triple-captain, https://www.fplreplay.com/chips/wildcard, https://www.fplreplay.com/guides/use-fpl-chips-before-they-expire, https://www.fplreplay.com/guides/when-to-play-fpl-chips. Sitemap lastmod on those URLs only.
 - Search query or queries that prompted it: "fpl chips reset"
 - GSC numbers at the time: 28 days 29 Nov to 26 Dec 2026, sc-domain:fplreplay.com, versus 1 to 28 Nov 2026. Site: 45 clicks / 51,160 impressions / CTR 0.09% / position 8.9, versus 61 clicks / 20,668 impressions / 0.30% / 8.5. /chips: 1 click / 20,988 impressions / position 9.4. /chips/free-hit: 14 / 9,913 / 9.1. /chips/triple-captain: 6 / 9,308 / 7.5. /chips/wildcard: 1 / 4,349 / 9.6. /guides/when-to-play-fpl-chips: 15 / 2,759 / 8.0. /guides/use-fpl-chips-before-they-expire: Discovered, not indexed (GSC URL inspection 28 Dec). Query figures supplied with this change: "fpl chips reset" 596 impressions / position 9.4 on /chips; "fpl when do chips reset" 384 impressions; "what gameweek do chips reset" 242 impressions; "free hit" 1,939 impressions / position 8.7 / 6 clicks on /chips/free-hit; "do you get two triple captains in fpl" 215 impressions / position 8.4.
