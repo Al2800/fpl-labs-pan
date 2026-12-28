@@ -7,6 +7,13 @@
 - What changed: Rephrase the past Gameweek 16 starting point and clarify that the Wildcard is unavailable in a manager's opening Gameweek. The existing 1 January lock and Gameweek 20 availability are unchanged.
 - Result (check after recrawl):
 
+## 2026-12-28: Deadline boundaries
+- Date merged: 28 December 2026 (direct to main).
+- Pages changed: /chips/triple-captain and /guides/use-fpl-chips-before-they-expire; sitemap lastmod updated only for these pages.
+- Search queries: first-half chip expiry and Triple Captain deadline; GSC not recorded for this correction.
+- What changed: Clarifies eligibility before each lock and distinguishes expiry of an unused chip from scoring of a chip already active in Gameweek 19. Dates from the published Premier League Scout guide: https://www.premierleague.com/en/news/4802875.
+- Result (check after recrawl):
+
 ## 2026-12-27: Seasonal guide follow-up
 - Date merged: 27 December 2026 (direct to main).
 - Page changed: /guides/use-fpl-chips-before-they-expire.

@@ -13,7 +13,7 @@ const LIVE_BACKFILL_UPDATED = new Date('2026-12-02T00:00:00.000Z');
 const INTERNAL_LINKS_UPDATED = new Date('2026-11-26T00:00:00.000Z');
 const FESTIVE_CHIPS_UPDATED = new Date('2026-12-08T00:00:00.000Z');
 const WILDCARD_UPDATED = new Date('2026-12-14T00:00:00.000Z');
-const TRIPLE_CAPTAIN_UPDATED = new Date('2026-12-21T00:00:00.000Z');
+const TRIPLE_CAPTAIN_UPDATED = new Date('2026-12-28T00:00:00.000Z');
 const WHEN_TO_PLAY_UPDATED = new Date('2026-12-09T00:00:00.000Z');
 const DEADLINES_UPDATED = new Date(DEADLINES_CHECKED_ON);
 const GUIDE_UPDATED = new Date('2026-09-09T00:00:00.000Z');
@@ -90,7 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         guide.slug === 'when-to-play-fpl-chips'
           ? WHEN_TO_PLAY_UPDATED
           : guide.slug === 'use-fpl-chips-before-they-expire'
-            ? new Date('2026-12-13T00:00:00.000Z')
+            ? new Date('2026-12-28T00:00:00.000Z')
             : guide.slug === 'reconstructive-replay' || guide.slug === 'how-freeze-and-hash-work'
               ? LIVE_BACKFILL_UPDATED
               : (UNCHANGED_GUIDE_DATES[guide.slug] ?? CONTENT_UPDATED),
