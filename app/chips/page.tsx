@@ -1,27 +1,36 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { CHIP_HUB_CONTENT, CHIPS_INDEX_FAQS, type ChipIndexFaq } from '@/lib/content/chips';
-import { CHIP_RESET_CLOCK } from '@/lib/content/chip-rules';
+import { getChipHubs, getChipsIndexFaqs, type ChipIndexFaq } from '@/lib/content/chips';
+import {
+  chipsIndexDescription,
+  chipsIndexH1,
+  chipsIndexLead,
+  chipsIndexTitle,
+} from '@/lib/content/chip-reset';
 import { ChipExpiryLinks } from '@/components/ChipExpiryLinks';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbList, chipHubPath, faqPage } from '@/lib/present';
 
-const chipsTitle = 'FPL Chips: Eight in 2026/27, Reset 1 Jan at GW19';
-const chipsDescription =
-  'Eight FPL chips in 2026/27: Triple Captain, Bench Boost, Free Hit and Wildcard. They reset at 18:30 GMT (18:30 UTC) on 1 January 2027. Use the first set before then.';
+// Hourly, so titles and answers move on after the Gameweek 19 chip lock.
+export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: chipsTitle,
-  description: chipsDescription,
-  alternates: {
-    canonical: '/chips',
-  },
-  openGraph: {
+export function generateMetadata(): Metadata {
+  const now = new Date();
+  const chipsTitle = chipsIndexTitle(now);
+  const chipsDescription = chipsIndexDescription(now);
+  return {
     title: chipsTitle,
     description: chipsDescription,
-    url: '/chips',
-  },
-};
+    alternates: {
+      canonical: '/chips',
+    },
+    openGraph: {
+      title: chipsTitle,
+      description: chipsDescription,
+      url: '/chips',
+    },
+  };
+}
 
 function FaqAnswer({ faq }: { faq: ChipIndexFaq }) {
   const links = [...(faq.links ?? [])].sort((a, b) => b.label.length - a.label.length);
@@ -72,8 +81,11 @@ function FaqAnswer({ faq }: { faq: ChipIndexFaq }) {
 }
 
 export default function ChipsIndexPage() {
-  const resetFaq = CHIPS_INDEX_FAQS.find((faq) => faq.q === 'When do FPL chips reset?');
-  const otherFaqs = CHIPS_INDEX_FAQS.filter((faq) => faq.q !== 'When do FPL chips reset?');
+  const now = new Date();
+  const faqs = getChipsIndexFaqs(now);
+  const hubs = getChipHubs(now);
+  const resetFaq = faqs.find((faq) => faq.q === 'When do FPL chips reset?');
+  const otherFaqs = faqs.filter((faq) => faq.q !== 'When do FPL chips reset?');
 
   return (
     <div className="space-y-8">
@@ -83,22 +95,14 @@ export default function ChipsIndexPage() {
             { name: 'Home', path: '/' },
             { name: 'Chips', path: '/chips' },
           ]),
-          faqPage(CHIPS_INDEX_FAQS),
+          faqPage(faqs),
         ]}
       />
       <header className="space-y-3">
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-          What are FPL chips, and when do they reset?
+          {chipsIndexH1(now)}
         </h1>
-        <p className="text-neutral-800 leading-relaxed max-w-3xl">
-          The FPL chips are Triple Captain, Bench Boost, Free Hit and Wildcard. You get two of each in 2026/27,
-          eight in total, and only one chip in a gameweek. They reset at {CHIP_RESET_CLOCK}, the Gameweek 19
-          deadline. Gameweek 16 was the last chance to start using all four. Each deadline left through Gameweek 19
-          is a chance to use one eligible chip. A blank or double can help,
-          but do not let a chip expire waiting for a fixture change.
-          In the 2025/26 replay, all four were left unused, including Gameweek 34, when the optimiser took an 8-point
-          hit in a blank and did not play Free Hit or Wildcard.
-        </p>
+        <p className="text-neutral-800 leading-relaxed max-w-3xl">{chipsIndexLead(now)}</p>
       </header>
       <ChipExpiryLinks page="index" />
       {resetFaq ? (
@@ -113,7 +117,7 @@ export default function ChipsIndexPage() {
         </section>
       ) : null}
       <ul className="space-y-4">
-        {CHIP_HUB_CONTENT.map((chip) => (
+        {hubs.map((chip) => (
           <li key={chip.id} className="border border-neutral-200 bg-white p-5 space-y-2">
             <h2 className="text-lg font-semibold">
               <Link href={chipHubPath(chip.slug)} className="underline underline-offset-2">

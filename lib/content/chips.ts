@@ -3,7 +3,12 @@ import {
   CHIP_HALF_DEADLINE,
   CHIP_RESET_ANSWER,
   CHIP_RESET_CLOCK,
+  firstChipSetHasExpired,
 } from '@/lib/content/chip-rules';
+import {
+  applyChipHubAfterReset,
+  chipsIndexFaqsAfter,
+} from '@/lib/content/chip-reset';
 
 export interface ChipHubContent {
   id: Exclude<ChipType, 'none'>;
@@ -324,8 +329,13 @@ export const FIRST_WILDCARD_GW16 = {
     'On 14 December 2026, Gameweeks 16 to 19 each had 10 matches. All 20 clubs played once in each of those gameweeks. No blank or double was scheduled.',
 } as const;
 
-export function getChipHub(slug: string): ChipHubContent | null {
-  return CHIP_HUB_CONTENT.find((hub) => hub.slug === slug || hub.id === slug) ?? null;
+export function getChipHub(slug: string, now: Date = new Date()): ChipHubContent | null {
+  const hub = CHIP_HUB_CONTENT.find((item) => item.slug === slug || item.id === slug) ?? null;
+  return hub ? applyChipHubAfterReset(hub, now) : null;
+}
+
+export function getChipHubs(now: Date = new Date()): ChipHubContent[] {
+  return CHIP_HUB_CONTENT.map((hub) => applyChipHubAfterReset(hub, now, { indexCard: true }));
 }
 
 export interface ChipIndexFaq {
@@ -395,3 +405,7 @@ export const CHIPS_INDEX_FAQS: ChipIndexFaq[] = [
     ],
   },
 ];
+
+export function getChipsIndexFaqs(now: Date = new Date()): ChipIndexFaq[] {
+  return firstChipSetHasExpired(now) ? chipsIndexFaqsAfter() : CHIPS_INDEX_FAQS;
+}
