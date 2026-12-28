@@ -5,6 +5,7 @@ import {
   CHIP_RESET_PATH,
 } from '@/lib/content/chip-rules';
 import { DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
+import { applyGuideAfterReset } from '@/lib/content/chip-reset';
 
 export interface GuidePage {
   slug: string;
@@ -431,6 +432,7 @@ export const GUIDES: GuidePage[] = [
   },
 ];
 
-export function getGuide(slug: string): GuidePage | null {
-  return GUIDES.find((guide) => guide.slug === slug) ?? null;
+export function getGuide(slug: string, now: Date = new Date()): GuidePage | null {
+  const guide = GUIDES.find((item) => item.slug === slug) ?? null;
+  return guide ? applyGuideAfterReset(guide, now) : null;
 }

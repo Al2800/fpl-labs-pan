@@ -3,17 +3,18 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getGuide, GUIDES, type GuidePage as Guide } from '@/lib/content/guides';
 import { CHIP_EXPIRY_PLAN_PATH } from '@/lib/content/chip-rules';
+import { whenToPlayExpiryNote } from '@/lib/content/chip-reset';
 import { JsonLd } from '@/components/JsonLd';
 import { absoluteUrl, breadcrumbList, faqPage } from '@/lib/present';
 
-function WhenToPlayExpiryNote() {
+function WhenToPlayExpiryNote({ now }: { now: Date }) {
+  const note = whenToPlayExpiryNote(now);
   return (
     <p className="border border-neutral-200 bg-neutral-50 px-4 py-3 text-neutral-800 leading-relaxed">
-      <strong>First-half chips:</strong> No blank or double is scheduled before the Gameweek 19
-      deadline (fixtures checked 9 December 2026). Pick a strong single gameweek rather than
-      waiting. If you still have all four chips, start by Gameweek 16.{' '}
+      <strong>{note.strong}</strong>
+      {note.body}
       <Link href={CHIP_EXPIRY_PLAN_PATH} className="underline underline-offset-2">
-        See the four-week chip plan
+        {note.linkLabel}
       </Link>.
     </p>
   );
@@ -90,9 +91,12 @@ export function generateStaticParams() {
   return GUIDES.map((guide) => ({ slug: guide.slug }));
 }
 
+// Hourly, so chip-guide titles and answers move on after the Gameweek 19 lock.
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const guide = getGuide(slug);
+  const guide = getGuide(slug, new Date());
   if (!guide) return { title: 'Guide not found' };
   return {
     title: guide.title,
@@ -110,7 +114,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function GuidePage({ params }: PageProps) {
   const { slug } = await params;
-  const guide = getGuide(slug);
+  const now = new Date();
+  const guide = getGuide(slug, now);
   if (!guide) notFound();
 
   const articleJsonLd = {
@@ -144,7 +149,7 @@ export default async function GuidePage({ params }: PageProps) {
       </nav>
       <header className="space-y-3">
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">{guide.title}</h1>
-        {guide.slug === 'when-to-play-fpl-chips' ? <WhenToPlayExpiryNote /> : null}
+        {guide.slug === 'when-to-play-fpl-chips' ? <WhenToPlayExpiryNote now={now} /> : null}
         <p className="text-neutral-800 leading-relaxed">{guide.answer}</p>
       </header>
       {guide.sections.map((section) => (
