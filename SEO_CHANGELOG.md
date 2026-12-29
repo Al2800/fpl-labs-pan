@@ -4,9 +4,18 @@
 - Date merged:
 - PR: #29 https://github.com/Al2800/fpl-labs-pan/pull/29
 - Page URL changed: https://www.fplreplay.com/chips/bench-boost, plus its sitemap lastmod.
-- Search queries: "how many bench boosts do you get in fpl", "how many bench boost in fpl", "do you get two bench boosts in fpl", "do you get 2 bench boosts in fpl", "bench boost fpl how many times", "how many bench boost in fpl per season", "fpl how many bench boosts per season", "do you get a second bench boost in fpl"
-- GSC numbers at the time: 24 Nov to 21 Dec 2026, sc-domain:fplreplay.com. /chips/bench-boost: 1 click / 3,669 impressions / 0.03% CTR / average position 7.9. "how many / two / second / per season" Bench Boost queries on that page (32 variants): 1 click / 1,727 impressions / weighted position 7.8. Top: "how many bench boosts do you get in fpl" 1 / 488 / 7.3; "how many bench boost in fpl" 0 / 446 / 8.0; "do you get two bench boosts in fpl" 0 / 115 / 8.3; "do you get 2 bench boosts in fpl" 0 / 107 / 7.2; "bench boost fpl how many times" 0 / 97 / 6.9; "how many bench boost in fpl per season" 0 / 83 / 8.2; "fpl how many bench boosts per season" 0 / 80 / 7.6; "do you get a second bench boost in fpl" 0 / 14 / 6.5.
-- What changed: The Bench Boost page now answers how many you get in the title, the H1 and the opening paragraph: two in 2026/27, the first usable from Gameweek 1 up to the Gameweek 19 deadline, the second from Gameweek 20 to Gameweek 38, and an unused first one does not carry over. The meaning answer stays in the next paragraph. A section for a first Bench Boost still unused before Gameweek 17 lists the Gameweek 17 deadline, 11:00 GMT (11:00 UTC) on Saturday 26 December 2026, the Gameweek 18 deadline, 18:00 GMT (18:00 UTC) on Tuesday 29 December 2026, and the Gameweek 19 deadline, 18:30 GMT (18:30 UTC) on Friday 1 January 2027. It says only one chip can be played in a gameweek, so unused first-half chips have to be spread across Gameweek 17, Gameweek 18 and Gameweek 19. It says how to weigh the three weeks from your own bench, without fixture scores or predictions. Deadlines and fixtures were rechecked on 24 December 2026 against the official API. Gameweek 17, Gameweek 18 and Gameweek 19 still have 10 matches each, all 20 clubs once, and no blank or double, so a Bench Boost in these weeks is a normal single-fixture week. Visible FAQs and FAQPage JSON-LD keep "How many Bench Boosts do you get in FPL?" and add "Do you get a second Bench Boost?" and "When does the Bench Boost reset?": the second one runs from Gameweek 20 after the first expires at the Gameweek 19 deadline, and unused first-half chips do not carry over. Existing Bench Boost copy and the links to /guides/use-fpl-chips-before-they-expire and /guides/fpl-deadlines-2026-27 stay. Sitemap lastmod for this URL only is 24 December 2026.
+- Search queries: "how many bench boosts do you get in fpl", "how many bench boost in fpl"
+- GSC numbers at the time: 28 days 30 Nov to 27 Dec 2026, sc-domain:fplreplay.com. /chips/bench-boost: 1 click / 3,533 impressions / average position 8.3. "how many bench boosts do you get in fpl": 456 impressions / position 7.7. "how many bench boost in fpl": 427 impressions / position 8.4.
+- What changed: Rebased onto main after #30. The Bench Boost page answers how many you get in the title, the H1 and the opening paragraph: two in 2026/27, one per half. Before the Gameweek 19 deadline the first is usable from Gameweek 1, and a section lists Gameweek 17, Gameweek 18 and Gameweek 19 timing for a first Bench Boost still unused. Those deadlines are 11:00 GMT (11:00 UTC) on Saturday 26 December 2026, 18:00 GMT (18:00 UTC) on Tuesday 29 December 2026, and 18:30 GMT (18:30 UTC) on Friday 1 January 2027. The page now uses the same automatic switch as the other chip pages. At 18:30 GMT (18:30 UTC) on Friday 1 January 2027 it says the first Bench Boost has expired and the second is available from Gameweek 20 to Gameweek 38. The page revalidates every hour. Visible FAQs and FAQPage JSON-LD keep "How many Bench Boosts do you get in FPL?" and add "Do you get a second Bench Boost?" and "When does the Bench Boost reset?". Links to /guides/use-fpl-chips-before-they-expire and /guides/fpl-deadlines-2026-27 stay. Sitemap lastmod for this URL is 29 December 2026.
+- Result (check ~4 weeks after):
+
+## 2026-12-28
+- Date merged:
+- PR: #30 https://github.com/Al2800/fpl-labs-pan/pull/30
+- Page URL(s) changed: https://www.fplreplay.com/chips, https://www.fplreplay.com/chips/free-hit, https://www.fplreplay.com/chips/triple-captain, https://www.fplreplay.com/chips/wildcard, https://www.fplreplay.com/guides/use-fpl-chips-before-they-expire, https://www.fplreplay.com/guides/when-to-play-fpl-chips. Sitemap lastmod on those URLs only.
+- Search query or queries that prompted it: "fpl chips reset"
+- GSC numbers at the time: 28 days 29 Nov to 26 Dec 2026, sc-domain:fplreplay.com, versus 1 to 28 Nov 2026. Site: 45 clicks / 51,160 impressions / CTR 0.09% / position 8.9, versus 61 clicks / 20,668 impressions / 0.30% / 8.5. /chips: 1 click / 20,988 impressions / position 9.4. /chips/free-hit: 14 / 9,913 / 9.1. /chips/triple-captain: 6 / 9,308 / 7.5. /chips/wildcard: 1 / 4,349 / 9.6. /guides/when-to-play-fpl-chips: 15 / 2,759 / 8.0. /guides/use-fpl-chips-before-they-expire: Discovered, not indexed (GSC URL inspection 28 Dec). Query figures supplied with this change: "fpl chips reset" 596 impressions / position 9.4 on /chips; "fpl when do chips reset" 384 impressions; "what gameweek do chips reset" 242 impressions; "free hit" 1,939 impressions / position 8.7 / 6 clicks on /chips/free-hit; "do you get two triple captains in fpl" 215 impressions / position 8.4.
+- What changed: Chip pages and the two chip guides now switch copy at the Gameweek 19 deadline, 18:30 GMT (18:30 UTC) on Friday 1 January 2027. Before that lock the existing titles, meta descriptions, H1s, opening answers and FAQ JSON-LD stay as they are. After it, those pages say the first set has expired, the second set is available from Gameweek 20, and the second set must be used by Gameweek 38, the end of the season. Deadlines stay in GMT and UTC. The pages revalidate every hour, so the switch does not need a merge on the day. /chips/bench-boost is unchanged.
 - Result (check ~4 weeks after):
 
 ## 2026-12-21: Chip hub clarification
@@ -14,6 +23,20 @@
 - Pages changed: /chips and /chips/wildcard.
 - Search query: "when do fpl chips reset"; /chips recorded 0 clicks / 617 impressions / position 10.2 for this query from 13 to 19 December.
 - What changed: Rephrase the past Gameweek 16 starting point and clarify that the Wildcard is unavailable in a manager's opening Gameweek. The existing 1 January lock and Gameweek 20 availability are unchanged.
+- Result (check after recrawl):
+
+## 2026-12-28: Deadline boundaries
+- Date merged: 28 December 2026 (direct to main).
+- Pages changed: /chips/triple-captain and /guides/use-fpl-chips-before-they-expire; sitemap lastmod updated only for these pages.
+- Search queries: first-half chip expiry and Triple Captain deadline; GSC not recorded for this correction.
+- What changed: Clarifies eligibility before each lock and distinguishes expiry of an unused chip from scoring of a chip already active in Gameweek 19. Dates from the published Premier League Scout guide: https://www.premierleague.com/en/news/4802875.
+- Result (check after recrawl):
+
+## 2026-12-27: Seasonal guide follow-up
+- Date merged: 27 December 2026 (direct to main).
+- Page changed: /guides/use-fpl-chips-before-they-expire.
+- Search queries: first-half FPL chip expiry; exact-page figures not recorded for this correction.
+- What changed: The checklist now starts from the two deadlines still ahead after Boxing Day, with an eligible chip at each. Historical deadline table, official expiry, URL, title and FAQs unchanged. Dates cross-checked against the Premier League Scout: https://www.premierleague.com/en/news/4802875.
 - Result (check after recrawl):
 
 ## 2026-12-21
@@ -39,21 +62,21 @@
 - Search queries: "how many wildcards in fpl", "how many wildcards do you get in fpl", "when does wildcard reset fpl"
 - GSC numbers at the time: 14 Nov to 11 Dec 2026, sc-domain:fplreplay.com. /chips/wildcard: 3 clicks / 2,877 impressions / average position 10.0. "how many wildcards" queries on that page (19 variants): 1 click / 360 impressions / weighted position 9.6. Top ones: "how many wildcards in fpl" 0 / 106 / 11.5; "how many wildcards do you get in fpl" 0 / 90 / 9.3; "do you get 2 wildcards in fpl" 0 / 62 / 8.2. Reset/expiry queries (16 variants): 0 clicks / 197 impressions / weighted position 8.8. "when does wildcard reset fpl": 0 / 82 / 8.7. "wildcard fpl meaning": 1 / 171 / 10.7. "what is wildcard in fpl": 0 / 152 / 10.9.
 - What changed: The Wildcard page now answers how many you get in the title, the H1 and the opening paragraph: two in 2026/27, the first from Gameweek 2 to the Gameweek 19 deadline, the second from Gameweek 20 to Gameweek 38, and they do not carry over. The meaning answer stays in the next paragraph. A section for a first Wildcard still unused at the Gameweek 16 deadline lists the Gameweek 16 to 19 deadlines in GMT and UTC. It says a Gameweek 16 Wildcard keeps the new squad for Gameweeks 17, 18 and 19, a later one covers fewer first-half weeks, and one chip per gameweek makes Gameweek 16 the last week to start using all four if they are still unused. The Gameweeks 6 to 10 timing line is gone. Visible FAQs and FAQPage JSON-LD add when the Wildcard resets and update how many Wildcards you get. Deadlines and fixtures were rechecked on 14 December 2026 against the official API. Gameweeks 16 to 19 still have 10 matches each, all 20 clubs once, and no blank or double. Sitemap lastmod for this URL is 14 December 2026.
-- Result (check ~4 weeks after):
+- Result (check ~4 weeks after): 28 days 29 Nov to 26 Dec 2026, sc-domain:fplreplay.com. /chips/wildcard: 1 click / 4,349 impressions / position 9.6. Site: 45 clicks / 51,160 impressions / CTR 0.09% / position 8.9, versus 61 clicks / 20,668 impressions / 0.30% / 8.5 from 1 to 28 Nov 2026.
 
 ## 2026-12-13
 - Date merged: 13 December 2026 (direct to main).
 - Page URL changed: https://www.fplreplay.com/guides/use-fpl-chips-before-they-expire, plus its sitemap lastmod.
 - Search query: does the FPL Festive Fixtures League change when chips expire? GSC: no final page row for this URL, 5 to 11 December; metrics for the new question not recorded.
 - What changed: One source-linked FAQ explains automatic entry with your regular squad, no additional chips, and the difference between the 3 January last matches and the Gameweek 19 chip deadline on 1 January. Visible answer and FAQPage JSON-LD share the same copy. No new URL or metadata changes.
-- Result (check after recrawl):
+- Result (check after recrawl): /guides/use-fpl-chips-before-they-expire: Discovered, not indexed (GSC URL inspection 28 Dec).
 
 ## 2026-12-10
 - Date merged: 10 December 2026 (direct to main).
 - Page URL changed: https://www.fplreplay.com/guides/fpl-deadlines-2026-27, plus its sitemap lastmod.
 - Search queries: FPL deadline this week and Free Hit deadline. GSC: no rows for this page in the final 28 days through 7 December.
 - What changed: On the next page render, a deadline is passed at the exact lock. The note for unusual days gives the weekday and paired times without comparing the calendar date to Friday evening. Rechecked all 38 deadlines and 380 fixtures against the official API on 10 December. Hourly revalidation is unchanged.
-- Result (check after recrawl):
+- Result (check after recrawl): no GSC rows for this page in the period
 
 ## 2026-12-09
 - Date merged: 9 December 2026 (direct to main).
@@ -61,14 +84,14 @@
 - Search queries: general Free Hit timing and the first-half chip reset.
 - GSC baseline: November Search Console report, 39 clicks to this guide out of 70 site-wide. Guide impressions not recorded here.
 - What changed: Put the dated first-half fixture exception and four-week plan above the evergreen advice. Checked the official FPL fixture list on 9 December. Updated the visible FAQ and FAQPage JSON-LD to explain why Gameweek 16 is the last starting point for all four chips. URL, title and metadata unchanged.
-- Result (check after recrawl):
+- Result (check after recrawl): 28 days 29 Nov to 26 Dec 2026. /guides/when-to-play-fpl-chips: 15 clicks / 2,759 impressions / position 8.0.
 
 ## 2026-12-08
 - Date merged: 8 December 2026 (direct to main).
 - Pages changed: /chips, /chips/triple-captain, /chips/free-hit, /guides/use-fpl-chips-before-they-expire.
 - GSC (30 Nov to 6 Dec, final): /chips 0 clicks / 8,218 impressions (position 9.1). Exact query "when do fpl chips reset" on /chips: 0 clicks / 1,109 impressions (position 9.4).
 - What changed: explain the last start for four unused chips, remove the suggestion that a blank or double is required, and distinguish Gameweek 20 (blocked after a Gameweek 19 Free Hit) from Gameweek 21 (not blocked). Checked the official FPL fixtures and Gameweek 19 deadline on 8 December. No new URLs or title changes.
-- Result (check after recrawl):
+- Result (check after recrawl): 28 days 29 Nov to 26 Dec 2026. /chips: 1 click / 20,988 impressions / position 9.4. /chips/triple-captain: 6 / 9,308 / 7.5. /chips/free-hit: 14 / 9,913 / 9.1. /guides/use-fpl-chips-before-they-expire: Discovered, not indexed (GSC URL inspection 28 Dec).
 
 ## 2026-12-03
 - Date merged:
@@ -77,7 +100,7 @@
 - Search query or queries that prompted it: "free hit deadline fpl", "fpl chips deadline". The deadlines page had no rows in the 28-day query/page data, and was "Discovered - currently not indexed" per an earlier URL Inspection.
 - GSC numbers at the time: 4 Nov to 1 Dec 2026, sc-domain:fplreplay.com. "free hit deadline fpl": 1 click / 65 impressions / position 11.1, landing on /guides/when-to-play-fpl-chips. "fpl chips deadline": 0 clicks / 15 impressions / position 9.5 on /chips. The deadlines page had no rows in the 28-day query/page data.
 - What changed: Re-checked all 38 deadline_time values on 3 December 2026 against the FPL API (bootstrap-static). None had changed. Fixtures the same day still had 380 matches, every one with a gameweek and a kickoff, 10 fixtures and 20 clubs in each gameweek from 1 to 38. Gameweeks 13, 14 and 15 are not blanks or doubles. Each deadline is still 90 minutes before the first kickoff of that gameweek. The checked-on line now says 3 December 2026, which is when the table was verified. The next deadline is worked out from the current time, not from that check date. The page revalidates every hour, so after a deadline passes the next row, the title, the meta description and the FAQ move on without an edit. On 3 December 2026 the next deadline is Gameweek 14, Saturday 5 December 2026, 11:00 GMT (11:00 UTC). A line under the opening sentence says when that deadline is not a Friday evening. For Gameweek 14 it says this is a Saturday 11:00 GMT (11:00 UTC) deadline, earlier than the usual Friday evening. After Gameweek 14 the line follows the next row, and it is left off when the next deadline is a Friday evening. The FAQ "When is the FPL deadline this week?" uses that same next deadline in the visible answer and in FAQPage JSON-LD. Added one FAQ, "When is the Free Hit deadline in FPL?": a chip has to be played before the gameweek deadline, and Free Hit uses the same cutoff as Wildcard, Bench Boost and Triple Captain. The visible answer links to the deadline table. The JSON-LD uses the same words. Gameweek 19 is unchanged: the first chip set expires at 18:30 GMT (18:30 UTC) on Friday 1 January 2027. The guides index blurb no longer names a gameweek, so that line does not go stale. Sitemap lastmod for the deadlines URL only is 3 December 2026.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): no GSC rows for this page in the period
 
 ## 2026-12-03
 - Date merged: 3 December 2026
@@ -122,7 +145,7 @@ Result (check ~4 weeks after): Site 28d rose to 63c / 49,140i / p8.7 (from 46c /
 - Search query or queries that prompted it: "free hit deadline fpl", "fpl chips deadline", "fpl chip deadlines", and pre-deadline searches for the GW12 deadline
 - GSC numbers at the time: 24 Oct to 20 Nov 2026, sc-domain:fplreplay.com. Site: 43 clicks, 17,043 impressions, 0.25% CTR, average position 8.8. "free hit deadline fpl": 1 click / 51 impressions / 2.0% CTR / position 11.8 (ranking /guides/when-to-play-fpl-chips). "fpl chips deadline": 0 / 3 / position 8.3. "fpl chip deadlines": 0 / 2 impressions across /chips and the when-to-play guide. No page on the site targets the general deadline query yet.
 - What changed: Added /guides/fpl-deadlines-2026-27. The first sentence is the next deadline, checked on 23 November 2026: Gameweek 12, Friday 27 November 2026, 18:30 GMT (18:30 UTC), from deadline_time 2026-11-27T18:30:00Z. A static snapshot of all 38 event deadlines (id, deadline_time) is in lib/content/deadlines-2026-27.ts and is not fetched again at build time. The table lists every gameweek with the UK date, GMT or BST, and UTC. Deadlines before 23 November 2026 are marked passed. Two sentences say the first chip set expires at the Gameweek 19 deadline, 18:30 GMT (18:30 UTC) on Friday 1 January 2027, and the second set runs from Gameweek 20 to Gameweek 38, with a link to /chips#when-do-fpl-chips-reset. The deadline note says it is 90 minutes before the first kickoff, which matched every gameweek in the API that day. The fixtures list that day had 380 matches, none unscheduled, and Gameweeks 12 to 15 each had 10 fixtures, so no blank or double. FAQPage, Article and WebPage JSON-LD use those answers. The page is on the guides index, in the sitemap and in llms.txt. Gameweek 12 has no published gameweek route, so the page links to the 2026/27 season hub only.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): no GSC rows for this page in the period
 
 ## 2026-11-20
 - Date merged: not merged
@@ -131,7 +154,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "do fpl chips reset in january", "free hit deadline fpl", "does your triple captain reset in january", "do you get another triple captain after christmas", "do all fpl chips reset after christmas".
 - GSC numbers at the time: 28 days to 20 Nov 2026, sc-domain:fplreplay.com. "do fpl chips reset in january": 0 clicks / 31 impressions / position 8.45. "free hit deadline fpl": 1 click / 50 impressions / position 12.02. Reset/refresh query cluster: 0 clicks / 618 impressions.
 - What changed: Added /guides/use-fpl-chips-before-they-expire, a Gameweek 16 to 19 planner for the first chip set. The opening sentence says yes, those chips expire at the Gameweek 19 deadline, 18:30 GMT (18:30 UTC) on Friday 1 January 2027. The page has that deadline table in GMT and UTC, a section for each chip across the four festive gameweeks, and FAQs for the January reset, the Free Hit deadline, and the Triple Captain questions. At the time of writing the fixture list has no blank or double. Related links go to the chips reset section, the when-to-play guide, and the four chip pages. Chip rules, chip hubs, the existing when-to-play guide, glossary chip strings, and the 2026/27 season files were left as they were.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): /guides/use-fpl-chips-before-they-expire: Discovered, not indexed (GSC URL inspection 28 Dec). /guides, /, /llms.txt and /sitemap.xml: no GSC rows for this page in the period.
 
 ## 2026-11-20
 - Date merged: not merged
@@ -140,7 +163,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: "when do fpl chips reset", "when do chips reset fpl", "when to play free hit fpl 2026"
 - GSC numbers at the time: 23 Oct to 19 Nov 2026. 82% of clicks and 66% of impressions came from outside the UK. "when to play free hit fpl 2026": 3.45% CTR. "when do fpl chips reset": 0 clicks / 145 impressions / position 7.8. "when do chips reset fpl": 0 clicks / 69 impressions / position 9.1. /chips/free-hit: 7 clicks / 5,700 impressions / position 9.3. /chips/wildcard: 2 / 2,668 / 10.6. /chips/triple-captain: 5 / 3,091 / 6.8. /chips/bench-boost: 6 / 2,602 / 7.8. /chips: 0 / 1,426 / 8.5. /guides/when-to-play-fpl-chips: 10 / 1,100 / 7.5.
 - What changed: Added a "When do FPL chips reset?" section on the chips hub and the when-to-play guide. The first sentence is the deadline checked on 20 Nov 2026: 18:30 GMT (18:30 UTC) on Friday 1 January 2027, Gameweek 19 in the FPL API (deadline_time 2027-01-01T18:30:00Z). The first chip set stops at Gameweek 19 and the second starts at Gameweek 20. FAQPage JSON-LD uses that same answer. Each chip page has a one-line reset note linking to the hub section. Leads keep the definition, then say when to use the chip in 2026/27. Titles and meta descriptions keep the direct answer and add the 2026/27 deadline. Deadlines on these pages show UTC next to GMT. The 20 July 2026 Premier League news article still says 13:30 GMT on Saturday 2 January. That clock time is not used.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): 28 days 29 Nov to 26 Dec 2026. /chips: 1 click / 20,988 impressions / position 9.4. /chips/free-hit: 14 / 9,913 / 9.1. /chips/wildcard: 1 / 4,349 / 9.6. /chips/triple-captain: 6 / 9,308 / 7.5. /chips/bench-boost: 1 / 3,578 / 8.2. /guides/when-to-play-fpl-chips: 15 / 2,759 / 8.0. /glossary: no GSC rows for this page in the period.
 
 ## 2026-11-18
 - Date merged: not merged
@@ -149,7 +172,7 @@ Result (check ~4 weeks after):
 - Search query or queries that prompted it: site had no 2026/27 data; weekly gameweek pages
 - GSC numbers at the time: 28d 42 clicks, 17.4K impressions, 0.2% CTR, avg position 8.8
 - What changed: Published the 2026/27 season. Gameweeks 1 to 10 are a reconstructive replay, scored on official FPL points, with the same cutoff as 2025/26 (first kickoff minus 90 minutes). Gameweek 11 is a live freeze, locked before the Saturday 21 November 2026 11:00 UTC deadline. Homepage and nav now lead with the current 2026/27 gameweek. 2025/26 stays as a settled season. Added a 2026/27 CSV and JSON download, sitemap and llms.txt entries, and a scheduled workflow that freezes the next pick from the FPL API and scores it after the gameweek is final.
-Result (check ~4 weeks after):
+Result (check ~4 weeks after): 28 days 29 Nov to 26 Dec 2026, sc-domain:fplreplay.com. Site: 45 clicks / 51,160 impressions / CTR 0.09% / position 8.9, versus 61 clicks / 20,668 impressions / 0.30% / 8.5 from 1 to 28 Nov 2026. /seasons: 4 clicks / 29 impressions. Other pages in this entry: no GSC rows for this page in the period.
 
 ## 2026-11-10
 - Date merged: not merged

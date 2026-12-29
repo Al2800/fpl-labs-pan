@@ -3,7 +3,12 @@ import {
   CHIP_HALF_DEADLINE,
   CHIP_RESET_ANSWER,
   CHIP_RESET_CLOCK,
+  firstChipSetHasExpired,
 } from '@/lib/content/chip-rules';
+import {
+  applyChipHubAfterReset,
+  chipsIndexFaqsAfter,
+} from '@/lib/content/chip-reset';
 
 export interface ChipHubContent {
   id: Exclude<ChipType, 'none'>;
@@ -326,12 +331,12 @@ export const FIRST_BENCH_BOOST_GW17 = {
 
 /** Dated Gameweek 18 and 19 note. Phrased so it still reads after those deadlines. */
 export const FIRST_TRIPLE_CAPTAIN_GW18 = {
-  heading: 'Still holding your first Triple Captain for Gameweek 18 or 19?',
+  heading: 'First Triple Captain: the Gameweek 18 and 19 cutoffs',
   intro:
-    'If your first Triple Captain is still unused when the Gameweek 18 deadline arrives, Gameweek 18 and Gameweek 19 are the last two first-half weeks to play it. The first chip expires at the Gameweek 19 deadline. It does not carry over.',
+    'If you have not used your first Triple Captain, you can use it once in either Gameweek 18 or 19 before the Gameweek 18 cutoff on Tuesday 29 December 2026 at 18:00 GMT. After that cutoff you can only activate it for Gameweek 19, before Friday 1 January 2027 at 18:30 GMT. It expires unused at that deadline, but if already activated for Gameweek 19 it still scores in that round.',
   listLead: 'These are the two deadlines, in GMT and UTC.',
   oneChip:
-    'You can play only one chip in a gameweek. If Bench Boost, Free Hit or Wildcard is also unused, you cannot play it in the same week as Triple Captain. With Gameweek 18 and Gameweek 19 left, you can still play two unused first-half chips, one in each week. A third unused first-half chip would expire at the Gameweek 19 deadline.',
+    'You can play only one chip in a gameweek. If Bench Boost, Free Hit or Wildcard is also unused, you cannot play it in the same week as Triple Captain. Before the Gameweek 18 cutoff, two eligible first-half chips can fit across those two weeks; after it, at most one can fit before the Gameweek 19 cutoff.',
   weigh:
     'On 21 December 2026, Gameweek 18 and Gameweek 19 each had 10 matches. All 20 clubs played once in each of those gameweeks. No blank or double was scheduled, so Triple Captain triples one match in either week. Look at the captain you would pick in each week. Check that the player is expected to start, and check flags before the deadline. If you wait for Gameweek 19, you will have seen Gameweek 18 first. Gameweek 19 is still the last week. If your captain is a doubt then, the unused first Triple Captain is lost. If you play it in Gameweek 18, that is the week it scores. You can cancel Triple Captain before the deadline. If your captain plays any minutes, the chip is spent.',
   expiry:
@@ -356,8 +361,13 @@ export const FIRST_WILDCARD_GW16 = {
     'On 14 December 2026, Gameweeks 16 to 19 each had 10 matches. All 20 clubs played once in each of those gameweeks. No blank or double was scheduled.',
 } as const;
 
-export function getChipHub(slug: string): ChipHubContent | null {
-  return CHIP_HUB_CONTENT.find((hub) => hub.slug === slug || hub.id === slug) ?? null;
+export function getChipHub(slug: string, now: Date = new Date()): ChipHubContent | null {
+  const hub = CHIP_HUB_CONTENT.find((item) => item.slug === slug || item.id === slug) ?? null;
+  return hub ? applyChipHubAfterReset(hub, now) : null;
+}
+
+export function getChipHubs(now: Date = new Date()): ChipHubContent[] {
+  return CHIP_HUB_CONTENT.map((hub) => applyChipHubAfterReset(hub, now, { indexCard: true }));
 }
 
 export interface ChipIndexFaq {
@@ -427,3 +437,7 @@ export const CHIPS_INDEX_FAQS: ChipIndexFaq[] = [
     ],
   },
 ];
+
+export function getChipsIndexFaqs(now: Date = new Date()): ChipIndexFaq[] {
+  return firstChipSetHasExpired(now) ? chipsIndexFaqsAfter() : CHIPS_INDEX_FAQS;
+}

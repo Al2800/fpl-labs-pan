@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CHIP_RESET_CLOCK, CHIP_RESET_PATH } from '@/lib/content/chip-rules';
+import { CHIP_RESET_PATH } from '@/lib/content/chip-rules';
+import { chipHubExpiryLead } from '@/lib/content/chip-reset';
 import { CHIP_HUB_CONTENT, getChipHub } from '@/lib/content/chips';
 import { ChipExpiryLinks, FirstBenchBoostTiming, FirstTripleCaptainTiming, FirstWildcardTiming } from '@/components/ChipExpiryLinks';
 import { DemoNoticeBanner } from '@/components/DemoNoticeBanner';
@@ -25,9 +26,12 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
+// Hourly, so titles and answers move on after the Gameweek 19 chip lock.
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { chip } = await params;
-  const hub = getChipHub(chip);
+  const hub = getChipHub(chip, new Date());
   if (!hub) return { title: 'Chip not found' };
   const path = chipHubPath(hub.slug);
   const title = hub.metaTitle ?? `When to play ${hub.name} in FPL`;
@@ -48,7 +52,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ChipHubPage({ params }: PageProps) {
   const { chip } = await params;
-  const hub = getChipHub(chip);
+  const now = new Date();
+  const hub = getChipHub(chip, now);
   if (!hub) notFound();
   const faqs = hub.faqs.map((faq) =>
     hub.id === 'fh' && faq.q === 'What happened in the 2025/26 blank gameweeks?'
@@ -85,7 +90,7 @@ export default async function ChipHubPage({ params }: PageProps) {
         ) : null}
         <p className="text-neutral-800 leading-relaxed">{hub.oneLiner}</p>
         <p className="text-neutral-800 leading-relaxed">
-          The first {hub.name} is lost if you have not used it by {CHIP_RESET_CLOCK}.{' '}
+          {chipHubExpiryLead(hub.name, now)}{' '}
           <Link href={CHIP_RESET_PATH} className="underline underline-offset-2">
             When do FPL chips reset?
           </Link>
