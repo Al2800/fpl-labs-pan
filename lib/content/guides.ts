@@ -78,9 +78,9 @@ export const GUIDES: GuidePage[] = [
     slug: 'reconstructive-replay',
     title: 'What a reconstructive FPL replay is',
     description:
-      'A reconstructive replay rebuilds pre-deadline inputs after the season. It is not the same as locking odds and minutes two hours before a live deadline.',
+      'A reconstructive replay builds a plan after the deadline. It is not proof that the plan or its inputs were locked before the deadline.',
     answer:
-      'A reconstructive replay rebuilds what the lab could have known before a historical deadline, then scores the plan on official points. The cutoff is first kickoff minus 90 minutes. That is how 2025/26 was built, and how any 2026/27 gameweek is built when the deadline passed with no saved freeze. A live freeze is locked before the official deadline and hashed.',
+      'A reconstructive replay builds a plan after the deadline and adds official points once available. The input limitations matter: the cutoff alone does not prove what was known before the deadline. The cutoff is first kickoff minus 90 minutes. That is how 2025/26 was built, and how any 2026/27 gameweek is built when the deadline passed with no saved freeze. A live freeze is locked before the official deadline and hashed.',
     sections: [
       {
         heading: 'What is rebuilt',

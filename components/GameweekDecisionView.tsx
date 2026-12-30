@@ -274,7 +274,12 @@ export function GameweekDecisionView({
           </div>
         ) : null}
 
-        <p className="text-sm text-neutral-600">{summaryAnalysis.divergenceNotes}</p>
+        <p className="text-sm text-neutral-600">{kind === 'historical-replay' && decision.season === '2026-27'
+            ? summaryAnalysis.divergenceNotes.replace(
+                'Inputs were rebuilt after the matches.',
+                'The plan was reconstructed after the deadline.'
+              )
+            : summaryAnalysis.divergenceNotes}</p>
       </section>
 
       {provenance.limitations && provenance.limitations.length > 0 ? (
@@ -282,7 +287,14 @@ export function GameweekDecisionView({
           <h2 className="text-lg font-semibold">Limitations of this snapshot</h2>
           <ul className="list-disc pl-5 space-y-1 text-neutral-800">
             {provenance.limitations.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                {kind === 'historical-replay' && decision.season === '2026-27'
+                  ? item.replace(
+                      ' from pre-deadline inputs, and it was not frozen',
+                      ' after the deadline and was not frozen'
+                    )
+                  : item}
+              </li>
             ))}
           </ul>
         </section>
@@ -398,7 +410,7 @@ export function GameweekDecisionView({
         </h2>
         <p className="text-neutral-800 leading-relaxed">
           {kind === 'historical-replay'
-            ? 'A reconstructive replay. Inputs were rebuilt after the matches. The cutoff is first kickoff minus 90 minutes. It was not frozen before the deadline.'
+            ? 'A reconstructive replay. The plan was reconstructed after the deadline. The cutoff is first kickoff minus 90 minutes. It was not frozen before the deadline.'
             : kind === 'illustrative-sample'
               ? 'An illustrative sample of the live page format, not a live two-hour freeze.'
               : frozenInDeadlineWindow(decision)
