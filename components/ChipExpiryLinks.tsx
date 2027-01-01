@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { FIRST_TRIPLE_CAPTAIN_GW18, FIRST_WILDCARD_GW16 } from '@/lib/content/chips';
+import { FIRST_BENCH_BOOST_GW17, FIRST_TRIPLE_CAPTAIN_GW18, FIRST_WILDCARD_GW16 } from '@/lib/content/chips';
 import { CHIP_EXPIRY_PLAN_PATH, CHIP_RESET_CLOCK, firstChipSetHasExpired } from '@/lib/content/chip-rules';
-import { FIRST_TRIPLE_CAPTAIN_AFTER, FIRST_WILDCARD_AFTER } from '@/lib/content/chip-reset';
+import { FIRST_BENCH_BOOST_AFTER, FIRST_TRIPLE_CAPTAIN_AFTER, FIRST_WILDCARD_AFTER } from '@/lib/content/chip-reset';
 import { DEADLINE_ROWS, DEADLINES_GUIDE_PATH } from '@/lib/content/deadlines-2026-27';
 
 const linkClass = 'underline underline-offset-2';
@@ -24,6 +24,7 @@ function DeadlinesLink() {
 
 const FIRST_HALF_GAMEWEEKS = [16, 17, 18, 19] as const;
 const LAST_TRIPLE_CAPTAIN_GAMEWEEKS = [18, 19] as const;
+const LAST_BENCH_BOOST_GAMEWEEKS = [17, 18, 19] as const;
 
 function deadlineRowsFor(ids: readonly number[]) {
   return ids.map((id) => {
@@ -98,11 +99,40 @@ export function FirstTripleCaptainTiming() {
 }
 
 /**
+ * Deadlines for a first Bench Boost still unused before Gameweek 17.
+ * Sits under the short Bench Boost note so the two guide links stay on the page.
+ */
+export function FirstBenchBoostTiming() {
+  const rows = deadlineRowsFor(LAST_BENCH_BOOST_GAMEWEEKS);
+  const copy = firstChipSetHasExpired(new Date()) ? FIRST_BENCH_BOOST_AFTER : FIRST_BENCH_BOOST_GW17;
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{copy.heading}</h2>
+      <p className="text-neutral-800 leading-relaxed">{copy.intro}</p>
+      <p className="text-neutral-800 leading-relaxed">{copy.listLead}</p>
+      <ul className="list-disc pl-5 space-y-2 text-neutral-800">
+        {rows.map((row) => (
+          <li key={row.id}>
+            Gameweek {row.id}: <time dateTime={row.deadlineTime}>{row.paired}</time> on {row.dayAndDate}
+          </li>
+        ))}
+      </ul>
+      <p className="text-neutral-800 leading-relaxed">{copy.oneChip}</p>
+      <p className="text-neutral-800 leading-relaxed">{copy.weigh}</p>
+      <p className="text-neutral-800 leading-relaxed">{copy.expiry}</p>
+      <p className="text-neutral-800 leading-relaxed">
+        The <PlanLink /> says where each chip fits. Every gameweek deadline is in the <DeadlinesLink />.
+      </p>
+    </section>
+  );
+}
+
+/**
  * Short note under the lead on the chips hub and Free Hit, Bench Boost and Triple Captain.
  * The Wildcard page uses FirstWildcardTiming instead of this note.
  */
 export function ChipExpiryLinks({ page }: { page: 'index' | 'tc' | 'bb' | 'fh' }) {
-  const expired = page !== 'bb' && firstChipSetHasExpired(new Date());
+  const expired = firstChipSetHasExpired(new Date());
   return (
     <p className="border border-neutral-200 bg-neutral-50 px-4 py-3 text-neutral-800 leading-relaxed">
       {page === 'index' ? (
@@ -136,11 +166,19 @@ export function ChipExpiryLinks({ page }: { page: 'index' | 'tc' | 'bb' | 'fh' }
         )
       ) : null}
       {page === 'bb' ? (
-        <>
-          There is no double in Gameweeks 16 to 19 on the 23 November 2026 fixture list, so play the first
-          Bench Boost in a week when your four substitutes start, before {CHIP_RESET_CLOCK}. The <PlanLink />{' '}
-          goes through those four weeks, and the <DeadlinesLink /> has the clock times.
-        </>
+        expired ? (
+          <>
+            The first Bench Boost expired at {CHIP_RESET_CLOCK} if it was still unused. The second is
+            available from Gameweek 20 and must be used by Gameweek 38. The <PlanLink /> and the{' '}
+            <DeadlinesLink /> list the first-half weeks and every gameweek deadline.
+          </>
+        ) : (
+          <>
+            There is no double in Gameweeks 16 to 19 on the 23 November 2026 fixture list, so play the first
+            Bench Boost in a week when your four substitutes start, before {CHIP_RESET_CLOCK}. The <PlanLink />{' '}
+            goes through those four weeks, and the <DeadlinesLink /> has the clock times.
+          </>
+        )
       ) : null}
       {page === 'tc' ? (
         expired ? (

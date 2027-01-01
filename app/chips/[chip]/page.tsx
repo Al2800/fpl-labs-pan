@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CHIP_RESET_CLOCK, CHIP_RESET_PATH } from '@/lib/content/chip-rules';
+import { CHIP_RESET_PATH } from '@/lib/content/chip-rules';
 import { chipHubExpiryLead } from '@/lib/content/chip-reset';
 import { CHIP_HUB_CONTENT, getChipHub } from '@/lib/content/chips';
-import { ChipExpiryLinks, FirstTripleCaptainTiming, FirstWildcardTiming } from '@/components/ChipExpiryLinks';
+import { ChipExpiryLinks, FirstBenchBoostTiming, FirstTripleCaptainTiming, FirstWildcardTiming } from '@/components/ChipExpiryLinks';
 import { DemoNoticeBanner } from '@/components/DemoNoticeBanner';
 import { ChipReplayCards, blankWeeksFaqAnswer } from '@/components/ChipReplayCards';
 import { JsonLd } from '@/components/JsonLd';
@@ -90,9 +90,7 @@ export default async function ChipHubPage({ params }: PageProps) {
         ) : null}
         <p className="text-neutral-800 leading-relaxed">{hub.oneLiner}</p>
         <p className="text-neutral-800 leading-relaxed">
-          {hub.id === 'bb'
-            ? `The first ${hub.name} is lost if you have not used it by ${CHIP_RESET_CLOCK}.`
-            : chipHubExpiryLead(hub.name, now)}{' '}
+          {chipHubExpiryLead(hub.name, now)}{' '}
           <Link href={CHIP_RESET_PATH} className="underline underline-offset-2">
             When do FPL chips reset?
           </Link>
@@ -105,6 +103,7 @@ export default async function ChipHubPage({ params }: PageProps) {
         <>
           <ChipExpiryLinks page={hub.id} />
           {hub.id === 'tc' ? <FirstTripleCaptainTiming /> : null}
+          {hub.id === 'bb' ? <FirstBenchBoostTiming /> : null}
         </>
       )}
       <section className="space-y-2">

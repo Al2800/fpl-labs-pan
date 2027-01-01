@@ -47,6 +47,9 @@ const benchBoostBefore = {
   metaTitle: 'How Many Bench Boosts in FPL? You Get Two, First by GW19',
   metaDescription:
     'You get two Bench Boosts in 2026/27. It adds your four substitutes’ points. Use the first when they start, before 18:30 GMT (18:30 UTC) on 1 January 2027.',
+  h1: 'How many Bench Boosts do you get in FPL?',
+  countAnswer:
+    'You get two Bench Boosts in FPL 2026/27. The first is usable from Gameweek 1 up to the Gameweek 19 deadline. The second runs from Gameweek 20 to Gameweek 38. An unused first Bench Boost does not carry over.',
   oneLiner: 'before-bb',
   howItWorks: 'before-bb-how',
   whenToPlay: [],
@@ -80,14 +83,20 @@ test('chips hub copy stays as it is before the deadline and switches after', () 
   assert.equal(CHIP_RESET_ANSWER_AFTER.includes('expired at'), true);
 });
 
-test('chip hub pages keep Bench Boost copy and switch the other chips after the lock', () => {
+test('chip hub pages keep current copy before the lock and switch after it', () => {
   assert.deepEqual(applyChipHubAfterReset(tripleCaptainBefore, before), tripleCaptainBefore);
   const tripleAfter = applyChipHubAfterReset(tripleCaptainBefore, after);
   assert.equal(tripleAfter.metaTitle, 'How Many Triple Captains in FPL? You Get Two, Second from GW20');
   assert.match(tripleAfter.metaDescription ?? '', /expired at 18:30 GMT \(18:30 UTC\)/);
   assert.match(tripleAfter.faqs[0].a, /Gameweek 38/);
 
-  assert.deepEqual(applyChipHubAfterReset(benchBoostBefore, after), benchBoostBefore);
+  assert.deepEqual(applyChipHubAfterReset(benchBoostBefore, before), benchBoostBefore);
+  const benchAfter = applyChipHubAfterReset(benchBoostBefore, after);
+  assert.equal(benchAfter.metaTitle, 'How Many Bench Boosts in FPL? You Get Two, Second from GW20');
+  assert.match(benchAfter.metaDescription ?? '', /expired at 18:30 GMT \(18:30 UTC\)/);
+  assert.match(benchAfter.countAnswer ?? '', /first expired at/);
+  assert.match(benchAfter.countAnswer ?? '', /Gameweek 20 to Gameweek 38/);
+  assert.match(benchAfter.faqs[0].a, /Gameweek 38/);
   const benchCard = applyChipHubAfterReset(benchBoostBefore, after, { indexCard: true });
   assert.match(benchCard.oneLiner, /expired at/);
   assert.equal(benchCard.metaTitle, benchBoostBefore.metaTitle);
@@ -95,6 +104,9 @@ test('chip hub pages keep Bench Boost copy and switch the other chips after the 
   assert.match(chipHubExpiryLead('Free Hit', before), /lost if you have not used it by/);
   assert.match(chipHubExpiryLead('Free Hit', after), /expired at/);
   assert.match(chipHubExpiryLead('Free Hit', after), /Gameweek 20/);
+  assert.match(chipHubExpiryLead('Bench Boost', before), /lost if you have not used it by/);
+  assert.match(chipHubExpiryLead('Bench Boost', after), /expired at/);
+  assert.match(chipHubExpiryLead('Bench Boost', after), /Gameweek 20/);
 });
 
 test('chip guides keep current titles before the deadline and switch after', () => {

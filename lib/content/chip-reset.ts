@@ -230,6 +230,65 @@ const AFTER_HUBS: Record<
       },
     ],
   },
+  bb: {
+    metaTitle: 'How Many Bench Boosts in FPL? You Get Two, Second from GW20',
+    metaDescription:
+      'You get two Bench Boosts in 2026/27. It adds your four substitutes’ points. The first expired at 18:30 GMT (18:30 UTC) on 1 January 2027. The second is available from Gameweek 20.',
+    countAnswer:
+      'You get two Bench Boosts in FPL 2026/27. The first expired at the Gameweek 19 deadline, ' +
+      CHIP_RESET_CLOCK +
+      ', if it was still unused. The second is available from Gameweek 20 to Gameweek 38. An unused first Bench Boost does not carry over.',
+    oneLiner:
+      'You get two Bench Boosts in FPL, one in each half of 2026/27. Bench Boost adds the points from your four substitutes for one gameweek. The first expired at ' +
+      CHIP_RESET_CLOCK +
+      ' if it was still unused. It did not carry over. The second is available from Gameweek 20 and must be used by Gameweek 38.',
+    howItWorks:
+      'When you activate Bench Boost, the points scored by all 15 squad members count towards your gameweek total. Points from your substitute goalkeeper and three outfield bench players are added to your score. You get two Bench Boosts, one per half. The first expired at ' +
+      CHIP_HALF_DEADLINE +
+      ' if it was still unused. It does not carry over. The second is available from Gameweek 20 and must be used by Gameweek 38. You can cancel it before the deadline. Because every player on your bench is already active, automatic substitutions do not apply if a starter fails to play.',
+    faqs: [
+      {
+        q: 'How many Bench Boosts do you get in FPL?',
+        a:
+          'You get two Bench Boosts in FPL 2026/27. The first expired at the Gameweek 19 deadline, ' +
+          CHIP_RESET_CLOCK +
+          ', if it was still unused. The second runs from Gameweek 20 to Gameweek 38. An unused first Bench Boost does not carry over.',
+      },
+      {
+        q: 'Do you get a second Bench Boost?',
+        a:
+          'Yes. The first Bench Boost expired at the Gameweek 19 deadline, ' +
+          CHIP_RESET_CLOCK +
+          ', if it was still unused. The second is available from Gameweek 20 to Gameweek 38.',
+      },
+      {
+        q: 'When does the Bench Boost reset?',
+        a:
+          'The first Bench Boost expired at ' +
+          CHIP_RESET_CLOCK +
+          ', the Gameweek 19 deadline. It did not carry over. The second Bench Boost is available from Gameweek 20 to Gameweek 38.',
+      },
+      {
+        q: 'What is Bench Boost in FPL?',
+        a: 'Bench Boost is the chip that adds your four substitutes’ points to your score for one gameweek. You get two in 2026/27, one in each half. Your starting eleven still score as usual.',
+      },
+      {
+        q: 'What does Bench Boost do?',
+        a: 'Bench Boost counts your bench for one gameweek, as well as the starting eleven. You get two in 2026/27. A substitute who does not play scores zero, and automatic substitutions do not step in.',
+      },
+      {
+        q: 'Do you get two Bench Boosts in FPL?',
+        a:
+          'Yes, you get two Bench Boosts in 2026/27. The first expired at ' +
+          CHIP_RESET_CLOCK +
+          '. The second is available from Gameweek 20 to Gameweek 38. The first does not carry over.',
+      },
+      {
+        q: 'How does Bench Boost work in FPL?',
+        a: 'Bench Boost adds the points from your substitute goalkeeper and your three outfield bench players. You can cancel it before the deadline. You can play it in a single gameweek. A double gives those bench players two matches.',
+      },
+    ],
+  },
   wc: {
     metaTitle: 'How Many Wildcards in FPL? You Get Two, Second from GW20',
     metaDescription:
@@ -292,16 +351,30 @@ export function applyChipHubAfterReset<T extends ChipHubResetFields>(
   options?: { indexCard?: boolean }
 ): T {
   if (!firstChipSetHasExpired(now)) return hub;
-  if (hub.id === 'bb') {
-    if (options?.indexCard) {
-      return { ...hub, oneLiner: BENCH_BOOST_INDEX_ONELINER_AFTER };
-    }
-    return hub;
+  if (hub.id === 'bb' && options?.indexCard) {
+    return { ...hub, oneLiner: BENCH_BOOST_INDEX_ONELINER_AFTER };
   }
   const after = AFTER_HUBS[hub.id];
   if (!after) return hub;
   return { ...hub, ...after, faqs: after.faqs ?? hub.faqs };
 }
+
+export const FIRST_BENCH_BOOST_AFTER = {
+  heading: 'First Bench Boost after the Gameweek 19 deadline',
+  intro:
+    'The first Bench Boost expired at ' +
+    CHIP_RESET_CLOCK +
+    ', the Gameweek 19 deadline, if it was still unused. A chip already activated for Gameweek 19 still scores in that round. The second Bench Boost is available from Gameweek 20 and must be used by Gameweek 38.',
+  listLead: 'These were the last three first-half deadlines, in GMT and UTC.',
+  oneChip:
+    'You can play only one chip in a gameweek. After the Gameweek 19 deadline, unused first-half chips are gone. The second set is available from Gameweek 20.',
+  weigh:
+    'On 24 December 2026, Gameweek 17, Gameweek 18 and Gameweek 19 each had 10 matches. All 20 clubs played once in each of those gameweeks. No blank or double was scheduled. The second Bench Boost still needs four substitutes who are likely to play, unless a later double is scheduled.',
+  expiry:
+    'The first Bench Boost expired at ' +
+    CHIP_RESET_CLOCK +
+    ', the Gameweek 19 deadline. The second Bench Boost is available from Gameweek 20 to Gameweek 38.',
+} as const;
 
 export const FIRST_TRIPLE_CAPTAIN_AFTER = {
   heading: 'First Triple Captain after the Gameweek 19 deadline',

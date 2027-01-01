@@ -12,6 +12,7 @@ const SEASON_2026_UPDATED = new Date('2026-11-18T00:00:00.000Z');
 const LIVE_BACKFILL_UPDATED = new Date('2026-12-02T00:00:00.000Z');
 const INTERNAL_LINKS_UPDATED = new Date('2026-11-26T00:00:00.000Z');
 const CHIP_RESET_SWITCH_UPDATED = new Date('2026-12-28T00:00:00.000Z');
+const BENCH_BOOST_UPDATED = new Date('2026-12-29T00:00:00.000Z');
 const DEADLINES_UPDATED = new Date(DEADLINES_CHECKED_ON);
 const GUIDE_UPDATED = new Date('2026-09-09T00:00:00.000Z');
 const SEASON_REVIEW_UPDATED = new Date('2026-09-24T00:00:00.000Z');
@@ -68,9 +69,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.push({
       url: `${baseUrl}/chips/${hub.slug}`,
       lastModified:
-        hub.slug === 'triple-captain' || hub.slug === 'free-hit' || hub.slug === 'wildcard'
-          ? CHIP_RESET_SWITCH_UPDATED
-          : INTERNAL_LINKS_UPDATED,
+        hub.slug === 'bench-boost'
+          ? BENCH_BOOST_UPDATED
+          : hub.slug === 'triple-captain' || hub.slug === 'free-hit' || hub.slug === 'wildcard'
+            ? CHIP_RESET_SWITCH_UPDATED
+            : INTERNAL_LINKS_UPDATED,
       changeFrequency: 'weekly',
       priority: 0.8,
     });

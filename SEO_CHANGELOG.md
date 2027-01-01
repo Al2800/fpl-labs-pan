@@ -1,5 +1,14 @@
 # SEO Changelog
 
+## 2026-12-24
+- Date merged:
+- PR: #29 https://github.com/Al2800/fpl-labs-pan/pull/29
+- Page URL changed: https://www.fplreplay.com/chips/bench-boost, plus its sitemap lastmod.
+- Search queries: "how many bench boosts do you get in fpl", "how many bench boost in fpl"
+- GSC numbers at the time: 28 days 30 Nov to 27 Dec 2026, sc-domain:fplreplay.com. /chips/bench-boost: 1 click / 3,533 impressions / average position 8.3. "how many bench boosts do you get in fpl": 456 impressions / position 7.7. "how many bench boost in fpl": 427 impressions / position 8.4.
+- What changed: Rebased onto main after #30. The Bench Boost page answers how many you get in the title, the H1 and the opening paragraph: two in 2026/27, one per half. Before the Gameweek 19 deadline the first is usable from Gameweek 1, and a section lists Gameweek 17, Gameweek 18 and Gameweek 19 timing for a first Bench Boost still unused. Those deadlines are 11:00 GMT (11:00 UTC) on Saturday 26 December 2026, 18:00 GMT (18:00 UTC) on Tuesday 29 December 2026, and 18:30 GMT (18:30 UTC) on Friday 1 January 2027. The page now uses the same automatic switch as the other chip pages. At 18:30 GMT (18:30 UTC) on Friday 1 January 2027 it says the first Bench Boost has expired and the second is available from Gameweek 20 to Gameweek 38. The page revalidates every hour. Visible FAQs and FAQPage JSON-LD keep "How many Bench Boosts do you get in FPL?" and add "Do you get a second Bench Boost?" and "When does the Bench Boost reset?". Links to /guides/use-fpl-chips-before-they-expire and /guides/fpl-deadlines-2026-27 stay. Sitemap lastmod for this URL is 29 December 2026.
+- Result (check ~4 weeks after):
+
 ## 2026-12-28
 - Date merged:
 - PR: #30 https://github.com/Al2800/fpl-labs-pan/pull/30
@@ -8,7 +17,6 @@
 - GSC numbers at the time: 28 days 29 Nov to 26 Dec 2026, sc-domain:fplreplay.com, versus 1 to 28 Nov 2026. Site: 45 clicks / 51,160 impressions / CTR 0.09% / position 8.9, versus 61 clicks / 20,668 impressions / 0.30% / 8.5. /chips: 1 click / 20,988 impressions / position 9.4. /chips/free-hit: 14 / 9,913 / 9.1. /chips/triple-captain: 6 / 9,308 / 7.5. /chips/wildcard: 1 / 4,349 / 9.6. /guides/when-to-play-fpl-chips: 15 / 2,759 / 8.0. /guides/use-fpl-chips-before-they-expire: Discovered, not indexed (GSC URL inspection 28 Dec). Query figures supplied with this change: "fpl chips reset" 596 impressions / position 9.4 on /chips; "fpl when do chips reset" 384 impressions; "what gameweek do chips reset" 242 impressions; "free hit" 1,939 impressions / position 8.7 / 6 clicks on /chips/free-hit; "do you get two triple captains in fpl" 215 impressions / position 8.4.
 - What changed: Chip pages and the two chip guides now switch copy at the Gameweek 19 deadline, 18:30 GMT (18:30 UTC) on Friday 1 January 2027. Before that lock the existing titles, meta descriptions, H1s, opening answers and FAQ JSON-LD stay as they are. After it, those pages say the first set has expired, the second set is available from Gameweek 20, and the second set must be used by Gameweek 38, the end of the season. Deadlines stay in GMT and UTC. The pages revalidate every hour, so the switch does not need a merge on the day. /chips/bench-boost is unchanged.
 - Result (check ~4 weeks after):
-
 
 ## 2026-12-21: Chip hub clarification
 - Date merged: 21 December 2026 (direct to main).
